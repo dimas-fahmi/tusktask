@@ -34,6 +34,7 @@
     "client-only": "^0.0.1",
     "cmdk": "^1.1.1",
     "cn": "^0.4.0",
+    "consola": "^3.4.2",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^1.0.0-rc.4",
     "file-type-checker": "^1.1.7",
