@@ -1,5 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { type PutBlobResult, put } from "@vercel/blob";
+import { consola } from "consola";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { getEnv } from "@/src/app/env";
@@ -79,57 +80,70 @@ export const updateMyAvatarProc = createBaseProcedure
           await deleteAvatarData(currentUser, tx);
         }
 
-        const [recordedData] = await tx
+        await tx
           .insert(image)
           .values({
-            constructedSrc: url.url,
+            src: url.url,
             size: webp.size,
             userId: currentUser.id,
             format: webp.type,
             isLocalDevelopment: process.env.NODE_ENV === "development",
           })
-          .returning()
-          .catch((err) => {
-            console.error(err);
+          .catch((reason) => {
+            consola
+              .withTag("PROCESS")
+              .error(
+                "updateMyAvatar: Failed to create an image record",
+                reason,
+              );
             throw new Error("Unknown error while creating image record");
           });
 
         const uploaded = await put(url.path, webp, {
           access: "public",
           token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-        }).catch((err) => {
-          console.error(
-            "Unknown error while uploading image to vercel blob",
-            err,
-          );
+        }).catch((reason) => {
+          consola
+            .withTag("PROCESS")
+            .error(
+              "updateMyAvatar: Failed to upload file to storage, storage's or connection's fault.",
+              reason,
+            );
 
           throw new Error(etm.unknown_error.construct());
         });
-
-        if (uploaded.url !== recordedData.constructedSrc) {
-          console.error(
-            "Constructed image src is not the same as uploaded one.",
-          );
-        }
 
         await tx
           .update(image)
           .set({
             src: uploaded.url,
+            uploadedAt: new Date(),
           })
           .catch((err) => {
-            console.error(
-              "Failed to update image src after upload process",
-              err,
-            );
+            consola
+              .withTag("PROCESS")
+              .error(
+                "updateMyAvatar: Failed to update image record after upload process",
+                err,
+                { uploaded },
+              );
           });
 
         await tx
           .update(user)
           .set({
             image: uploaded.url,
+            isImageInStorage: true,
           })
-          .where(eq(user.id, currentUser.id));
+          .where(eq(user.id, currentUser.id))
+          .catch((reason) => {
+            consola
+              .withTag("PROCESS")
+              .error(
+                "updateMyAvatar: Failed to update user's personal data after image upload process.",
+                reason,
+              );
+          });
 
         return uploaded;
       });
