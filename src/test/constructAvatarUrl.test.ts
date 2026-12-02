@@ -24,10 +24,11 @@ describe("constructAvatarUrl", () => {
   const result = constructAvatarUrl(userId, now);
 
   it("Should pass when compared against proven constructed url", () => {
-    const proven = `https://${MOCKED_STORE_ID}.public.blob.vercel-storage.com/tusktask/images/avatars/${userId}.${now}.webp`;
+    const channel = process.env.NODE_ENV === "production" ? "prod" : "dev";
+    const proven = `https://${MOCKED_STORE_ID}.public.blob.vercel-storage.com/tusktask/${channel}/images/avatars/${userId}.${now}.webp`;
 
     expect(result).toEqual({
-      path: `tusktask/images/avatars/${userId}.${now}.webp`,
+      path: `tusktask/${channel}/images/avatars/${userId}.${now}.webp`,
       url: proven,
     });
   });
