@@ -102,6 +102,51 @@ export const auth = betterAuth({
   // USER MODEL
   user: {
     additionalFields: {
+      isImageInStorage: {
+        type: "boolean",
+        defaultValue: false,
+        required: true,
+        input: false,
+        fieldName: "isImageInStorage",
+      },
+
+      points: {
+        type: "number",
+        defaultValue: 0,
+        required: true,
+        input: false,
+        fieldName: "points",
+      },
+
+      activityStreak: {
+        type: "number",
+        defaultValue: 0,
+        required: true,
+        input: false,
+        fieldName: "activityStreak",
+      },
+
+      lastPointRewardAt: {
+        type: "date",
+        required: false,
+        input: false,
+        fieldName: "lastPointRewardAt",
+      },
+
+      lastTaskCompletiondAt: {
+        type: "date",
+        required: false,
+        input: false,
+        fieldName: "lastTaskCompletionAt",
+      },
+
+      lastTaskRewardedAt: {
+        type: "date",
+        required: false,
+        input: false,
+        fieldName: "lastTaskRewardedAt",
+      },
+
       username: {
         type: "string",
         required: true,
