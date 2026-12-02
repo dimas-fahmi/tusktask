@@ -18,8 +18,7 @@ export const image = mediaSchema.table(
     name: text("name").default("untitled").notNull(),
     description: text("description"),
 
-    src: text("src").unique(),
-    constructedSrc: text("constructed_src").unique().notNull(),
+    src: text("src").unique().notNull(),
 
     userId: uuid("user_id")
       .notNull()
@@ -38,6 +37,7 @@ export const image = mediaSchema.table(
     createdAt: timestamp("created_at", TIMESTAMPZ_CONFIG)
       .notNull()
       .defaultNow(),
+    uploadedAt: timestamp("uploaded_at", TIMESTAMPZ_CONFIG),
     deletedAt: timestamp("deleted_at", TIMESTAMPZ_CONFIG),
   },
   (t) => [
@@ -49,5 +49,6 @@ export const image = mediaSchema.table(
     index("idx_media_image_format").on(t.format),
     index("idx_media_image_isLocalDevelopment").on(t.isLocalDevelopment),
     index("idx_media_image_deletedAt").on(t.deletedAt),
+    index("idx_media_image_uploadedAt").on(t.uploadedAt),
   ],
 );
