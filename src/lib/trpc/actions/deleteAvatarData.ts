@@ -1,17 +1,18 @@
 import { del } from "@vercel/blob";
+import { consola } from "consola";
 import { eq } from "drizzle-orm";
 import { getEnv } from "@/src/app/env";
 import { AppError } from "@/src/app/error";
+import type { User } from "@/src/auth";
 import type { AsyncTransaction } from "@/src/db";
 import { image } from "@/src/db/schema/t-image";
-import type { UserType } from "@/src/db/schema/t-user";
 import { etm } from "@/src/i18n/errorTranslation/init";
 
 export async function deleteAvatarData(
-  currentUser: Pick<UserType, "id"> & { image?: string | null },
+  currentUser: User,
   tx: AsyncTransaction,
-) {
-  if (!currentUser.image) return;
+): Promise<true> {
+  if (!currentUser.image || !currentUser.isImageInStorage) return true;
 
   const storedImageData = await tx.query.image
     .findFirst({
@@ -36,26 +37,42 @@ export async function deleteAvatarData(
         .set({ deletedAt: new Date() })
         .where(eq(image.id, storedImageData.id))
         .catch((err) => {
-          console.error(
-            "Failed to mark image to be deleted: required for image deletion",
-            err,
-          );
+          consola
+            .withTag("PROCESS")
+            .error(
+              "deleteAvatarData: Failed to mark image to be deleted, required for image deletion from storage.",
+              err,
+            );
+
           throw new AppError(etm.unknown_error.construct());
         });
 
-      del(currentUser.image, {
+      await del(currentUser.image, {
         token: getEnv("VERCEL_BLOB_RW_TOKEN"),
+      }).catch((reason) => {
+        consola
+          .withTag("PROCESS")
+          .error(
+            "deleteAvatarData: Failed to delete image from storage, storage's or connection's fault.",
+            reason,
+          );
+
+        throw new AppError(etm.unknown_error.construct());
       });
 
       await tx
         .delete(image)
         .where(eq(image.id, storedImageData.id))
         .catch((err) => {
-          console.error(
-            "Failed to delete image record: passed job to garbage collection",
-            err,
-          );
+          consola
+            .withTag("PROCESS")
+            .warn(
+              "deleteAvatarData: Failed to delete image record from database, passed to garbace collection",
+              err,
+            );
         });
     }
   }
+
+  return true;
 }
