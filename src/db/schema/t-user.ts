@@ -28,7 +28,10 @@ export const user = authSchema.table(
       .unique()
       .notNull()
       .$defaultFn(() => generateUsername()),
+
+    // Image Avatar
     image: text("image"),
+    isImageInStorage: boolean("is_image_in_storage").notNull().default(false),
 
     // EMAIL
     email: text("email").notNull().unique(),

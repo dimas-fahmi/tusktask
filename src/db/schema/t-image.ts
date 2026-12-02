@@ -29,6 +29,7 @@ export const image = mediaSchema.table(
 
     format: text("format").notNull(),
     size: integer("size").notNull(),
+
     isLocalDevelopment: boolean("is_local_development")
       .notNull()
       .default(false),
@@ -47,6 +48,6 @@ export const image = mediaSchema.table(
     index("idx_media_image_userId").on(t.userId),
     index("idx_media_image_format").on(t.format),
     index("idx_media_image_isLocalDevelopment").on(t.isLocalDevelopment),
-    index("idx_media_image_deletedAt").on(t.userId),
+    index("idx_media_image_deletedAt").on(t.deletedAt),
   ],
 );
