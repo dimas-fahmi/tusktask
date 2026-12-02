@@ -56,8 +56,6 @@ export async function deleteAvatarData(
             "deleteAvatarData: Failed to delete image from storage, storage's or connection's fault.",
             reason,
           );
-
-        throw new AppError(etm.unknown_error.construct());
       });
 
       await tx
