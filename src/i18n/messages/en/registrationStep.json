@@ -7,6 +7,10 @@
     "title": "Tell Me Your Name, Captain",
     "desc": "Real name so your friend know its you would be nice, it's up to you though."
   },
+  "project": {
+    "title": "Name Your First Project",
+    "desc": "This will be your main workspace, you can customize it further later."
+  },
   "username": {
     "title": "Let's Get Creative!",
     "desc": "Unique username, so your friend could easily find you."
