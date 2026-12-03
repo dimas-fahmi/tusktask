@@ -1,0 +1,1 @@
+ALTER TYPE "auth"."registration_step_enum" ADD VALUE 'project' BEFORE 'confirmation';
