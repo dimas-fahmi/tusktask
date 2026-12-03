@@ -4,11 +4,13 @@ import AttributionPhase from "./phases/AttributionPhase";
 import AvatarPhase from "./phases/AvatarPhase";
 import ConfirmationPhase from "./phases/ConfirmationPhase";
 import NamePhase from "./phases/NamePhase";
+import ProjectPhase from "./phases/ProjectPhase";
 import UsernamePhase from "./phases/UsernamePhase";
 
 export const RENDERABLE_REGISTRATION_STEP = {
   attribution: AttributionPhase,
   name: NamePhase,
+  project: ProjectPhase,
   username: UsernamePhase,
   avatar: AvatarPhase,
   confirmation: ConfirmationPhase,
