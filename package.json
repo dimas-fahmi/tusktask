@@ -12,7 +12,8 @@
     "db:gen": "bunx drizzle-kit generate",
     "db:gen:custom": "bunx drizzle-kit generate --custom",
     "db:mig": "bunx drizzle-kit migrate",
-    "db:studio": "bunx drizzle-kit studio"
+    "db:studio": "bunx drizzle-kit studio",
+    "media:image:del": "bun ./src/scripts/deleteDevImages.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
