@@ -3,6 +3,7 @@ export const REGISTRATION_STEPS = [
   "name",
   "username",
   "avatar",
+  "project",
   "confirmation",
   "completed",
 ] as const;
