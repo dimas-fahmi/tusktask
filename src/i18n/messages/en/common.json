@@ -156,5 +156,8 @@
       "low": "Low",
       "trivial": "Trivial"
     }
-  }
+  },
+
+  "project_name": "Project Name",
+  "my_project": "My Project"
 }
