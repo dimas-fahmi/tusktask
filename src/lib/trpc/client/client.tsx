@@ -18,6 +18,8 @@ import { makeQueryClient } from "./factory";
 
 export const { useTRPC, TRPCProvider } = createTRPCContext<AppRouter>();
 
+export type ClientTRPCInstance = ReturnType<typeof useTRPC>;
+
 let browserQueryClient: QueryClient;
 
 export function getQueryClient() {
