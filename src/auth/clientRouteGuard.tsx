@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Cookies from "js-cookie";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,6 +10,7 @@ import route from "../app/route";
 import { isGuestOnlyRoute, isProtectedRoute } from "../app/route/constraint";
 import { useMyData } from "../hooks/useMyData";
 import { stripLocaleFromPathname } from "../i18n";
+import { useTRPC } from "../lib/trpc/client/client";
 import { Toaster } from "../utils/clientOnly/triggerToast";
 
 const clientRouteGuard = ({
@@ -17,7 +19,20 @@ const clientRouteGuard = ({
   children: Readonly<React.ReactNode>;
 }) => {
   const t = useTranslations();
+
   const { data: myData, isFetching, isPending } = useMyData();
+
+  const trpc = useTRPC();
+
+  const {
+    data: myProjectsQ,
+    isPending: isPendingProject,
+    isFetching: isFetchingProject,
+  } = useQuery({
+    ...trpc.project.get.queryOptions({}),
+  });
+
+  const myProjects = myProjectsQ ?? [];
 
   const sp = useSearchParams();
 
@@ -52,6 +67,17 @@ const clientRouteGuard = ({
       return router.push(route.onboarding());
     }
 
+    if (
+      myData &&
+      myData.registrationStep === "completed" &&
+      !isPendingProject &&
+      !isFetchingProject &&
+      !myProjects.length &&
+      pathname !== route.noProject()
+    ) {
+      return router.push(route.noProject());
+    }
+
     if (isProtectedRoute(pathname) && !myData) {
       return router.push(route.signin());
     }
@@ -59,7 +85,18 @@ const clientRouteGuard = ({
     if (isGuestOnlyRoute(pathname) && myData) {
       return router.push(route.app());
     }
-  }, [myData, isFetching, router, pathname, t, isPending, sp]);
+  }, [
+    myData,
+    isFetching,
+    router,
+    pathname,
+    t,
+    isPending,
+    sp,
+    myProjects,
+    isFetchingProject,
+    isPendingProject,
+  ]);
 
   return children;
 };
