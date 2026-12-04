@@ -9,6 +9,7 @@ export const ROUTE_CONSTRAINTS = {
     // PROTECTED ROUTES
     route.app(),
     route.onboarding(),
+    route.noProject(),
   ],
 } as const satisfies Record<string, string[]>;
 

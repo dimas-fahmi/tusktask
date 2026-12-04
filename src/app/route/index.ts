@@ -46,6 +46,10 @@ const route = {
   project(id: string) {
     return `${this.myProjects()}/${id}`;
   },
+
+  noProject() {
+    return `/no-project`;
+  },
 } as const;
 
 export default route;
