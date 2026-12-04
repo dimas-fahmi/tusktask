@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
+import { taskDetailCollections } from "../db/collections/task/taskDetail";
 import type { CompleteProjectType } from "../db/schema/t-project";
 import type { TaskSelectType } from "../db/schema/t-task";
 import type { TaskCategoryWithTasks } from "../db/schema/t-taskCategory";
 import { etm } from "../i18n/errorTranslation/init";
 import { useTRPC } from "../lib/trpc/client/client";
-import type { GetTaskDetailProcResult } from "../lib/trpc/router/task/getTaskDetail";
 import type { OptimisticUpdateState } from "../types";
 import { Toaster } from "../utils/clientOnly/triggerToast";
 import { useErrorTranslation } from "./useErrorTranslation";
@@ -42,36 +42,21 @@ export const useTaskActions = ({
   const trpc = useTRPC();
   const { toast } = useHandleQueryError();
 
+  const c_taskDetail = taskDetailCollections(trpc);
+
   // Update Task
   const updateMutation = useMutation({
     ...trpc.task.updateTask.mutationOptions(),
 
     onMutate: (data, ctx) => {
-      let ou_taskDetail: OptimisticUpdateState<GetTaskDetailProcResult> = null;
-
-      if (task) {
-        const taskDetailQK = trpc.task.getTaskDetail.queryKey({
-          taskId: task.id,
-        });
-        const taskDetailOldData = ctx.client.getQueryData(taskDetailQK);
-
-        if (taskDetailOldData) {
-          ctx.client.setQueryData(taskDetailQK, () => {
-            return {
-              ...taskDetailOldData,
-              ...data.data,
-            };
-          });
-        }
-
-        ou_taskDetail = {
-          oldData: taskDetailOldData,
-          queryKey: taskDetailQK,
-        };
-      }
+      const taskDetail_ou_update = c_taskDetail.ou.update.onMutate(
+        task?.id,
+        data,
+        ctx,
+      );
 
       return {
-        ou_taskDetail,
+        ...taskDetail_ou_update,
       };
     },
 
@@ -81,24 +66,13 @@ export const useTaskActions = ({
       /**
        * Rollback: taskDetail
        */
-      if (omr?.ou_taskDetail) {
-        ctx.client.setQueryData(
-          omr.ou_taskDetail.queryKey,
-          omr.ou_taskDetail.oldData,
-        );
-      }
+      c_taskDetail.ou.update.onError(omr, ctx);
     },
 
     onSuccess: () => {},
 
     onSettled: (_d, _err, _var, _omr, ctx) => {
-      if (task) {
-        ctx.client.invalidateQueries({
-          queryKey: trpc.task.getTaskDetail.queryKey({
-            taskId: task.id,
-          }),
-        });
-      }
+      c_taskDetail.ou.update.onSettled(task?.id, ctx);
     },
   });
 
