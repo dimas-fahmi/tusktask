@@ -1,7 +1,11 @@
 import type { MutationFunctionContext } from "@tanstack/react-query";
 import type { ClientTRPCInstance } from "@/src/lib/trpc/client/client";
 import type { GetTaskDetailProcResult } from "@/src/lib/trpc/router/task/getTaskDetail";
-import type { OptimisticUpdateState, UpdateTaskVariable } from "@/src/types";
+import type {
+  DeleteTaskVariable,
+  OptimisticUpdateState,
+  UpdateTaskVariable,
+} from "@/src/types";
 
 export type TaskDetail_OU_Update_State = {
   taskDetail_ou_update: OptimisticUpdateState<GetTaskDetailProcResult> | null;
@@ -63,6 +67,16 @@ export const taskDetailCollections = (trpc: ClientTRPCInstance) => {
         ) => {
           ctx.client.invalidateQueries({
             queryKey: trpc.task.getTaskDetail.queryKey({ taskId }),
+          });
+        },
+      },
+
+      delete: {
+        onSuccess(variables: DeleteTaskVariable, ctx: MutationFunctionContext) {
+          ctx.client.removeQueries({
+            queryKey: trpc.task.getTaskDetail.queryKey({
+              taskId: variables.taskId,
+            }),
           });
         },
       },

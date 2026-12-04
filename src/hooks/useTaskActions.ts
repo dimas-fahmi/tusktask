@@ -100,11 +100,7 @@ export const useTaskActions = ({
 
     onSuccess: (_d, variables, _omr, ctx) => {
       // Delete Task Detail Data
-      ctx.client.removeQueries({
-        queryKey: trpc.task.getTaskDetail.queryKey({
-          taskId: variables.taskId,
-        }),
-      });
+      c_taskDetail.ou.delete.onSuccess(variables, ctx);
     },
 
     onSettled: (_d, _e, _v, _omr, ctx) => {
