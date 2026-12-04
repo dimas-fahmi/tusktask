@@ -18,3 +18,7 @@ export type NewProjectVariable = Partial<
 export type UpdateTaskVariable = Partial<
   z.infer<ReturnType<typeof etzs.updateTaskInput>>
 >;
+
+export type DeleteTaskVariable = Partial<
+  z.infer<ReturnType<typeof etzs.deleteTaskInput>>
+>;
