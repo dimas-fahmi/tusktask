@@ -25,14 +25,13 @@ const clientRouteGuard = ({
   const trpc = useTRPC();
 
   const {
-    data: myProjectsQ,
+    data: myProjects,
     isPending: isPendingProject,
     isFetching: isFetchingProject,
   } = useQuery({
     ...trpc.project.get.queryOptions({}),
+    enabled: !!myData?.id,
   });
-
-  const myProjects = myProjectsQ ?? [];
 
   const sp = useSearchParams();
 
@@ -40,7 +39,8 @@ const clientRouteGuard = ({
   const pathname = stripLocaleFromPathname(usePathname());
 
   useEffect(() => {
-    if (isFetching || isPending) return;
+    if (isFetching || isPending || isFetchingProject || isPendingProject)
+      return;
 
     if (
       myData &&
@@ -70,10 +70,10 @@ const clientRouteGuard = ({
     if (
       myData &&
       myData.registrationStep === "completed" &&
-      !isPendingProject &&
-      !isFetchingProject &&
+      Array.isArray(myProjects) &&
       !myProjects.length &&
-      pathname !== route.noProject()
+      pathname !== route.noProject() &&
+      pathname !== route.signin()
     ) {
       return router.push(route.noProject());
     }
