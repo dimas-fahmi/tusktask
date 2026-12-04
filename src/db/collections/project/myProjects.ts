@@ -33,6 +33,8 @@ export function myProjectsCollections(trpc: ClientTRPCInstance) {
           if (!oldData) return { myProjects_ou_create: null };
 
           ctx.client.setQueryData(QK, () => {
+            const tempUserId = oldData?.[0]?.userId;
+
             const newProject = {
               id: crypto.randomUUID(),
               name: "Untitled",
@@ -42,7 +44,7 @@ export function myProjectsCollections(trpc: ClientTRPCInstance) {
               description: null,
               lastCategoryOrderKey: null,
               lastTaskOrderKey: null,
-              userId: crypto.randomUUID(),
+              userId: tempUserId ?? crypto.randomUUID(),
               viewLayout: "list",
               ...variable,
               is_ou: true,
