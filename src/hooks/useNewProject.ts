@@ -1,12 +1,7 @@
 import type { MutationFunctionContext } from "@tanstack/react-query";
 import type { MouseEvent } from "react";
-import type { z } from "zod";
 import { create } from "zustand";
-import type { etzs } from "../i18n/errorTranslation/schema";
-
-export type NewProjectVariable = Partial<
-  z.infer<ReturnType<typeof etzs.createProjectInput>>
->;
+import type { NewProjectVariable } from "../types/types";
 
 export type NewProjectData = {
   onCancel?: (event: MouseEvent<HTMLButtonElement>) => void;
