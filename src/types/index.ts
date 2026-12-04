@@ -14,3 +14,7 @@ export type OptimisticUpdateState<TData = unknown> = {
 export type NewProjectVariable = Partial<
   z.infer<ReturnType<typeof etzs.createProjectInput>>
 >;
+
+export type UpdateTaskVariable = Partial<
+  z.infer<ReturnType<typeof etzs.updateTaskInput>>
+>;
