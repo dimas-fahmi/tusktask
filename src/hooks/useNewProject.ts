@@ -32,7 +32,7 @@ export interface NewProjectStore {
   open: boolean;
 
   /**
-   * Internal use only by the dialog. User `openNewProjectDialog` to open the dialog.
+   * Internal use only by the dialog. Use `openNewProjectDialog` to open the dialog.
    * @param open boolean
    * @returns void
    */
