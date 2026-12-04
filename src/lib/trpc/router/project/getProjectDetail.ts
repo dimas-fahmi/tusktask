@@ -48,3 +48,7 @@ export const getProjectDetailProc = createBaseProcedure
 
     return result;
   });
+
+export type getProjectDetailProcResult = Awaited<
+  ReturnType<typeof getProjectDetailProc>
+>;
