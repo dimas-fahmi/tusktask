@@ -54,6 +54,12 @@ const ProjectPhase = () => {
     onError: (err) => {
       toast("failed-project-creation", err, true);
     },
+    onSettled: (_d, _err_, _var, _omr, ctx) => {
+      ctx.client.invalidateQueries({
+        queryKey: trpc.project.get.queryKey(),
+        exact: false,
+      });
+    },
   });
 
   return (
