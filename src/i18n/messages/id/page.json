@@ -6,5 +6,10 @@
 
   "registration": {
     "title": "Let's Setup Your Profile"
+  },
+
+  "no_projects": {
+    "title": "Tidak Ada Proyek",
+    "desc": "Proyek adalah ruang kerja Anda; fitur ini juga membantu Anda mengatur tugas dengan lebih mudah. Mari kita buat satu."
   }
 }

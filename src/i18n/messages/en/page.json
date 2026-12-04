@@ -6,5 +6,10 @@
 
   "registration": {
     "title": "Let's Setup Your Profile"
+  },
+
+  "no_projects": {
+    "title": "No Projects",
+    "desc": "A project is your workspace; it also helps you organize tasks more easily. Let's create one."
   }
 }
