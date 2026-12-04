@@ -43,3 +43,5 @@ export const getMyProjectsProc = createBaseProcedure
       });
     }
   });
+
+export type GetMyProjectsProc = Awaited<ReturnType<typeof getMyProjectsProc>>;
