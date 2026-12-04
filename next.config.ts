@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   allowedDevOrigins: ["192.168.1.33"],
+
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+    agentFeedback: false,
+  },
 };
 
 const withNextIntl = createNextIntlPlugin(
