@@ -3,11 +3,14 @@
 import { useMutation } from "@tanstack/react-query";
 import { myProjectsCollections } from "@/src/db/collections/project/myProjects";
 import { useTRPC } from "@/src/lib/trpc/client/client";
+import { useHandleQueryError } from "../useHandleQueryError";
 
 const useProjectActions = () => {
   const trpc = useTRPC();
 
   const c_myProjects = myProjectsCollections(trpc);
+
+  const { toast } = useHandleQueryError();
 
   const create = useMutation({
     ...trpc.project.create.mutationOptions(),
@@ -22,7 +25,8 @@ const useProjectActions = () => {
         ...myProjects_ou_create,
       };
     },
-    onError: (_err, _var, omr, ctx) => {
+    onError: (err, _var, omr, ctx) => {
+      toast("error-failed-creating-project", err);
       c_myProjects.ou.create.onError(omr, ctx);
     },
     onSuccess: () => {},
