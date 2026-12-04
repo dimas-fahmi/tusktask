@@ -1,10 +1,15 @@
 import type { MutationFunctionContext } from "@tanstack/react-query";
 import type { MouseEvent } from "react";
+import type { z } from "zod";
 import { create } from "zustand";
+import type { etzs } from "../i18n/errorTranslation/schema";
 import type { NewProjectVariable } from "../types/types";
 
 export type NewProjectData = {
   onCancel?: (event: MouseEvent<HTMLButtonElement>) => void;
+  onSubmit?: (
+    data: z.infer<ReturnType<typeof etzs.createProjectInput>>,
+  ) => void;
   onSuccess?: (
     variable: NewProjectVariable,
     context: MutationFunctionContext,
@@ -14,10 +19,6 @@ export type NewProjectData = {
     context: MutationFunctionContext,
   ) => void;
   onError?: (error: unknown, variable: NewProjectVariable) => void;
-  onMutate?: (
-    variable: NewProjectVariable,
-    context: MutationFunctionContext,
-  ) => void;
 };
 
 export interface NewProjectStore {
