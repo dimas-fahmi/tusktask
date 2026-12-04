@@ -5,7 +5,7 @@ import type { TaskCategoryWithTasks } from "../db/schema/t-taskCategory";
 import { etm } from "../i18n/errorTranslation/init";
 import { useTRPC } from "../lib/trpc/client/client";
 import type { GetTaskDetailProcResult } from "../lib/trpc/router/task/getTaskDetail";
-import type { OptimisticUpdateState } from "../types/types";
+import type { OptimisticUpdateState } from "../types";
 import { Toaster } from "../utils/clientOnly/triggerToast";
 import { useErrorTranslation } from "./useErrorTranslation";
 import { useHandleQueryError } from "./useHandleQueryError";

@@ -1,10 +1,7 @@
 import type { MutationFunctionContext } from "@tanstack/react-query";
 import type { ClientTRPCInstance } from "@/src/lib/trpc/client/client";
 import type { GetMyProjectsProc } from "@/src/lib/trpc/router/project/getProjects";
-import type {
-  NewProjectVariable,
-  OptimisticUpdateState,
-} from "@/src/types/types";
+import type { NewProjectVariable, OptimisticUpdateState } from "@/src/types";
 import type { ProjectSelectType } from "../../schema/t-project";
 
 export function myProjectsCollections(trpc: ClientTRPCInstance) {

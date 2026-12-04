@@ -3,7 +3,7 @@ import type { MouseEvent } from "react";
 import type { z } from "zod";
 import { create } from "zustand";
 import type { etzs } from "../i18n/errorTranslation/schema";
-import type { NewProjectVariable } from "../types/types";
+import type { NewProjectVariable } from "../types";
 
 export type NewProjectData = {
   onCancel?: (event: MouseEvent<HTMLButtonElement>) => void;
