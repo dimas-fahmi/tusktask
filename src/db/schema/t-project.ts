@@ -46,7 +46,9 @@ export const project = appSchema.table(
   ],
 );
 
-export type ProjectSelectType = typeof project.$inferSelect;
+export type ProjectSelectType = typeof project.$inferSelect & {
+  is_ou?: boolean;
+};
 
 export type CompleteProjectType = ProjectSelectType & {
   taskCategories: (TaskCategorySelectType & {
