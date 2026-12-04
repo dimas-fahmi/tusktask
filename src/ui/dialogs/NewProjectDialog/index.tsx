@@ -2,18 +2,16 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IconPencil } from "@tabler/icons-react";
-import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 import { VIEW_LAYOUTS_ENTRIES } from "@/src/app/data/viewLayout";
+import useProjectActions from "@/src/hooks/collections/useProjectActions";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
-import { useHandleQueryError } from "@/src/hooks/useHandleQueryError";
 import { useNewProject } from "@/src/hooks/useNewProject";
 import { etzs } from "@/src/i18n/errorTranslation/schema";
-import { useTRPC } from "@/src/lib/trpc/client/client";
 import IconRenderer from "../../components/IconRenderer";
 import IconPicker from "../../components/ui/IconPicker";
 import MainInput from "../../components/ui/MainInput";
@@ -44,7 +42,9 @@ const Body = () => {
 
   const { translate } = useErrorTranslation();
 
-  const [setOpen, data] = useNewProject(useShallow((s) => [s.setOpen, s.data]));
+  const [setOpen, dataProps] = useNewProject(
+    useShallow((s) => [s.setOpen, s.data]),
+  );
 
   const [iconPickerOpen, setIconPickerOpen] = useState(false);
 
@@ -68,39 +68,32 @@ const Body = () => {
   const icon = watch("iconId");
   const layout = watch("viewLayout");
 
-  const trpc = useTRPC();
-  const queryKey = trpc.project.get.queryKey({});
+  const { create } = useProjectActions();
 
-  const { toast } = useHandleQueryError();
-
-  const { mutate, isPending } = useMutation({
-    ...trpc.project.create.mutationOptions(),
-    onMutate: (variable, ctx) => {
-      data?.onMutate?.(variable, ctx);
-    },
-    onError: (err, variable) => {
-      data?.onError?.(err, variable);
-      toast("error-failed-creating-project", err);
-    },
-    onSuccess: (_data, variable, _onMutateResult, ctx) => {
-      data?.onSuccess?.(variable, ctx);
-      ctx.client.invalidateQueries({
-        queryKey,
-      });
-      setOpen(false);
-    },
-    onSettled: (_data, _err, variable, _omr, ctx) => {
-      data?.onSettled?.(variable, ctx);
-    },
-  });
+  const { mutate, isPending } = create();
 
   return (
     <form
       className="space-y-6"
       onSubmit={handleSubmit((data) => {
-        mutate({
-          ...data,
-        });
+        dataProps?.onSubmit?.(data);
+        mutate(
+          {
+            ...data,
+          },
+          {
+            onError: (err, variables) => {
+              dataProps?.onError?.(err, variables);
+            },
+            onSettled: (_data, _err, variables, _omr, ctx) => {
+              dataProps?.onSettled?.(variables, ctx);
+            },
+            onSuccess: (_data, variables, _omr, ctx) => {
+              dataProps?.onSuccess?.(variables, ctx);
+              setOpen(false);
+            },
+          },
+        );
       })}
     >
       <div className="space-y-6">
@@ -212,7 +205,7 @@ const Body = () => {
           type="button"
           variant={"outline"}
           onClick={(e) => {
-            data?.onCancel?.(e);
+            dataProps?.onCancel?.(e);
 
             if (e.defaultPrevented) return;
             setOpen(false);
