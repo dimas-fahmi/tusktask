@@ -1,11 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
+import { projectDetailCollections } from "../db/collections/project/projectDetail";
 import { taskDetailCollections } from "../db/collections/task/taskDetail";
-import type { CompleteProjectType } from "../db/schema/t-project";
 import type { TaskSelectType } from "../db/schema/t-task";
-import type { TaskCategoryWithTasks } from "../db/schema/t-taskCategory";
 import { etm } from "../i18n/errorTranslation/init";
 import { useTRPC } from "../lib/trpc/client/client";
-import type { OptimisticUpdateState } from "../types";
 import { Toaster } from "../utils/clientOnly/triggerToast";
 import { useErrorTranslation } from "./useErrorTranslation";
 import { useHandleQueryError } from "./useHandleQueryError";
@@ -43,6 +41,7 @@ export const useTaskActions = ({
   const { toast } = useHandleQueryError();
 
   const c_taskDetail = taskDetailCollections(trpc);
+  const c_projectDetail = projectDetailCollections(trpc);
 
   // Update Task
   const updateMutation = useMutation({
@@ -80,76 +79,13 @@ export const useTaskActions = ({
   const deleteMutation = useMutation({
     ...trpc.task.deleteTask.mutationOptions(),
     onMutate: (variables, ctx) => {
-      // Optimistic Updates States
-      let ou_projectDetail: OptimisticUpdateState<CompleteProjectType> = null;
-
-      if (task) {
-        /**
-         * projectDetail task deletion optimistic update.
-         *
-         * Deleting the task from its task collections.
-         */
-        const projectDetailQK = trpc.project.getProjectDetail.queryKey({
-          id: task.projectId,
-        });
-
-        ctx.client.cancelQueries({
-          queryKey: projectDetailQK,
-        });
-
-        const projectOldData = ctx.client.getQueryData(projectDetailQK);
-
-        if (projectOldData) {
-          const updateTaskCategories = () => {
-            const taskCategories = projectOldData?.taskCategories || [];
-
-            if (task.taskCategoryId) {
-              const taskCategory: TaskCategoryWithTasks | undefined =
-                taskCategories.find((cat) => cat.id === task.taskCategoryId);
-
-              if (taskCategory) {
-                const newTaskCategory: TaskCategoryWithTasks = {
-                  ...taskCategory,
-                  tasks: taskCategory.tasks.filter(
-                    (_task) => _task.id !== variables.taskId,
-                  ),
-                };
-
-                return [
-                  ...taskCategories.filter(
-                    (cat) => cat.id !== task.taskCategoryId,
-                  ),
-                  newTaskCategory,
-                ];
-              }
-            }
-
-            return taskCategories;
-          };
-
-          ctx.client.setQueryData(projectDetailQK, () => {
-            return {
-              ...projectOldData,
-              uncategorizedTasks: projectOldData.uncategorizedTasks.filter(
-                (_task) => _task.id !== variables.taskId,
-              ),
-              taskCategories: updateTaskCategories(),
-            };
-          });
-        }
-
-        ou_projectDetail = {
-          oldData: projectOldData,
-          queryKey: projectDetailQK,
-        };
-
-        // ------ END OF projectDetail optimistic update -------
-      }
+      const projectDetail_ou_tasks_delete =
+        c_projectDetail.ou.tasks.delete.onMutate(task, variables, ctx);
 
       setIsPending?.(true);
 
       return {
-        ou_projectDetail,
+        ...projectDetail_ou_tasks_delete,
       };
     },
 
@@ -159,12 +95,7 @@ export const useTaskActions = ({
       /**
        * Rollback: projectDetail
        */
-      if (omr?.ou_projectDetail) {
-        ctx.client.setQueryData(
-          omr.ou_projectDetail.queryKey,
-          omr.ou_projectDetail.oldData,
-        );
-      }
+      c_projectDetail.ou.tasks.delete.onError(omr, ctx);
     },
 
     onSuccess: (_d, variables, _omr, ctx) => {
@@ -177,14 +108,7 @@ export const useTaskActions = ({
     },
 
     onSettled: (_d, _e, _v, _omr, ctx) => {
-      if (task) {
-        ctx.client.invalidateQueries({
-          queryKey: trpc.project.getProjectDetail.queryKey({
-            id: task.projectId,
-          }),
-        });
-      }
-
+      c_projectDetail.ou.tasks.delete.onSettled(task, ctx);
       setIsPending?.(false);
     },
   });
