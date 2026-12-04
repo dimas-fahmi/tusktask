@@ -44,7 +44,7 @@ const Body = () => {
 
   const { translate } = useErrorTranslation();
 
-  const [setOpen] = useNewProject(useShallow((s) => [s.setOpen]));
+  const [setOpen, data] = useNewProject(useShallow((s) => [s.setOpen, s.data]));
 
   const [iconPickerOpen, setIconPickerOpen] = useState(false);
 
@@ -75,14 +75,22 @@ const Body = () => {
 
   const { mutate, isPending } = useMutation({
     ...trpc.project.create.mutationOptions(),
-    onError: (err) => {
+    onMutate: (variable, ctx) => {
+      data?.onMutate?.(variable, ctx);
+    },
+    onError: (err, variable) => {
+      data?.onError?.(err, variable);
       toast("error-failed-creating-project", err);
     },
-    onSuccess: (_data, _variable, _onMutateResult, ctx) => {
+    onSuccess: (_data, variable, _onMutateResult, ctx) => {
+      data?.onSuccess?.(variable, ctx);
       ctx.client.invalidateQueries({
         queryKey,
       });
       setOpen(false);
+    },
+    onSettled: (_data, _err, variable, _omr, ctx) => {
+      data?.onSettled?.(variable, ctx);
     },
   });
 
@@ -203,7 +211,10 @@ const Body = () => {
         <Button
           type="button"
           variant={"outline"}
-          onClick={() => {
+          onClick={(e) => {
+            data?.onCancel?.(e);
+
+            if (e.defaultPrevented) return;
             setOpen(false);
           }}
           disabled={isPending}
@@ -227,7 +238,6 @@ const NewProjectDialog = () => {
   const desc = "Creating new project";
 
   const onOpenChange = (open: boolean) => {
-    // RESET FORM
     setOpen(open);
   };
 
