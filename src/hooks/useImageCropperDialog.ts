@@ -41,7 +41,7 @@ export type ImageCropperActions = {
 
 export type ImageCropperStore = ImageCropperStates & ImageCropperActions;
 
-export const IMAGE_CROPPER_STATE_DEFAULT = {
+const IMAGE_CROPPER_STATE_DEFAULT = {
   compressCount: 0,
   compressedFile: null,
   data: null,
