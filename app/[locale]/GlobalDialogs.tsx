@@ -1,6 +1,9 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import dynamic from "next/dynamic";
+import type React from "react";
 import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
 import { useDatePickerDialog } from "@/src/hooks/useDatePickerDialog";
 import { useImageCropper } from "@/src/hooks/useImageCropperDialog";
@@ -55,6 +58,24 @@ const TaskDialog = dynamic(() => import("@/src/ui/dialogs/TaskDialog"), {
   ssr: false,
 });
 
+const Div = ({ children }: { children: Readonly<React.ReactNode> }) => {
+  return (
+    <m.div
+      initial={{ opacity: 0, scale: 0 }}
+      animate={{ opacity: 100, scale: 1 }}
+      exit={{
+        opacity: 0,
+        scale: 0,
+      }}
+      transition={{
+        duration: 0.3,
+      }}
+    >
+      {children}
+    </m.div>
+  );
+};
+
 const GlobalDialogs = () => {
   const quickSettingsDialogOpen = useQuickSettings((s) => s.open);
   const imageCropperDialogOpen = useImageCropper((s) => !!s.data);
@@ -70,25 +91,61 @@ const GlobalDialogs = () => {
   const datePickerDialogOpen = useDatePickerDialog((s) => !!s.data);
 
   return (
-    <>
-      {quickSettingsDialogOpen && <QuickSettingsDialog />}
+    <AnimatePresence>
+      {quickSettingsDialogOpen && (
+        <Div key={"quick-settings-dialog"}>
+          <QuickSettingsDialog />
+        </Div>
+      )}
 
-      {imageCropperDialogOpen && <ImageCropperDialog />}
+      {imageCropperDialogOpen && (
+        <Div key={"image-cropper-dialog"}>
+          <ImageCropperDialog />
+        </Div>
+      )}
 
-      {rankDialogOpen && <RankDialog />}
+      {rankDialogOpen && (
+        <Div key={"rank-dialog"}>
+          <RankDialog />
+        </Div>
+      )}
 
-      {newProjectDialogOpen && <NewProjectDialog />}
+      {newProjectDialogOpen && (
+        <Div key={"new-project-dialog"}>
+          <NewProjectDialog />
+        </Div>
+      )}
 
-      {confirmationDialogOpen && <ConfirmationDialog />}
+      {confirmationDialogOpen && (
+        <Div key={"confirmation-dialog"}>
+          <ConfirmationDialog />
+        </Div>
+      )}
 
-      {projectSettingsDialogOpen && <ProjectSettingsDialog />}
+      {projectSettingsDialogOpen && (
+        <Div key={"project-settings-dialog"}>
+          <ProjectSettingsDialog />
+        </Div>
+      )}
 
-      {newTaskDialogOpen && <NewTaskDialog />}
+      {newTaskDialogOpen && (
+        <Div key={"new-task-dialog"}>
+          <NewTaskDialog />
+        </Div>
+      )}
 
-      {taskDialogOpen && <TaskDialog />}
+      {taskDialogOpen && (
+        <Div key={"task-dialog"}>
+          <TaskDialog />
+        </Div>
+      )}
 
-      {datePickerDialogOpen && <DatePickerDialog />}
-    </>
+      {datePickerDialogOpen && (
+        <Div key={"date-picker-dialog"}>
+          <DatePickerDialog />
+        </Div>
+      )}
+    </AnimatePresence>
   );
 };
 export default GlobalDialogs;
