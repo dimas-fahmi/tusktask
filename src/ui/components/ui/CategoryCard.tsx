@@ -11,7 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type {
@@ -252,7 +252,7 @@ const CategoryCard = ({
                 )}
 
                 <div className="flex items-center gap-2">
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={editMode ? { width: "auto" } : { width: 0 }}
                     className="overflow-hidden"
@@ -266,7 +266,7 @@ const CategoryCard = ({
                     >
                       <IconDeviceFloppy className="w-4 h-4" stroke={1} />
                     </button>
-                  </motion.div>
+                  </m.div>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger
@@ -300,7 +300,7 @@ const CategoryCard = ({
                 </div>
               </div>
 
-              <motion.div
+              <m.div
                 initial={{
                   height: "auto",
                 }}
@@ -326,7 +326,7 @@ const CategoryCard = ({
                     <IconPlus /> <span>{t("common.new_task")}</span>
                   </Button>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           )}
         />

@@ -9,12 +9,8 @@ import {
 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
-import {
-  AnimatePresence,
-  motion,
-  type Transition,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, type Transition, type Variants } from "motion/react";
+import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { AppError } from "@/src/app/error";
@@ -118,14 +114,14 @@ const ToolButton = ({
   ...props
 }: ButtonProps & { animate?: ToolAnimate }) => {
   return (
-    <motion.div
+    <m.div
       variants={toolVariants}
       initial={"shrink"}
       animate={typeof animate === "function" ? animate() : animate}
       exit={"shrink"}
     >
       <Button variant={"outline"} size={"icon-sm"} {...props} />
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -134,14 +130,14 @@ const ToolContainer = ({
   ...props
 }: ButtonProps & { animate?: ToolAnimate }) => {
   return (
-    <motion.div
+    <m.div
       variants={toolVariants}
       initial={"shrink"}
       animate={typeof animate === "function" ? animate() : animate}
       exit={"shrink"}
     >
       {props?.children}
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -349,7 +345,7 @@ const AvatarPicker = (props: AvatarPickerProps) => {
           )}
 
           {/* Expand & Shrink Button */}
-          <motion.div
+          <m.div
             key={"tool-expand-toggle"}
             variants={expandShrinkVariants}
             initial={"shrink"}
@@ -375,10 +371,10 @@ const AvatarPicker = (props: AvatarPickerProps) => {
             >
               {isExpanded ? <IconX /> : <IconDots />}
             </Button>
-          </motion.div>
+          </m.div>
 
           {/* Upload Button */}
-          <motion.div
+          <m.div
             key={"tool-upload"}
             variants={uploadVariants}
             initial={"shrink"}
@@ -396,7 +392,7 @@ const AvatarPicker = (props: AvatarPickerProps) => {
                 upload(formData);
               }}
             />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </div>

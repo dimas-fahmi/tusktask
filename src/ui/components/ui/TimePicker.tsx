@@ -2,7 +2,7 @@
 
 import { IconChevronDown, IconChevronUp, IconTrash } from "@tabler/icons-react";
 import { cn } from "cn";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { type DayPickerLocale, getDefaultClassNames } from "react-day-picker";
@@ -326,7 +326,7 @@ const TimePicker = ({ calendarProps, onOpenChange }: TimePickerProps) => {
 
         {/* Button */}
         <div className="flex items-center">
-          <motion.div
+          <m.div
             initial={
               calendarProps?.selected
                 ? { width: "auto", marginRight: "4px" }
@@ -348,7 +348,7 @@ const TimePicker = ({ calendarProps, onOpenChange }: TimePickerProps) => {
             >
               <IconTrash />
             </Button>
-          </motion.div>
+          </m.div>
           {onOpenChange && (
             <Button
               variant={"outline"}

@@ -10,7 +10,8 @@ import {
   type TablerIcon,
 } from "@tabler/icons-react";
 import { cn } from "cn";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import React from "react";
 import {
   InputGroup,
@@ -83,7 +84,7 @@ const MainInput = React.forwardRef<
           <AnimatePresence mode="popLayout">
             {/* Icon */}
             {!isInvalid && (
-              <motion.div
+              <m.div
                 key={"icon"}
                 initial={{ opacity: 0, y: 1 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -97,11 +98,11 @@ const MainInput = React.forwardRef<
                     )}
                   />
                 )}
-              </motion.div>
+              </m.div>
             )}
 
             {isInvalid && (
-              <motion.div
+              <m.div
                 key={"icon"}
                 initial={{ opacity: 0, y: 1 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -115,12 +116,12 @@ const MainInput = React.forwardRef<
                     )}
                   />
                 )}
-              </motion.div>
+              </m.div>
             )}
 
             {/* Label */}
             {!hideLabel && !message && (
-              <motion.div
+              <m.div
                 key={"label"}
                 initial={{ opacity: 0, y: 1 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -134,11 +135,11 @@ const MainInput = React.forwardRef<
                 >
                   <Label htmlFor={_id}>{label ?? "Label"}</Label>
                 </InputGroupText>
-              </motion.div>
+              </m.div>
             )}
 
             {message && (
-              <motion.div
+              <m.div
                 key={"label-group-text"}
                 initial={{ opacity: 0, y: 1 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -152,7 +153,7 @@ const MainInput = React.forwardRef<
                 >
                   {message}
                 </InputGroupText>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </InputGroupAddon>

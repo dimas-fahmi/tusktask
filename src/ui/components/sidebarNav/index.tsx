@@ -3,7 +3,7 @@
 import { IconChevronDown, type IconProps } from "@tabler/icons-react";
 import { cn } from "cn";
 import Cookies from "js-cookie";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { usePathname, useRouter } from "next/navigation";
 import type React from "react";
 import { memo, useEffect, useRef, useState } from "react";
@@ -206,7 +206,7 @@ const SidebarNavGroup = memo(({ data }: { data: SidebarNavGroup }) => {
         </div>
       </div>
 
-      <motion.div
+      <m.div
         suppressHydrationWarning
         initial={
           stored === "true" || data?.defaultOpen || hasActiveChild
@@ -231,7 +231,7 @@ const SidebarNavGroup = memo(({ data }: { data: SidebarNavGroup }) => {
                 </span>
               ))}
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 });

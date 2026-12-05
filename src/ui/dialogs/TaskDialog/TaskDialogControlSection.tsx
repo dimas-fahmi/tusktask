@@ -1,6 +1,6 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "cn";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useState } from "react";
 
 const TaskDialogControlSection = ({
@@ -35,7 +35,7 @@ const TaskDialogControlSection = ({
         />
       </button>
 
-      <motion.div
+      <m.div
         initial={{
           height: "auto",
         }}
@@ -43,7 +43,7 @@ const TaskDialogControlSection = ({
         className="overflow-hidden"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

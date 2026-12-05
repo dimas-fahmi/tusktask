@@ -13,7 +13,7 @@ import { cn } from "cn";
 import { formatDistance } from "date-fns";
 import { enUS as enDFNS } from "date-fns/locale/en-US";
 import { id as idDFNS } from "date-fns/locale/id";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -151,7 +151,7 @@ const Body = () => {
       {/* Body */}
       <div className="space-y-1.5">
         <div className="flex items-center">
-          <motion.div
+          <m.div
             initial={{ width: 0, marginRight: "0px" }}
             animate={
               deadlineAt
@@ -176,7 +176,7 @@ const Body = () => {
                 </TooltipContent>
               )}
             </Tooltip>
-          </motion.div>
+          </m.div>
 
           <Controller
             control={form.control}
@@ -235,7 +235,7 @@ const Body = () => {
         />
       </div>
 
-      <motion.div
+      <m.div
         initial={{ height: 0 }}
         animate={expand ? { height: "auto" } : { height: 0 }}
         transition={{
@@ -376,7 +376,7 @@ const Body = () => {
             />
           </div>
 
-          <motion.div
+          <m.div
             initial={{ height: 0, marginBottom: "0px" }}
             animate={
               startTimeBeforeDeadlineError
@@ -389,7 +389,7 @@ const Body = () => {
               <IconExclamationCircle className="w-4 h-4" />
               <span>{t("error.start_before_deadline")}</span>
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Reminder At */}
           <div className="mb-4">
@@ -424,11 +424,11 @@ const Body = () => {
             Tusky Pedia
           </Button>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* FOOTER */}
       <footer className="flex gap-2">
-        <motion.div
+        <m.div
           animate={expand ? { rotate: 140 } : { rotate: 0 }}
           transition={{
             duration: 0.5,
@@ -446,7 +446,7 @@ const Body = () => {
           >
             <IconPlus />
           </Button>
-        </motion.div>
+        </m.div>
 
         <Button
           variant={"outline"}

@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/src/ui/shadcn/components/ui/tooltip";
 import { cn } from "@/src/ui/shadcn/lib/utils";
 import "@/src/ui/styles/globals.tailwind.css";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { domLayout, LazyMotion } from "motion/react";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -26,10 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full flex flex-col custom-scrollbar"
       >
-        <TRPCReactProvider>
-          <TooltipProvider delay={500}>{children}</TooltipProvider>
-          <ReactQueryDevtools />
-        </TRPCReactProvider>
+        <LazyMotion features={domLayout} strict>
+          <TRPCReactProvider>
+            <TooltipProvider delay={500}>{children}</TooltipProvider>
+            <ReactQueryDevtools />
+          </TRPCReactProvider>
+        </LazyMotion>
       </body>
     </html>
   );

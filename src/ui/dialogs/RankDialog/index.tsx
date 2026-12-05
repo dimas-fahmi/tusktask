@@ -1,7 +1,8 @@
 "use client";
 
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { animate, motion, useMotionValue } from "motion/react";
+import { animate, useMotionValue } from "motion/react";
+import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -101,7 +102,7 @@ const Body = () => {
 
   return (
     <div className="mx-auto w-full max-w-md overflow-hidden" ref={containerRef}>
-      <motion.div
+      <m.div
         className="flex gap-4"
         style={{ x }}
         drag="x"
@@ -115,7 +116,7 @@ const Body = () => {
         {cards.map((card) => (
           <RankCard key={card.id} rank={card} />
         ))}
-      </motion.div>
+      </m.div>
 
       <div className="mt-4 flex justify-center items-center gap-4">
         <Button

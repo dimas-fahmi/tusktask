@@ -8,7 +8,8 @@ import {
   type TablerIcon,
 } from "@tabler/icons-react";
 import { cn } from "cn";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Button, type ButtonProps } from "../../shadcn/components/ui/button";
 
 export type IconProcessStatus = "idle" | "pending" | "success" | "error";
@@ -37,7 +38,7 @@ const IconProcessButton = ({
   const Icon = status === "idle" ? (idleIcon ?? ICONS.idle) : ICONS[status];
 
   return (
-    <motion.div
+    <m.div
       initial={{
         rotate: 0,
       }}
@@ -66,7 +67,7 @@ const IconProcessButton = ({
           {Object.keys(ICONS).map(
             (key) =>
               key === status && (
-                <motion.div
+                <m.div
                   key={key}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -78,12 +79,12 @@ const IconProcessButton = ({
                       className,
                     )}
                   />
-                </motion.div>
+                </m.div>
               ),
           )}
         </AnimatePresence>
       </Button>
-    </motion.div>
+    </m.div>
   );
 };
 

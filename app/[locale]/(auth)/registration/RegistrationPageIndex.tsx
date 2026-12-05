@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -36,23 +37,23 @@ const RegistrationPageIndex = () => {
   return (
     <AnimatePresence mode="wait">
       {Render ? (
-        <motion.div
+        <m.div
           key={current}
           initial={{ opacity: 0, y: -5, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 5, scale: 0.9 }}
         >
           <Render />
-        </motion.div>
+        </m.div>
       ) : (
-        <motion.div
+        <m.div
           key={"auth-skeleton"}
           initial={{ opacity: 0, y: -5, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 5, scale: 0.9 }}
         >
           <AuthContentSkeleton />
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
