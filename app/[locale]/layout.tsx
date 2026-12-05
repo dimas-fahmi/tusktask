@@ -3,16 +3,9 @@ import type React from "react";
 import ClientRouteGuard from "@/src/auth/clientRouteGuard";
 import ToastURLProvider from "@/src/provider/toastURLProvider";
 import UserPreferencesProvider from "@/src/provider/userPreferencesProvider";
-import ConfirmationDialog from "@/src/ui/dialogs/ConfirmationDialog";
-import DatePickerDialog from "@/src/ui/dialogs/DatePickerDialog";
-import ImageCropperDialog from "@/src/ui/dialogs/ImageCropperDialog";
-import NewProjectDialog from "@/src/ui/dialogs/NewProjectDialog";
-import NewTaskDialog from "@/src/ui/dialogs/NewTaskDialog";
-import ProjectSettingsDialog from "@/src/ui/dialogs/ProjectSettingsDialog";
-import QuickSettingsDialog from "@/src/ui/dialogs/QuickSettingsDialog";
-import RankDialog from "@/src/ui/dialogs/RankDialog";
-import TaskDialog from "@/src/ui/dialogs/TaskDialog";
+
 import { Toaster } from "@/src/ui/shadcn/components/ui/toast";
+import GlobalDialogs from "./GlobalDialogs";
 
 const LocaleLayout = ({
   children,
@@ -31,15 +24,7 @@ const LocaleLayout = ({
       <Toaster />
 
       {/* DIALOGS */}
-      <QuickSettingsDialog />
-      <ImageCropperDialog />
-      <RankDialog />
-      <NewProjectDialog />
-      <ConfirmationDialog />
-      <ProjectSettingsDialog />
-      <NewTaskDialog />
-      <TaskDialog />
-      <DatePickerDialog />
+      <GlobalDialogs />
     </NextIntlClientProvider>
   );
 };
