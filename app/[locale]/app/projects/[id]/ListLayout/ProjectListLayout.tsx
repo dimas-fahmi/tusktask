@@ -50,7 +50,7 @@ const ProjectListLayout = ({
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout">
         {/* Non-categorized tasks */}
         <m.div
           className="grid grid-cols-1 gap-2"
@@ -59,7 +59,9 @@ const ProjectListLayout = ({
         >
           <div>
             {uncategorizedTasks.map((task) => (
-              <TaskCard key={task.id} task={task} />
+              <m.div key={task.id} layout>
+                <TaskCard key={task.id} task={task} />
+              </m.div>
             ))}
           </div>
 
@@ -83,9 +85,6 @@ const ProjectListLayout = ({
           <m.div
             className="space-y-2 md:px-4"
             layout
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 100 }}
-            exit={{ opacity: 0 }}
             key={"categories-wrapper"}
           >
             <DragDropProvider
@@ -137,14 +136,7 @@ const ProjectListLayout = ({
         </m.div>
 
         {!!archivedTasks.length && (
-          <m.div
-            className="space-y-2 md:px-4"
-            layout
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 100 }}
-            exit={{ opacity: 0 }}
-            key={"archived-tasks"}
-          >
+          <m.div className="space-y-2 md:px-4" layout key={"archived-tasks"}>
             <DragDropProvider
               onDragStart={(e) => {
                 if (isSortable(e.operation.source)) {

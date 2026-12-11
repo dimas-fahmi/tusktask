@@ -317,7 +317,9 @@ const CategoryCard = ({
               >
                 <div className="grid grid-cols-1">
                   {category.tasks.map((task) => (
-                    <TaskCard key={task.id} task={task} />
+                    <m.div key={task.id} layout>
+                      <TaskCard key={task.id} task={task} />
+                    </m.div>
                   ))}
 
                   {!hideNewTaskButton && (
