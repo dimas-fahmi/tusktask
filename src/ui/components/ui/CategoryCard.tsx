@@ -35,7 +35,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/src/ui/shadcn/components/ui/dropdown-menu";
-import TaskCard from "./TaskCard";
+import TaskCard from "../Prefab/TaskCard";
 
 const SharedItems = ({
   category,

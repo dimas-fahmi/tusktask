@@ -9,8 +9,8 @@ import type { CompleteProjectType } from "@/src/db/schema/t-project";
 import { useHandleQueryError } from "@/src/hooks/useHandleQueryError";
 import { useNewTask } from "@/src/hooks/useNewTask";
 import { useTRPC } from "@/src/lib/trpc/client/client";
+import TaskCard from "@/src/ui/components/Prefab/TaskCard";
 import CategoryCard from "@/src/ui/components/ui/CategoryCard";
-import TaskCard from "@/src/ui/components/ui/TaskCard";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 
 const ProjectListLayout = ({

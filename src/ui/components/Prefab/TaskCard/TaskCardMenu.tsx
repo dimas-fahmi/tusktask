@@ -1,0 +1,104 @@
+"use client";
+
+import {
+  IconArchive,
+  IconArrowUp,
+  IconCircleCheck,
+  IconPencil,
+  IconTrash,
+} from "@tabler/icons-react";
+import { formatDistance } from "date-fns";
+import { useTranslations } from "next-intl";
+import type { TaskSelectType } from "@/src/db/schema/t-task";
+import { useDateLocale } from "@/src/hooks/useDateLocale";
+import { useTaskActions } from "@/src/hooks/useTaskActions";
+import { useTaskDialog } from "@/src/hooks/useTaskDialog";
+import {
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+} from "@/src/ui/shadcn/components/ui/context-menu";
+
+export const TaskCardMenu = ({
+  task,
+  isPending,
+  setIsPending,
+}: {
+  task: TaskSelectType;
+  isPending: boolean;
+  setIsPending: (val: boolean) => void;
+}) => {
+  const t = useTranslations();
+
+  const TaskDialog = useTaskDialog((s) => s.openDialog);
+
+  const dateLocale = useDateLocale();
+
+  const { delete: deleteTask } = useTaskActions({ task, setIsPending });
+
+  return (
+    <>
+      {task.deadlineAt && (
+        <ContextMenuGroup>
+          <ContextMenuItem>
+            <div className="space-y-2">
+              <div className="text-xs space-y-2">
+                <p className="font-extralight opacity-70">
+                  {t("common.deadline_time")}
+                </p>
+                <p className="capitalize">
+                  {formatDistance(task.deadlineAt, new Date(), {
+                    locale: dateLocale,
+                  })}
+                </p>
+              </div>
+            </div>
+          </ContextMenuItem>
+        </ContextMenuGroup>
+      )}
+
+      {/* Task menu */}
+      <ContextMenuGroup>
+        <ContextMenuLabel>{t("common.task_menu")}</ContextMenuLabel>
+
+        <ContextMenuItem
+          disabled={isPending}
+          onClick={() => {
+            TaskDialog(task.id);
+          }}
+        >
+          <IconArrowUp /> <span>{t("common.open")}</span>
+        </ContextMenuItem>
+
+        <ContextMenuItem disabled={isPending}>
+          <IconCircleCheck /> <span>{t("common.cross_out")}</span>
+        </ContextMenuItem>
+
+        <ContextMenuItem disabled={isPending}>
+          <IconPencil /> <span>{t("common.edit")}</span>
+        </ContextMenuItem>
+
+        <ContextMenuSeparator />
+
+        <ContextMenuItem disabled={isPending}>
+          <IconArchive /> <span>{t("common.archive")}</span>
+        </ContextMenuItem>
+
+        <ContextMenuSeparator />
+
+        <ContextMenuItem
+          disabled={isPending}
+          variant="destructive"
+          onClick={() => {
+            deleteTask().mutate({
+              taskId: task.id,
+            });
+          }}
+        >
+          <IconTrash /> <span>{t("common.delete")}</span>
+        </ContextMenuItem>
+      </ContextMenuGroup>
+    </>
+  );
+};
