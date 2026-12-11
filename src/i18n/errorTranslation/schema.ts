@@ -201,8 +201,11 @@ export const etzs = {
   getTasksInput() {
     return z.object({
       name: this.taskName().optional(),
-      projectId: this.uuidv7(undefined, "projectId"),
-      taskCategoryId: this.uuidv7(undefined, "taskCategoryId"),
+      projectId: this.uuidv7(undefined, "projectId").optional(),
+      taskCategoryId: this.uuidv7(undefined, "taskCategoryId")
+        .optional()
+        .nullable(),
+      isArchived: z.boolean().optional(),
     });
   },
 
