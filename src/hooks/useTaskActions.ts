@@ -72,6 +72,7 @@ export const useTaskActions = ({
 
     onSettled: (_d, _err, _var, _omr, ctx) => {
       c_taskDetail.ou.update.onSettled(task?.id, ctx);
+      c_projectDetail.ou.tasks.update.onSettled(task?.projectId, ctx);
     },
   });
 

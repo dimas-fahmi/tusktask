@@ -107,6 +107,17 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
             }
           },
         },
+        update: {
+          onSettled: (id: string | undefined, ctx: MutationFunctionContext) => {
+            if (id) {
+              ctx.client.invalidateQueries({
+                queryKey: trpc.project.getProjectDetail.queryKey({
+                  id,
+                }),
+              });
+            }
+          },
+        },
       },
     },
   };
