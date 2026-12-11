@@ -36,6 +36,7 @@ export const getProjectDetailProc = createBaseProcedure
             },
           },
           uncategorizedTasks: true,
+          archivedTasks: true,
         },
       });
 

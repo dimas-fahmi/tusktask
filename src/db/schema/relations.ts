@@ -85,6 +85,18 @@ export const _relations = defineRelations(schema, (r) => ({
         taskCategoryId: {
           isNull: true,
         },
+        archivedAt: {
+          isNull: true,
+        },
+      },
+    }),
+    archivedTasks: r.many.task({
+      from: r.project.id,
+      to: r.task.projectId,
+      where: {
+        archivedAt: {
+          isNotNull: true,
+        },
       },
     }),
   },
