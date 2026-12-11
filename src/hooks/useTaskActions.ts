@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { projectDetailCollections } from "../db/collections/project/projectDetail";
+import { archivedTasksCollections } from "../db/collections/task/archivedTasks";
 import { taskDetailCollections } from "../db/collections/task/taskDetail";
 import type { TaskSelectType } from "../db/schema/t-task";
 import { etm } from "../i18n/errorTranslation/init";
@@ -42,6 +43,7 @@ export const useTaskActions = ({
 
   const c_taskDetail = taskDetailCollections(trpc);
   const c_projectDetail = projectDetailCollections(trpc);
+  const c_archivedTasks = archivedTasksCollections(trpc);
 
   // Update Task
   const updateMutation = useMutation({
@@ -73,6 +75,7 @@ export const useTaskActions = ({
     onSettled: (_d, _err, _var, _omr, ctx) => {
       c_taskDetail.ou.update.onSettled(task?.id, ctx);
       c_projectDetail.ou.tasks.update.onSettled(task?.projectId, ctx);
+      c_archivedTasks.ou.tasks.update.onSettled(ctx);
     },
   });
 
