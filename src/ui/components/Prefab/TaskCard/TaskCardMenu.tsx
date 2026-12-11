@@ -2,6 +2,7 @@
 
 import {
   IconArchive,
+  IconArchiveOff,
   IconArrowUp,
   IconCircleCheck,
   IconPencil,
@@ -35,7 +36,10 @@ export const TaskCardMenu = ({
 
   const dateLocale = useDateLocale();
 
-  const { delete: deleteTask } = useTaskActions({ task, setIsPending });
+  const { delete: deleteTask, update: updateTask } = useTaskActions({
+    task,
+    setIsPending,
+  });
 
   return (
     <>
@@ -81,8 +85,26 @@ export const TaskCardMenu = ({
 
         <ContextMenuSeparator />
 
-        <ContextMenuItem disabled={isPending}>
-          <IconArchive /> <span>{t("common.archive")}</span>
+        <ContextMenuItem
+          disabled={isPending}
+          onClick={() => {
+            updateTask().mutate({
+              taskId: task.id,
+              data: {
+                archivedAt: task.archivedAt ? null : new Date(),
+              },
+            });
+          }}
+        >
+          {task.archivedAt ? (
+            <>
+              <IconArchiveOff /> <span>{t("common.archived")}</span>
+            </>
+          ) : (
+            <>
+              <IconArchive /> <span>{t("common.archive")}</span>
+            </>
+          )}
         </ContextMenuItem>
 
         <ContextMenuSeparator />
