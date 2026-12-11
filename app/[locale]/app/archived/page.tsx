@@ -1,4 +1,41 @@
-const ArchivedPage = () => {
-  return <div>ArchivedPage</div>;
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { getEnv } from "@/src/app/env";
+import IconRenderer from "@/src/ui/components/IconRenderer";
+import ArchivedTasksPageIndex from "./ArchivedTasksPageIndex";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+
+  return {
+    title: `${t("page.archive_page.title")} | ${getEnv("NEXT_PUBLIC_APP_NAME")}`,
+    description: `${t("page.archive_page.desc")}`,
+  };
+}
+
+const ArchivedPage = async () => {
+  const t = await getTranslations();
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-4">
+        <h1 className="text-3xl font-semibold flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-1 w-9 h-9 bg-primary flex items-center justify-center text-primary-foreground rounded-md overflow-hidden">
+              <IconRenderer iconName={"archive"} />
+            </div>
+            <span>{t("page.archive_page.title")}</span>
+          </div>
+        </h1>
+
+        <p className="opacity-70 text-sm font-light">
+          {t("page.archive_page.desc")}
+        </p>
+      </header>
+
+      <ArchivedTasksPageIndex />
+    </div>
+  );
 };
+
 export default ArchivedPage;
