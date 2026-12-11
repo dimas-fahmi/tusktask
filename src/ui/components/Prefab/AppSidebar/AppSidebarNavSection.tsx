@@ -69,6 +69,11 @@ const AppSidebarNavSection = () => {
           label: t("common.calendar"),
           href: route.calendar(),
         },
+        {
+          iconName: "folder",
+          label: t("common.archive"),
+          href: route.archivedTasks(),
+        },
       ],
     },
     {

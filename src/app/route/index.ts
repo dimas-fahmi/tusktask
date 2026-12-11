@@ -50,6 +50,10 @@ const route = {
   noProject() {
     return `/no-project`;
   },
+
+  archivedTasks() {
+    return `${this.app()}/archived`;
+  },
 } as const;
 
 export default route;
