@@ -1,6 +1,11 @@
 "use client";
 
-import { IconCircle, IconCircleCheck, IconDots } from "@tabler/icons-react";
+import {
+  IconArchive,
+  IconCircle,
+  IconCircleCheck,
+  IconDots,
+} from "@tabler/icons-react";
 import { cn } from "cn";
 import { isPast } from "date-fns";
 import { useTranslations } from "next-intl";
@@ -52,29 +57,35 @@ const TaskCard = ({ task }: { task: TaskSelectType }) => {
                 className={cn(
                   "group/check relative text-start flex items-center gap-2",
                 )}
-                disabled={isPending}
+                disabled={isPending || !!task?.archivedAt}
                 onClick={(e) => {
                   e.stopPropagation();
                 }}
               >
-                <IconCircle
-                  stroke={1}
-                  className={cn(
-                    "w-5 h-5 transition-all duration-200",
-                    task.completedAt
-                      ? "opacity-0 group-hover/check:opacity-100"
-                      : "opacity-100 group-hover/check:opacity-0",
-                  )}
-                />
-                <IconCircleCheck
-                  stroke={1}
-                  className={cn(
-                    "w-5 h-5 transition-all duration-200 absolute inset-0",
-                    task.completedAt
-                      ? "opacity-100 group-hover/check:opacity-0"
-                      : "opacity-0 group-hover/check:opacity-100",
-                  )}
-                />
+                {task?.archivedAt ? (
+                  <IconArchive stroke={1} className="w-5 h-5" />
+                ) : (
+                  <>
+                    <IconCircle
+                      stroke={1}
+                      className={cn(
+                        "w-5 h-5 transition-all duration-200",
+                        task.completedAt
+                          ? "opacity-0 group-hover/check:opacity-100"
+                          : "opacity-100 group-hover/check:opacity-0",
+                      )}
+                    />
+                    <IconCircleCheck
+                      stroke={1}
+                      className={cn(
+                        "w-5 h-5 transition-all duration-200 absolute inset-0",
+                        task.completedAt
+                          ? "opacity-100 group-hover/check:opacity-0"
+                          : "opacity-0 group-hover/check:opacity-100",
+                      )}
+                    />
+                  </>
+                )}
               </button>
 
               <div className="flex flex-col gap-0.5 select-none">
