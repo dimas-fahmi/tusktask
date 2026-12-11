@@ -51,5 +51,7 @@
   "dashboard": "Dashboard",
   "calendar_event": "Calendar Event",
   "calendar_week": "Calendar Week",
-  "help": "Help"
+  "help": "Help",
+
+  "archive": "Archive"
 }

@@ -1,4 +1,5 @@
 import {
+  IconArchive,
   IconBeach,
   IconBell,
   IconBookmark,
@@ -210,6 +211,10 @@ export const ICONS = {
   },
   pencil: {
     icon: IconPencil,
+  },
+
+  archive: {
+    icon: IconArchive,
   },
 } as const satisfies Record<
   string,
