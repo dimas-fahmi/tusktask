@@ -163,5 +163,10 @@
 
   "lear_more": "Pelajari Lebih Lanjut",
 
-  "no_desc": "Tanpa deskripsi"
+  "no_desc": "Tanpa deskripsi",
+
+  "no_archived_task_message": {
+    "title": "Tidak Ada Tugas",
+    "desc": "Kerja bagus, tidak ada tugas yang diarsipkan."
+  }
 }

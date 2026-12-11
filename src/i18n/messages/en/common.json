@@ -163,5 +163,10 @@
 
   "learn_more": "Learn More",
 
-  "no_desc": "No description"
+  "no_desc": "No description",
+
+  "no_archived_task_message": {
+    "title": "No Tasks Archived",
+    "desc": "Well done, no tasks are archived."
+  }
 }
