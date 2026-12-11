@@ -11,5 +11,10 @@
   "no_projects": {
     "title": "Tidak Ada Proyek",
     "desc": "Proyek adalah ruang kerja Anda; fitur ini juga membantu Anda mengatur tugas dengan lebih mudah. Mari kita buat satu."
+  },
+
+  "archive_page": {
+    "title": "Tugas Yang Diarsipkan",
+    "desc": "Ini adalah semua tugas-tugas yang kamu arsipkan."
   }
 }

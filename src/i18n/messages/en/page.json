@@ -11,5 +11,10 @@
   "no_projects": {
     "title": "No Projects",
     "desc": "A project is your workspace; it also helps you organize tasks more easily. Let's create one."
+  },
+
+  "archive_page": {
+    "title": "Archived Tasks",
+    "desc": "This is all of your archived tasks."
   }
 }
