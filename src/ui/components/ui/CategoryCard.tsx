@@ -44,6 +44,7 @@ const SharedItems = ({
   editMode,
   setEditMode,
   handleSave,
+  disabledEdit,
 }: {
   category: TaskCategorySelectType;
   isPending: boolean;
@@ -51,6 +52,7 @@ const SharedItems = ({
   editMode: boolean;
   setEditMode: (value: boolean) => void;
   handleSave: () => void;
+  disabledEdit?: boolean;
 }) => {
   const t = useTranslations();
 
@@ -92,7 +94,7 @@ const SharedItems = ({
           </ContextMenuItem>
         )}
         <ContextMenuItem
-          disabled={isPending || editMode}
+          disabled={isPending || editMode || disabledEdit}
           onClick={() => {
             setEditMode(true);
           }}
@@ -101,7 +103,7 @@ const SharedItems = ({
         </ContextMenuItem>
         <ContextMenuItem
           variant="destructive"
-          disabled={isPending || editMode}
+          disabled={isPending || editMode || disabledEdit}
           onClick={() => {
             deleteCategory.mutate({
               projectId: category.projectId,
@@ -120,10 +122,14 @@ const CategoryCard = ({
   category,
   index,
   dragging,
+  disabledEdit,
+  hideNewTaskButton,
 }: {
   category: TaskCategoryWithTasks;
   index: number;
   dragging?: string | null;
+  disabledEdit?: boolean;
+  hideNewTaskButton?: boolean;
 }) => {
   const t = useTranslations();
 
@@ -206,6 +212,7 @@ const CategoryCard = ({
                 isPending ? "animate-pulse" : "",
               )}
               onDoubleClick={() => {
+                if (disabledEdit) return;
                 setEditMode(!editMode);
               }}
             >
@@ -293,6 +300,7 @@ const CategoryCard = ({
                           editMode,
                           setEditMode,
                           handleSave,
+                          disabledEdit,
                         }}
                       />
                     </DropdownMenuContent>
@@ -305,26 +313,28 @@ const CategoryCard = ({
                   height: "auto",
                 }}
                 animate={expand ? { height: "auto" } : { height: 0 }}
-                className="overflow-hidden"
+                className={`overflow-hidden`}
               >
                 <div className="grid grid-cols-1">
                   {category.tasks.map((task) => (
                     <TaskCard key={task.id} task={task} />
                   ))}
 
-                  <Button
-                    disabled={isPending}
-                    variant={"ghost"}
-                    className={"justify-start opacity-70 hover:opacity-100"}
-                    onClick={() => {
-                      newTaskDialog({
-                        projectId: category.projectId,
-                        taskCategoryId: category.id,
-                      });
-                    }}
-                  >
-                    <IconPlus /> <span>{t("common.new_task")}</span>
-                  </Button>
+                  {!hideNewTaskButton && (
+                    <Button
+                      disabled={isPending}
+                      variant={"ghost"}
+                      className={"justify-start opacity-70 hover:opacity-100"}
+                      onClick={() => {
+                        newTaskDialog({
+                          projectId: category.projectId,
+                          taskCategoryId: category.id,
+                        });
+                      }}
+                    >
+                      <IconPlus /> <span>{t("common.new_task")}</span>
+                    </Button>
+                  )}
                 </div>
               </m.div>
             </div>
@@ -340,6 +350,7 @@ const CategoryCard = ({
               editMode,
               setEditMode,
               handleSave,
+              disabledEdit,
             }}
           />
         </ContextMenuContent>

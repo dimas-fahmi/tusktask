@@ -55,4 +55,5 @@ export type CompleteProjectType = ProjectSelectType & {
     tasks: TaskSelectType[];
   })[];
   uncategorizedTasks: TaskSelectType[];
+  archivedTasks: TaskSelectType[];
 };

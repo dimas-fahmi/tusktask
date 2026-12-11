@@ -2,6 +2,7 @@ import { DragDropProvider } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { IconPlus } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
+import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -43,84 +44,137 @@ const ProjectListLayout = ({
   });
 
   const uncategorizedTasks = projectData?.uncategorizedTasks ?? [];
+  const archivedTasks = projectData?.archivedTasks ?? [];
 
   const newTaskDialog = useNewTask((s) => s.open);
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      {/* Non-categorized tasks */}
-      <m.div className="grid grid-cols-1 gap-2" layout>
-        <div>
-          {uncategorizedTasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
-          ))}
-        </div>
-
-        {/* New Button */}
-        <Button
-          variant={"ghost"}
-          className={"justify-start opacity-70 hover:opacity-100"}
-          onClick={() => {
-            newTaskDialog({
-              projectId: projectData.id,
-              taskCategoryId: null,
-            });
-          }}
+      <AnimatePresence mode="wait">
+        {/* Non-categorized tasks */}
+        <m.div
+          className="grid grid-cols-1 gap-2"
+          layout
+          key={"uncategorized-tasks"}
         >
-          <IconPlus /> <span>{t("common.new_task")}</span>
-        </Button>
-      </m.div>
+          <div>
+            {uncategorizedTasks.map((task) => (
+              <TaskCard key={task.id} task={task} />
+            ))}
+          </div>
 
-      {/* Categories Container */}
-      {!!categories.length && (
-        <m.div className="space-y-2 md:px-4" layout>
-          <DragDropProvider
-            onDragStart={(e) => {
-              if (isSortable(e.operation.source)) {
-                setIsDragging(e.operation.source.id as string);
-              }
-            }}
-            onDragEnd={() => {
-              setIsDragging(null);
+          {/* New Button */}
+          <Button
+            variant={"ghost"}
+            className={"justify-start opacity-70 hover:opacity-100"}
+            onClick={() => {
+              newTaskDialog({
+                projectId: projectData.id,
+                taskCategoryId: null,
+              });
             }}
           >
-            {categories
-              .sort((a, b) => {
-                if (!a.projectOrderKey) return 1;
-                if (!b.projectOrderKey) return -1;
-
-                return a.projectOrderKey.localeCompare(b.projectOrderKey);
-              })
-              .map((category, index) => (
-                <CategoryCard
-                  key={category.id}
-                  category={category}
-                  index={index}
-                  dragging={isDragging}
-                />
-              ))}
-          </DragDropProvider>
+            <IconPlus /> <span>{t("common.new_task")}</span>
+          </Button>
         </m.div>
-      )}
 
-      {/* Categorized Task */}
-      <m.div className="grid grid-cols-1 gap-2" layout>
-        {/* New Button */}
-        <Button
-          disabled={createCategory.isPending || !projectData?.id}
-          variant={"ghost"}
-          className={"justify-start opacity-70 hover:opacity-100"}
-          onClick={() => {
-            if (!projectData?.id) return;
+        {/* Categories Container */}
+        {!!categories.length && (
+          <m.div
+            className="space-y-2 md:px-4"
+            layout
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 100 }}
+            exit={{ opacity: 0 }}
+            key={"categories-wrapper"}
+          >
+            <DragDropProvider
+              onDragStart={(e) => {
+                if (isSortable(e.operation.source)) {
+                  setIsDragging(e.operation.source.id as string);
+                }
+              }}
+              onDragEnd={() => {
+                setIsDragging(null);
+              }}
+            >
+              {categories
+                .sort((a, b) => {
+                  if (!a.projectOrderKey) return 1;
+                  if (!b.projectOrderKey) return -1;
 
-            createCategory.mutate({
-              projectId: projectData.id,
-            });
-          }}
-        >
-          <IconPlus /> <span>{t("common.new_category")}</span>
-        </Button>
-      </m.div>
+                  return a.projectOrderKey.localeCompare(b.projectOrderKey);
+                })
+                .map((category, index) => (
+                  <CategoryCard
+                    key={category.id}
+                    category={category}
+                    index={index}
+                    dragging={isDragging}
+                  />
+                ))}
+            </DragDropProvider>
+          </m.div>
+        )}
+
+        {/* Categorized Task */}
+        <m.div className="grid grid-cols-1 gap-2" layout key={"new-buttons"}>
+          {/* New Button */}
+          <Button
+            disabled={createCategory.isPending || !projectData?.id}
+            variant={"ghost"}
+            className={"justify-start opacity-70 hover:opacity-100"}
+            onClick={() => {
+              if (!projectData?.id) return;
+
+              createCategory.mutate({
+                projectId: projectData.id,
+              });
+            }}
+          >
+            <IconPlus /> <span>{t("common.new_category")}</span>
+          </Button>
+        </m.div>
+
+        {!!archivedTasks.length && (
+          <m.div
+            className="space-y-2 md:px-4"
+            layout
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 100 }}
+            exit={{ opacity: 0 }}
+            key={"archived-tasks"}
+          >
+            <DragDropProvider
+              onDragStart={(e) => {
+                if (isSortable(e.operation.source)) {
+                  setIsDragging(e.operation.source.id as string);
+                }
+              }}
+              onDragEnd={() => {
+                setIsDragging(null);
+              }}
+            >
+              <CategoryCard
+                key={"archived-tasks"}
+                category={{
+                  createdAt: new Date(),
+                  id: "archived-tasks",
+                  name: "Archived Tasks",
+                  lastTaskOrderKey: null,
+                  projectId: projectData.id,
+                  projectOrderKey: null,
+                  tasks: archivedTasks,
+                }}
+                index={0}
+                dragging={isDragging}
+                hideNewTaskButton
+                disabledEdit
+              />
+            </DragDropProvider>
+          </m.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
