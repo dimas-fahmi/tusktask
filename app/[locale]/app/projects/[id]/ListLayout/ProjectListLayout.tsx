@@ -58,11 +58,27 @@ const ProjectListLayout = ({
           key={"uncategorized-tasks"}
         >
           <div>
-            {uncategorizedTasks.map((task) => (
-              <m.div key={task.id} layout>
-                <TaskCard key={task.id} task={task} />
-              </m.div>
-            ))}
+            {uncategorizedTasks
+              .sort((a, b) => {
+                if (!a.deadlineAt && b.deadlineAt) {
+                  return 1;
+                }
+
+                if (a.deadlineAt && !b.deadlineAt) {
+                  return -1;
+                }
+
+                if (!a.deadlineAt || !b.deadlineAt) {
+                  return -1;
+                }
+
+                return a.deadlineAt.getTime() - b.deadlineAt.getTime();
+              })
+              .map((task) => (
+                <m.div key={task.id} layout>
+                  <TaskCard key={task.id} task={task} />
+                </m.div>
+              ))}
           </div>
 
           {/* New Button */}
