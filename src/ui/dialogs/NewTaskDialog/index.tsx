@@ -70,8 +70,11 @@ const Body = () => {
   const t = useTranslations();
   const locale = useLocale();
   const { translate } = useErrorTranslation();
-  const [data, reset] = useNewTask(useShallow((s) => [s.data, s.reset]));
+  const [data, reset, open] = useNewTask(
+    useShallow((s) => [s.data, s.reset, s.open]),
+  );
   const [expand, setExpand] = useState(false);
+  const [openNext, setOpenNext] = useState(false);
 
   const [deadlineManual, setDeadlineManual] = useState(false);
 
@@ -130,6 +133,20 @@ const Body = () => {
         });
       }
 
+      if (openNext && data) {
+        const oldData = data;
+
+        reset();
+
+        const t = setTimeout(() => {
+          open(oldData);
+        }, 300);
+
+        setOpenNext(false);
+
+        return () => clearTimeout(t);
+      }
+
       reset();
     },
   });
@@ -137,16 +154,18 @@ const Body = () => {
   const startTimeBeforeDeadlineError =
     startAt && deadlineAt ? startAt.getTime() > deadlineAt.getTime() : false;
 
+  const onSubmit = form.handleSubmit((data) => {
+    if (!form.formState.isValid) return;
+
+    createTask({
+      ...data,
+    });
+  });
+
   return (
     <form
       className="flex flex-col gap-4 overflow-hidden max-h-full"
-      onSubmit={form.handleSubmit((data) => {
-        if (!form.formState.isValid) return;
-
-        createTask({
-          ...data,
-        });
-      })}
+      onSubmit={onSubmit}
     >
       {/* Body */}
       <div className="space-y-1.5">
@@ -213,6 +232,14 @@ const Body = () => {
                   if (e.key === "ArrowUp") {
                     e.preventDefault();
                     setExpand(false);
+                  }
+
+                  if (e.ctrlKey || e.metaKey) {
+                    if (e.key === "Enter" && data) {
+                      e.preventDefault();
+                      setOpenNext(true);
+                      onSubmit();
+                    }
                   }
                 }}
               />
