@@ -45,7 +45,11 @@ export const TaskCardMenu = ({
     <>
       {task.deadlineAt && (
         <ContextMenuGroup>
-          <ContextMenuItem>
+          <ContextMenuItem
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+          >
             <div className="space-y-2">
               <div className="text-xs space-y-2">
                 <p className="font-extralight opacity-70">
@@ -68,18 +72,29 @@ export const TaskCardMenu = ({
 
         <ContextMenuItem
           disabled={isPending}
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             TaskDialog(task.id);
           }}
         >
           <IconArrowUp /> <span>{t("common.open")}</span>
         </ContextMenuItem>
 
-        <ContextMenuItem disabled={isPending}>
+        <ContextMenuItem
+          disabled={isPending}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+        >
           <IconCircleCheck /> <span>{t("common.cross_out")}</span>
         </ContextMenuItem>
 
-        <ContextMenuItem disabled={isPending}>
+        <ContextMenuItem
+          disabled={isPending}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+        >
           <IconPencil /> <span>{t("common.edit")}</span>
         </ContextMenuItem>
 
@@ -87,7 +102,9 @@ export const TaskCardMenu = ({
 
         <ContextMenuItem
           disabled={isPending}
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
+
             updateTask().mutate({
               taskId: task.id,
               data: {
@@ -112,7 +129,8 @@ export const TaskCardMenu = ({
         <ContextMenuItem
           disabled={isPending}
           variant="destructive"
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             deleteTask().mutate({
               taskId: task.id,
             });
