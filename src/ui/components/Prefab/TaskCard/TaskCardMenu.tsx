@@ -14,6 +14,7 @@ import type { TaskSelectType } from "@/src/db/schema/t-task";
 import { useDateLocale } from "@/src/hooks/useDateLocale";
 import { useTaskActions } from "@/src/hooks/useTaskActions";
 import { useTaskDialog } from "@/src/hooks/useTaskDialog";
+import { useTaskUpdateDialog } from "@/src/hooks/useTaskUpdateDialog";
 import {
   ContextMenuGroup,
   ContextMenuItem,
@@ -40,6 +41,8 @@ export const TaskCardMenu = ({
     task,
     setIsPending,
   });
+
+  const openTaskUpdateDialog = useTaskUpdateDialog((s) => s.open);
 
   return (
     <>
@@ -93,6 +96,9 @@ export const TaskCardMenu = ({
           disabled={isPending}
           onClick={(e) => {
             e.stopPropagation();
+            openTaskUpdateDialog({
+              taskData: task,
+            });
           }}
         >
           <IconPencil /> <span>{t("common.edit")}</span>
