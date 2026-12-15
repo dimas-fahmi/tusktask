@@ -1,6 +1,7 @@
 import { IconDots, IconPencil, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useTaskActions } from "@/src/hooks/useTaskActions";
+import { useTaskUpdateDialog } from "@/src/hooks/useTaskUpdateDialog";
 import IconRenderer from "../../components/IconRenderer";
 import { Button } from "../../shadcn/components/ui/button";
 import {
@@ -23,6 +24,8 @@ const TaskDialogControlBar = () => {
 
   const { delete: deleteTask } = useTaskActions({ task: taskDetail });
 
+  const openTaskUpdateDialog = useTaskUpdateDialog((s) => s.open);
+
   return (
     <div className="px-4 py-2 md:bg-primary md:text-primary-foreground text-xs flex items-center justify-between gap-4">
       <div className="flex items-center gap-1">
@@ -38,6 +41,11 @@ const TaskDialogControlBar = () => {
           variant={"ghost"}
           size={isMobile ? "icon" : "icon-xs"}
           className={"hidden md:flex"}
+          onClick={() => {
+            openTaskUpdateDialog({
+              taskData: taskDetail,
+            });
+          }}
         >
           <IconPencil />
         </Button>
@@ -59,12 +67,18 @@ const TaskDialogControlBar = () => {
             <DropdownMenuGroup>
               <DropdownMenuLabel>{t("common.task_menu")}</DropdownMenuLabel>
 
-              {/* TODO: Register new icons for: Edit and Close */}
-              <DropdownMenuItem>
-                <IconRenderer iconName={"help"} />
+              <DropdownMenuItem
+                onClick={() => {
+                  openTaskUpdateDialog({
+                    taskData: taskDetail,
+                  });
+                }}
+              >
+                <IconRenderer iconName={"pencil"} />
                 {t("common.edit")}
               </DropdownMenuItem>
 
+              {/* TODO: Register new icons for: Close */}
               <DropdownMenuItem>
                 <IconRenderer iconName={"airplane"} />
                 {t("common.close")}
