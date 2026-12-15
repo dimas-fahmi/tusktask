@@ -6,11 +6,13 @@ import { useState } from "react";
 const Dropdown_A = ({
   children,
   title,
+  defaultOpen,
   ...props
 }: React.ComponentPropsWithoutRef<"div"> & {
   title?: string;
+  defaultOpen?: boolean;
 }) => {
-  const [expand, setExpand] = useState(true);
+  const [expand, setExpand] = useState(defaultOpen ?? true);
 
   return (
     <div
@@ -36,9 +38,13 @@ const Dropdown_A = ({
       </button>
 
       <m.div
-        initial={{
-          height: "auto",
-        }}
+        initial={
+          expand
+            ? {
+                height: "auto",
+              }
+            : { height: 0 }
+        }
         animate={expand ? { height: "auto" } : { height: 0 }}
         className="overflow-hidden"
       >
