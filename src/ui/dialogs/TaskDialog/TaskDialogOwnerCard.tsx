@@ -1,6 +1,7 @@
 "use client";
 
 import { IconDots } from "@tabler/icons-react";
+import Dropdown_A from "../../components/ui/DropdownA";
 import {
   Avatar,
   AvatarFallback,
@@ -8,13 +9,12 @@ import {
 } from "../../shadcn/components/ui/avatar";
 import { Button } from "../../shadcn/components/ui/button";
 import { useTaskDialogCtx } from ".";
-import TaskDialogControlSection from "./TaskDialogControlSection";
 
 const TaskDialogOwnerCard = () => {
   const { taskDetail } = useTaskDialogCtx();
 
   return (
-    <TaskDialogControlSection title="Owner">
+    <Dropdown_A title="Owner">
       <div className="flex items-center gap-2 p-2 border border-transparent hover:border-border transition-all duration-300 rounded-md">
         <Avatar>
           {taskDetail.user.image && <AvatarImage src={taskDetail.user.image} />}
@@ -34,7 +34,7 @@ const TaskDialogOwnerCard = () => {
           </Button>
         </div>
       </div>
-    </TaskDialogControlSection>
+    </Dropdown_A>
   );
 };
 

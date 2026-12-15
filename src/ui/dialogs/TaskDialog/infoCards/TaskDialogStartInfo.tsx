@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useDateLocale } from "@/src/hooks/useDateLocale";
 import { useTaskActions } from "@/src/hooks/useTaskActions";
 import { DatePickerPopover } from "@/src/ui/components/Prefab/DatePickerPopover";
+import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 import {
   Tooltip,
   TooltipContent,
@@ -12,7 +13,6 @@ import {
 import { capitalizeFirstLetter } from "@/src/utils/capitalizeFirstLetter";
 import { useTaskDialogCtx } from "..";
 import TaskDialogControlButton from "../TaskDialogControlButton";
-import TaskDialogControlSection from "../TaskDialogControlSection";
 
 const TaskDialogStartInfo = () => {
   const [date, setDate] = useState<Date | null>(null);
@@ -29,7 +29,7 @@ const TaskDialogStartInfo = () => {
   const { update } = useTaskActions({ task: taskDetail });
 
   return (
-    <TaskDialogControlSection title={t("common.start_time")}>
+    <Dropdown_A title={t("common.start_time")}>
       <DatePickerPopover
         date={date}
         setDate={setDate}
@@ -74,7 +74,7 @@ const TaskDialogStartInfo = () => {
           </Tooltip>
         )}
       />
-    </TaskDialogControlSection>
+    </Dropdown_A>
   );
 };
 export default TaskDialogStartInfo;

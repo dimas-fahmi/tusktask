@@ -3,7 +3,7 @@ import { cn } from "cn";
 import * as m from "motion/react-m";
 import { useState } from "react";
 
-const TaskDialogControlSection = ({
+const Dropdown_A = ({
   children,
   title,
   ...props
@@ -47,4 +47,5 @@ const TaskDialogControlSection = ({
     </div>
   );
 };
-export default TaskDialogControlSection;
+
+export default Dropdown_A;

@@ -4,10 +4,10 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useTaskActions } from "@/src/hooks/useTaskActions";
 import { PriorityPickerPopover } from "@/src/ui/components/Prefab/PriorityPickerPopover";
+import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 import { getTaskPriorityLabel } from "@/src/utils/getTaskPriorityLabel";
 import { useTaskDialogCtx } from "..";
 import TaskDialogControlButton from "../TaskDialogControlButton";
-import TaskDialogControlSection from "../TaskDialogControlSection";
 
 const TaskDialogPriorityInfo = () => {
   const { taskDetail } = useTaskDialogCtx();
@@ -22,7 +22,7 @@ const TaskDialogPriorityInfo = () => {
   }, [taskDetail]);
 
   return (
-    <TaskDialogControlSection title={t("common.priority")}>
+    <Dropdown_A title={t("common.priority")}>
       <PriorityPickerPopover
         {...{ priority, setPriority }}
         hideSaveButton
@@ -45,7 +45,7 @@ const TaskDialogPriorityInfo = () => {
           />
         )}
       />
-    </TaskDialogControlSection>
+    </Dropdown_A>
   );
 };
 export default TaskDialogPriorityInfo;
