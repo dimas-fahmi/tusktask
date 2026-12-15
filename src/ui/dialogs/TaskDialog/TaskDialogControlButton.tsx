@@ -5,6 +5,9 @@ import IconRenderer from "../../components/IconRenderer";
 import type { IconName } from "../../components/IconRenderer/collections";
 import { Button, type ButtonProps } from "../../shadcn/components/ui/button";
 
+/**
+ * @deprecated use `TaskActionControlButton`
+ */
 const TaskDialogControlButton = ({
   children,
   className,
