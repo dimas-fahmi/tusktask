@@ -22,5 +22,10 @@
     "default_label": "Pilih Tanggal & Waktu",
     "placeholder": "Jam 5 sore atau besok jam 2",
     "describer": "Jelaskan kapan atau pilih tanggalmu secara manual"
+  },
+
+  "UpdateTaskDialog": {
+    "title": "Rubah Tugas",
+    "desc": "Rubah informasi tugas"
   }
 }
