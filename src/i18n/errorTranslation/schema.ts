@@ -215,20 +215,24 @@ export const etzs = {
     });
   },
 
+  updateTaskInputData() {
+    return z.object({
+      name: this.taskName().optional(),
+      description: this.description().optional(),
+      completedAt: this.date().optional().nullable(),
+      startAt: this.date().optional().nullable(),
+      deadlineAt: this.date().optional().nullable(),
+      priority: this.number_min_max(0, 100).optional(),
+      projectOrderKey: this.string_max(568).optional().nullable(),
+      taskCategoryOrderKey: this.string_max(568).optional().nullable(),
+      archivedAt: this.date().optional().nullable(),
+    });
+  },
+
   updateTaskInput() {
     return z.object({
       taskId: this.uuidv7(undefined, "taskId"),
-      data: z.object({
-        name: this.taskName().optional(),
-        description: this.description().optional(),
-        completedAt: this.date().optional().nullable(),
-        startAt: this.date().optional().nullable(),
-        deadlineAt: this.date().optional().nullable(),
-        priority: this.number_min_max(0, 100).optional(),
-        projectOrderKey: this.string_max(568).optional().nullable(),
-        taskCategoryOrderKey: this.string_max(568).optional().nullable(),
-        archivedAt: this.date().optional().nullable(),
-      }),
+      data: this.updateTaskInputData(),
     });
   },
 } as const;
