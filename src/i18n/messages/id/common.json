@@ -168,5 +168,7 @@
   "no_archived_task_message": {
     "title": "Tidak Ada Tugas",
     "desc": "Kerja bagus, tidak ada tugas yang diarsipkan."
-  }
+  },
+
+  "task_name": "Nama Tugas"
 }
