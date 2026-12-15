@@ -1,5 +1,14 @@
 import { TRPCError } from "@trpc/server";
-import { and, eq, isNotNull, isNull, type SQL, sql } from "drizzle-orm";
+import {
+  and,
+  eq,
+  gte,
+  isNotNull,
+  isNull,
+  lte,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import { z } from "zod";
 import { nidb } from "@/src/db";
 import { task } from "@/src/db/schema/t-task";
@@ -40,6 +49,22 @@ function constructWhereClause(
     where.push(
       sql`to_tsvector('simple', ${task.name}) @@ to_tsquery('simple', ${input.name})`,
     );
+  }
+
+  if (input.deadlineLt !== undefined) {
+    where.push(lte(task.deadlineAt, input.deadlineLt));
+  }
+
+  if (input.deadlineGt !== undefined) {
+    where.push(gte(task.deadlineAt, input.deadlineGt));
+  }
+
+  if (input.startLt !== undefined) {
+    where.push(lte(task.deadlineAt, input.startLt));
+  }
+
+  if (input.startGt !== undefined) {
+    where.push(gte(task.deadlineAt, input.startGt));
   }
 
   return where;
