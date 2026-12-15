@@ -78,9 +78,12 @@ const TaskDialogControlBar = () => {
                 {t("common.edit")}
               </DropdownMenuItem>
 
-              {/* TODO: Register new icons for: Close */}
-              <DropdownMenuItem>
-                <IconRenderer iconName={"airplane"} />
+              <DropdownMenuItem
+                onClick={() => {
+                  setOpen(false);
+                }}
+              >
+                <IconRenderer iconName={"x"} />
                 {t("common.close")}
               </DropdownMenuItem>
 
