@@ -206,6 +206,10 @@ export const etzs = {
         .optional()
         .nullable(),
       isArchived: z.boolean().optional(),
+      deadlineLt: this.date().optional(),
+      deadlineGt: this.date().optional(),
+      startLt: this.date().optional(),
+      startGt: this.date().optional(),
     });
   },
 
