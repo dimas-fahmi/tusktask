@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/image-cleanup.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "image-cleanup": {
+      "schedule": "0 * * * *",
+      "function": "api/image-cleanup"
+    }
+  },
+  "bunVersion": "1.x"
+}

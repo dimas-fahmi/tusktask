@@ -5,5 +5,7 @@ import { withlocale } from "./src/middleware/functions/withLocale";
 export default chain([withlocale, withAuth]);
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|res).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|_vercel|favicon.ico|images|res).*)",
+  ],
 };
