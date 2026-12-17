@@ -70,8 +70,7 @@ export const updateMyAvatarProc = createBaseProcedure
       })
       .blob();
 
-    const now = new Date();
-    const constructedURL = constructAvatarUrl(currentUser.id, now.getTime());
+    const constructedURL = constructAvatarUrl(currentUser.id);
 
     let uploaded: PutBlobResult | undefined;
 
@@ -89,7 +88,7 @@ export const updateMyAvatarProc = createBaseProcedure
             userId: currentUser.id,
             format: webp.type,
             isLocalDevelopment: process.env.NODE_ENV === "development",
-            createdAt: now,
+            createdAt: constructedURL.time,
           })
           .returning()
           .catch((reason) => {
