@@ -4,8 +4,10 @@ import { consola } from "consola";
 
 import { getEnv } from "@/src/app/env";
 import { nidb } from "@/src/db";
-import { formatUTC } from "@/src/utils/date";
-import { getMediaUrlFromPathComponent } from "@/src/utils/vercelBlobURL";
+import {
+  constructMediaPathComponent,
+  getMediaUrlFromPathComponent,
+} from "@/src/utils/vercelBlobURL";
 
 const logger = consola.withTag("IMAGE-CLEANUP");
 
@@ -57,9 +59,7 @@ async function cleanup(scheduledAt: Date) {
   const endDate = new Date(startDate);
   endDate.setUTCDate(endDate.getUTCDate() + 1);
 
-  const formattedDate = formatUTC(startDate);
-
-  const prefix = `${getEnv("NEXT_PUBLIC_APP_NAME")}/images/${formattedDate.string}/`;
+  const prefix = constructMediaPathComponent("image", startDate).path;
 
   const summary: CleanupSummary = {
     prefix,
@@ -93,7 +93,7 @@ async function cleanup(scheduledAt: Date) {
 
   if (!records.length) {
     logger.info(
-      `No image upload recorded at ${formattedDate.string}, cleanup job finished.`,
+      `No image upload recorded at ${startDate.toISOString()}, cleanup job finished.`,
       summary,
     );
     return summary;
