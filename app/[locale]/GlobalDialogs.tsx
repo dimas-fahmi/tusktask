@@ -2,12 +2,15 @@
 
 import { AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import route from "@/src/app/route";
 import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
 import { useDatePickerDialog } from "@/src/hooks/useDatePickerDialog";
-import { useImageCropper } from "@/src/hooks/useImageCropperDialog";
 import { useProjectSettings } from "@/src/hooks/useProjectSettings";
 import { useQuickSettings } from "@/src/hooks/useQuickSettings";
 import { useRank } from "@/src/hooks/useRankDialog";
+import { stripLocaleFromPathname } from "@/src/i18n";
 import DialogAnimation from "@/src/ui/components/ui/DialogAnimation";
 
 const ConfirmationDialog = dynamic(
@@ -45,9 +48,22 @@ const RankDialog = dynamic(() => import("@/src/ui/dialogs/RankDialog"), {
   ssr: false,
 });
 
+const CROPPER_REQUIRED_ROUTES = [route.onboarding()] as const;
+
 const GlobalDialogs = () => {
+  const [cropperRequired, setCropperRequired] = useState(false);
+
+  const pathname = stripLocaleFromPathname(usePathname());
+
+  useEffect(() => {
+    if (CROPPER_REQUIRED_ROUTES.includes(pathname)) {
+      setCropperRequired(true);
+    } else {
+      setCropperRequired(false);
+    }
+  }, [pathname]);
+
   const quickSettingsDialogOpen = useQuickSettings((s) => s.open);
-  const imageCropperDialogOpen = useImageCropper((s) => !!s.data);
   const rankDialogOpen = useRank((s) => s.open);
   const confirmationDialogOpen = useConfirmationDialog((s) => !!s.data);
   const projectSettingsDialogOpen = useProjectSettings((s) => s.open);
@@ -62,7 +78,7 @@ const GlobalDialogs = () => {
         </DialogAnimation>
       )}
 
-      {imageCropperDialogOpen && (
+      {cropperRequired && (
         <DialogAnimation key={"image-cropper-dialog"}>
           <ImageCropperDialog />
         </DialogAnimation>
