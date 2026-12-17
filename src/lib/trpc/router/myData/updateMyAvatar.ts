@@ -10,7 +10,7 @@ import { image } from "@/src/db/schema/t-image";
 import { user } from "@/src/db/schema/t-user";
 import { etm } from "@/src/i18n/errorTranslation/init";
 import { formatBytes } from "@/src/utils/formatBytes";
-import { constructAvatarUrl } from "@/src/utils/vercelBlobURL";
+import { constructMediaPathComponent } from "@/src/utils/vercelBlobURL";
 import { deleteAvatarData } from "../../actions/deleteAvatarData";
 import { sessionRequiredPlugin } from "../../plugins/sessionRequired";
 import { createBaseProcedure } from "../../server/init";
@@ -70,7 +70,7 @@ export const updateMyAvatarProc = createBaseProcedure
       })
       .blob();
 
-    const constructedURL = constructAvatarUrl(currentUser.id);
+    const mediaPathComp = constructMediaPathComponent("image");
 
     let uploaded: PutBlobResult | undefined;
 
@@ -83,12 +83,18 @@ export const updateMyAvatarProc = createBaseProcedure
         const [record] = await tx
           .insert(image)
           .values({
-            src: constructedURL.url,
-            size: webp.size,
-            userId: currentUser.id,
+            date: mediaPathComp.utc_component.date,
+            month: mediaPathComp.utc_component.month,
+            year: mediaPathComp.utc_component.year,
+
             format: webp.type,
-            isLocalDevelopment: process.env.NODE_ENV === "development",
-            createdAt: constructedURL.time,
+            size: webp.size,
+            height: metadata.height,
+            width: metadata.width,
+
+            userId: currentUser.id,
+
+            createdAt: mediaPathComp.createdAt,
           })
           .returning()
           .catch((reason) => {
@@ -101,7 +107,7 @@ export const updateMyAvatarProc = createBaseProcedure
             throw new Error("Unknown error while creating image record");
           });
 
-        const uploaded = await put(constructedURL.path, webp, {
+        const uploaded = await put(`${mediaPathComp}/${record.id}.webp`, webp, {
           access: "public",
           token: getEnv("VERCEL_BLOB_RW_TOKEN"),
           storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
@@ -120,7 +126,6 @@ export const updateMyAvatarProc = createBaseProcedure
           .update(image)
           .set({
             src: record.src !== uploaded.url ? uploaded.url : undefined,
-            status: "attached",
           })
           .catch((reason) => {
             consola

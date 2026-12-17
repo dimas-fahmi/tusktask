@@ -1,1 +1,0 @@
-CREATE INDEX "idx_media_image_status" ON "media"."image" ("status");

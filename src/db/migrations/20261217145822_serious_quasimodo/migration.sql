@@ -5,7 +5,6 @@ CREATE SCHEMA "auth";
 CREATE SCHEMA "media";
 --> statement-breakpoint
 CREATE TYPE "auth"."color_theme_enum" AS ENUM('default', 'dark');--> statement-breakpoint
-CREATE TYPE "media"."media_status_enum" AS ENUM('pending', 'attached');--> statement-breakpoint
 CREATE TYPE "app"."point_source_enum" AS ENUM('task_completion', 'registration');--> statement-breakpoint
 CREATE TYPE "auth"."registration_step_enum" AS ENUM('attribution', 'name', 'username', 'avatar', 'project', 'confirmation', 'completed');--> statement-breakpoint
 CREATE TABLE "auth"."account" (
@@ -28,12 +27,15 @@ CREATE TABLE "media"."image" (
 	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"name" text DEFAULT 'untitled' NOT NULL,
 	"description" text,
-	"src" text NOT NULL UNIQUE,
+	"src" text UNIQUE,
 	"user_id" uuid NOT NULL,
+	"year" integer NOT NULL,
+	"month" integer NOT NULL,
+	"date" integer NOT NULL,
 	"format" text NOT NULL,
 	"size" integer NOT NULL,
-	"is_local_development" boolean DEFAULT false NOT NULL,
-	"status" "media"."media_status_enum" DEFAULT 'pending'::"media"."media_status_enum" NOT NULL,
+	"width" integer NOT NULL,
+	"height" integer NOT NULL,
 	"created_at" timestamp(6) with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
@@ -148,10 +150,13 @@ CREATE TABLE "auth"."verification" (
 );
 --> statement-breakpoint
 CREATE INDEX "idx_auth_account_userId" ON "auth"."account" ("user_id");--> statement-breakpoint
+CREATE INDEX "fts_media_image_name" ON "media"."image" USING gin (to_tsvector('english', "name"));--> statement-breakpoint
 CREATE UNIQUE INDEX "uidx_media_image_src" ON "media"."image" ("src");--> statement-breakpoint
+CREATE INDEX "idx_media_image_year" ON "media"."image" ("year");--> statement-breakpoint
+CREATE INDEX "idx_media_image_month" ON "media"."image" ("month");--> statement-breakpoint
+CREATE INDEX "idx_media_image_date" ON "media"."image" ("date");--> statement-breakpoint
 CREATE INDEX "idx_media_image_userId" ON "media"."image" ("user_id");--> statement-breakpoint
-CREATE INDEX "idx_media_image_format" ON "media"."image" ("format");--> statement-breakpoint
-CREATE INDEX "idx_media_image_isLocalDevelopment" ON "media"."image" ("is_local_development");--> statement-breakpoint
+CREATE INDEX "idx_media_image_createdAt" ON "media"."image" ("format");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_userId" ON "app"."point_history" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_createdAt" ON "app"."point_history" ("created_at");--> statement-breakpoint
 CREATE INDEX "fts_app_project_name" ON "app"."project" USING gin (to_tsvector('simple', "name"));--> statement-breakpoint

@@ -5,6 +5,7 @@ import { consola } from "consola";
 import { getEnv } from "@/src/app/env";
 import { nidb } from "@/src/db";
 import { formatUTC } from "@/src/utils/date";
+import { getMediaUrlFromPathComponent } from "@/src/utils/vercelBlobURL";
 
 const logger = consola.withTag("IMAGE-CLEANUP");
 
@@ -99,7 +100,21 @@ async function cleanup(scheduledAt: Date) {
   }
 
   // Build the complete manifest before touching Blob storage.
-  const manifest = new Set<string>(records.flatMap((record) => record.src));
+  const manifest = new Set<string>();
+
+  for (const record of records) {
+    manifest.add(
+      getMediaUrlFromPathComponent(
+        "image",
+        {
+          date: record.date,
+          month: record.month,
+          year: record.year,
+        },
+        record.id,
+      ),
+    );
+  }
 
   logger.info("Manifest created", {
     records: records.length,

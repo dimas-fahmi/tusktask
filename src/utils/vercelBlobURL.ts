@@ -1,61 +1,73 @@
 import { getEnv } from "../app/env";
 import { formatUTC } from "./date";
 
-/**
- * Checks whether a given URL belongs to our project's specific Vercel Blob storage.
- *
- * @param url - The image URL string to evaluate.
- * @returns `true` if the URL originates from our Vercel Blob store; otherwise `false`.
- */
-export function isMyVercelBlob(url: string): boolean {
-  const storeId = getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID");
+export type UTC_Component = {
+  date: number;
 
-  if (!url || typeof url !== "string") {
-    return false;
-  }
+  /**
+   * Zero Based.
+   */
+  month: number;
+  year: number;
+};
 
-  try {
-    const parsedUrl = new URL(url);
+export type MediaPathComponent = {
+  createdAt: Date;
+  utc_component: UTC_Component;
+  path: string;
+};
 
-    // Ensure the protocol is HTTP/HTTPS
-    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      return false;
-    }
+export type MediaType = "image";
 
-    const hostname = parsedUrl.hostname.toLowerCase();
+export function constructMediaPathComponent(
+  type: MediaType,
+  date?: Date,
+): MediaPathComponent {
+  const time = date ?? new Date();
 
-    // Escape any special regex characters in the storeId
-    const escapedStoreId = storeId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const _date = time.getUTCDate();
+  const _month = time.getUTCMonth();
+  const _year = time.getUTCFullYear();
 
-    /**
-     * Pattern explanation:
-     * ^${escapedStoreId}       Matches our specific store ID prefix
-     * (\.[a-z0-9-]+)?          Optionally matches region subdomains (e.g., .public)
-     * \.blob\.vercel-storage\.com$ Matches Vercel's storage domain suffix
-     */
-    const blobHostPattern = new RegExp(
-      `^${escapedStoreId}(\\.[a-z0-9-]+)*\\.vercel-storage\\.com$`,
-      "i",
-    );
+  const formatted = formatUTC(time);
 
-    return blobHostPattern.test(hostname);
-  } catch {
-    return false;
-  }
-}
-
-export function constructAvatarUrl(userId: string, timestamp?: number) {
-  const appName = getEnv("NEXT_PUBLIC_APP_NAME");
-  const storeId = getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID");
-  const host = `https://${storeId}.public.blob.vercel-storage.com`;
-
-  const now = timestamp ? new Date(timestamp) : new Date();
-
-  const path = `${appName}/images/${formatUTC(now)}/${userId}-${timestamp ?? now.getTime()}.webp`;
+  const path =
+    `${getEnv("NEXT_PUBLIC_APP_NAME")}/${type}/${formatted.string}`.toLowerCase();
 
   return {
     path,
-    url: `${host}/${path}`,
-    time: now,
+    createdAt: time,
+    utc_component: {
+      date: _date,
+      month: _month,
+      year: _year,
+    },
   };
+}
+
+export function getMediaUrlFromPathComponent(
+  type: MediaType,
+  utcComponent: UTC_Component,
+  id: string,
+): string {
+  const date = new Date();
+
+  date.setUTCDate(utcComponent.date);
+  date.setUTCMonth(utcComponent.month);
+  date.setUTCFullYear(utcComponent.year);
+
+  const formattedDate = formatUTC(date);
+
+  let fileName: string;
+
+  switch (type) {
+    case "image":
+      fileName = `${id}.webp`;
+  }
+
+  const path = `${getEnv("NEXT_PUBLIC_APP_NAME")}/${type}/${formattedDate.string}/${fileName}`;
+
+  const host = `https://${getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID")}.public.blob.vercel-storage.com`;
+
+  return `${host}/${path}`.toLowerCase();
 }

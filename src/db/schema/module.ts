@@ -28,8 +28,3 @@ export const pointSourceEnum = appSchema.enum("point_source_enum", [
   "task_completion",
   "registration",
 ]);
-
-export const mediaStatusEnum = mediaSchema.enum("media_status_enum", [
-  "pending",
-  "attached",
-]);

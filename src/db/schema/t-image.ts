@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
 import {
-  boolean,
   index,
   integer,
   text,
@@ -8,32 +7,39 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { mediaSchema, mediaStatusEnum, TIMESTAMPZ_CONFIG } from "./module";
+import { mediaSchema, TIMESTAMPZ_CONFIG } from "./module";
 import { user } from "./t-user";
 
 export const image = mediaSchema.table(
   "image",
   {
+    // ID
     id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+
+    // INFORMATION
     name: text("name").default("untitled").notNull(),
     description: text("description"),
 
-    src: text("src").unique().notNull(),
+    // CONSTRUCTED SRC
+    src: text("src").unique(),
 
+    // OWNERSHIP
     userId: uuid("user_id")
       .notNull()
       .references(() => user.id, {
         onDelete: "restrict",
       }),
 
+    // UTC COMPONENT
+    year: integer("year").notNull(),
+    month: integer("month").notNull(),
+    date: integer("date").notNull(),
+
+    // METADATA
     format: text("format").notNull(),
     size: integer("size").notNull(),
-
-    isLocalDevelopment: boolean("is_local_development")
-      .notNull()
-      .default(false),
-
-    status: mediaStatusEnum("status").notNull().default("pending"),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
 
     // TIMESTAMPS
     createdAt: timestamp("created_at", TIMESTAMPZ_CONFIG)
@@ -41,14 +47,20 @@ export const image = mediaSchema.table(
       .defaultNow(),
   },
   (t) => [
+    // FTS
+    index("fts_media_image_name").using(
+      "gin",
+      sql`to_tsvector('english', ${t.name})`,
+    ),
+
     // UIDX
     uniqueIndex("uidx_media_image_src").on(t.src),
 
     // IDX
+    index("idx_media_image_year").on(t.year),
+    index("idx_media_image_month").on(t.month),
+    index("idx_media_image_date").on(t.date),
     index("idx_media_image_userId").on(t.userId),
-    index("idx_media_image_format").on(t.format),
-    index("idx_media_image_isLocalDevelopment").on(t.isLocalDevelopment),
-
-    index("idx_media_image_status").on(t.status),
+    index("idx_media_image_createdAt").on(t.format),
   ],
 );
