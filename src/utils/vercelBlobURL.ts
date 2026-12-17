@@ -44,12 +44,13 @@ export function isMyVercelBlob(url: string): boolean {
 }
 
 export function constructAvatarUrl(userId: string, timestamp?: number) {
+  const appName = getEnv("NEXT_PUBLIC_APP_NAME");
   const storeId = getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID");
   const host = `https://${storeId}.public.blob.vercel-storage.com`;
 
-  const channel = process.env.NODE_ENV === "production" ? "prod" : "dev";
+  const now = new Date();
 
-  const path = `${getEnv("NEXT_PUBLIC_APP_NAME")}/${channel}/images/avatars/${userId}.${timestamp ?? Date.now()}.webp`;
+  const path = `${appName}/images/${now.getUTCFullYear()}/${now.getUTCMonth() + 1}/${now.getUTCDate()}/${userId}-${timestamp ?? now.getTime()}.webp`;
 
   return {
     path,
