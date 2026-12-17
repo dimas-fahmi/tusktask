@@ -5,8 +5,9 @@ CREATE SCHEMA "auth";
 CREATE SCHEMA "media";
 --> statement-breakpoint
 CREATE TYPE "auth"."color_theme_enum" AS ENUM('default', 'dark');--> statement-breakpoint
+CREATE TYPE "media"."media_status_enum" AS ENUM('pending', 'attached');--> statement-breakpoint
 CREATE TYPE "app"."point_source_enum" AS ENUM('task_completion', 'registration');--> statement-breakpoint
-CREATE TYPE "auth"."registration_step_enum" AS ENUM('attribution', 'name', 'username', 'avatar', 'confirmation', 'completed');--> statement-breakpoint
+CREATE TYPE "auth"."registration_step_enum" AS ENUM('attribution', 'name', 'username', 'avatar', 'project', 'confirmation', 'completed');--> statement-breakpoint
 CREATE TABLE "auth"."account" (
 	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"account_id" text NOT NULL,
@@ -27,14 +28,13 @@ CREATE TABLE "media"."image" (
 	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"name" text DEFAULT 'untitled' NOT NULL,
 	"description" text,
-	"src" text UNIQUE,
-	"constructed_src" text NOT NULL UNIQUE,
+	"src" text NOT NULL UNIQUE,
 	"user_id" uuid NOT NULL,
 	"format" text NOT NULL,
 	"size" integer NOT NULL,
 	"is_local_development" boolean DEFAULT false NOT NULL,
-	"created_at" timestamp(6) with time zone DEFAULT now() NOT NULL,
-	"deleted_at" timestamp(6) with time zone
+	"status" "media"."media_status_enum" DEFAULT 'pending'::"media"."media_status_enum" NOT NULL,
+	"created_at" timestamp(6) with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "app"."point_history" (
@@ -152,7 +152,6 @@ CREATE UNIQUE INDEX "uidx_media_image_src" ON "media"."image" ("src");--> statem
 CREATE INDEX "idx_media_image_userId" ON "media"."image" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_media_image_format" ON "media"."image" ("format");--> statement-breakpoint
 CREATE INDEX "idx_media_image_isLocalDevelopment" ON "media"."image" ("is_local_development");--> statement-breakpoint
-CREATE INDEX "idx_media_image_deletedAt" ON "media"."image" ("deleted_at");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_userId" ON "app"."point_history" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_createdAt" ON "app"."point_history" ("created_at");--> statement-breakpoint
 CREATE INDEX "fts_app_project_name" ON "app"."project" USING gin (to_tsvector('simple', "name"));--> statement-breakpoint

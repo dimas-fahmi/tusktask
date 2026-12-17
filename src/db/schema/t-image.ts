@@ -8,7 +8,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { mediaSchema, TIMESTAMPZ_CONFIG } from "./module";
+import { mediaSchema, mediaStatusEnum, TIMESTAMPZ_CONFIG } from "./module";
 import { user } from "./t-user";
 
 export const image = mediaSchema.table(
@@ -33,12 +33,12 @@ export const image = mediaSchema.table(
       .notNull()
       .default(false),
 
+    status: mediaStatusEnum("status").notNull().default("pending"),
+
     // TIMESTAMPS
     createdAt: timestamp("created_at", TIMESTAMPZ_CONFIG)
       .notNull()
       .defaultNow(),
-    uploadedAt: timestamp("uploaded_at", TIMESTAMPZ_CONFIG),
-    deletedAt: timestamp("deleted_at", TIMESTAMPZ_CONFIG),
   },
   (t) => [
     // UIDX
@@ -48,7 +48,7 @@ export const image = mediaSchema.table(
     index("idx_media_image_userId").on(t.userId),
     index("idx_media_image_format").on(t.format),
     index("idx_media_image_isLocalDevelopment").on(t.isLocalDevelopment),
-    index("idx_media_image_deletedAt").on(t.deletedAt),
-    index("idx_media_image_uploadedAt").on(t.uploadedAt),
+
+    index("idx_media_image_status").on(t.status),
   ],
 );
