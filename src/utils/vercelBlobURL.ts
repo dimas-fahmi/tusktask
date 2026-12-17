@@ -1,4 +1,5 @@
 import { getEnv } from "../app/env";
+import { formatUTC } from "./date";
 
 /**
  * Checks whether a given URL belongs to our project's specific Vercel Blob storage.
@@ -48,12 +49,13 @@ export function constructAvatarUrl(userId: string, timestamp?: number) {
   const storeId = getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID");
   const host = `https://${storeId}.public.blob.vercel-storage.com`;
 
-  const now = new Date();
+  const now = timestamp ? new Date(timestamp) : new Date();
 
-  const path = `${appName}/images/${now.getUTCFullYear()}/${now.getUTCMonth() + 1}/${now.getUTCDate()}/${userId}-${timestamp ?? now.getTime()}.webp`;
+  const path = `${appName}/images/${formatUTC(now)}/${userId}-${timestamp ?? now.getTime()}.webp`;
 
   return {
     path,
     url: `${host}/${path}`,
+    time: now,
   };
 }
