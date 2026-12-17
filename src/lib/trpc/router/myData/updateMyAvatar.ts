@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { del, type PutBlobResult, put } from "@vercel/blob";
+import { type PutBlobResult, put } from "@vercel/blob";
 import { consola } from "consola";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -70,7 +70,8 @@ export const updateMyAvatarProc = createBaseProcedure
       })
       .blob();
 
-    const url = constructAvatarUrl(currentUser.id);
+    const now = new Date();
+    const constructedURL = constructAvatarUrl(currentUser.id, now.getTime());
 
     let uploaded: PutBlobResult | undefined;
 
@@ -83,11 +84,12 @@ export const updateMyAvatarProc = createBaseProcedure
         const [record] = await tx
           .insert(image)
           .values({
-            src: url.url,
+            src: constructedURL.url,
             size: webp.size,
             userId: currentUser.id,
             format: webp.type,
             isLocalDevelopment: process.env.NODE_ENV === "development",
+            createdAt: now,
           })
           .returning()
           .catch((reason) => {
@@ -100,9 +102,10 @@ export const updateMyAvatarProc = createBaseProcedure
             throw new Error("Unknown error while creating image record");
           });
 
-        const uploaded = await put(url.path, webp, {
+        const uploaded = await put(constructedURL.path, webp, {
           access: "public",
           token: getEnv("VERCEL_BLOB_RW_TOKEN"),
+          storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
         }).catch((reason) => {
           consola
             .withTag("PROCESS")
@@ -114,55 +117,20 @@ export const updateMyAvatarProc = createBaseProcedure
           throw new Error(etm.unknown_error.construct());
         });
 
-        if (record.src !== uploaded.url) {
-          consola
-            .withTag("PROCESS")
-            .error(
-              "updateMyAvatar: Constructed URL is false, aborting and deleting image record.",
-            );
-
-          let deleteSuccess: boolean = true;
-
-          await del(uploaded.url, {
-            token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-          }).catch((reason) => {
+        await tx
+          .update(image)
+          .set({
+            src: record.src !== uploaded.url ? uploaded.url : undefined,
+            status: "attached",
+          })
+          .catch((reason) => {
             consola
               .withTag("PROCESS")
               .error(
-                "updateMyAvatar: Failed to delete image from storage after construted URL is false. Trying to pass to GC.",
+                "updateMyAvatar: Failed to update image record after upload process",
                 reason,
               );
-
-            deleteSuccess = false;
           });
-
-          if (deleteSuccess) {
-            await tx.delete(image).where(eq(image.id, record.id));
-          } else {
-            await tx
-              .update(image)
-              .set({ deletedAt: new Date() })
-              .where(eq(image.id, record.id))
-              .catch(async (reason) => {
-                consola
-                  .withTag("PROCESS")
-                  .error(
-                    "updateMyAvatar: Failed to set image record deletedAt, an orphan image stay within the storage. Trying to delete once more, if failed, passed to secondary GC.",
-                    { reason, uploaded },
-                  );
-
-                await del(uploaded.url, {
-                  token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-                });
-              });
-          }
-        } else {
-          consola
-            .withTag("PROCESS")
-            .log(
-              "updateMyAvatar: Constructed URL is correct, skipping update image record.",
-            );
-        }
 
         await tx
           .update(user)
