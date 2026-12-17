@@ -32,30 +32,17 @@ export async function deleteAvatarData(
 
   if (storedImageData) {
     if (storedImageData.userId === currentUser.id) {
-      await tx
-        .update(image)
-        .set({ deletedAt: new Date() })
-        .where(eq(image.id, storedImageData.id))
-        .catch((err) => {
-          consola
-            .withTag("PROCESS")
-            .error(
-              "deleteAvatarData: Failed to mark image to be deleted, required for image deletion from storage.",
-              err,
-            );
-
-          throw new AppError(etm.unknown_error.construct());
-        });
-
       await del(currentUser.image, {
         token: getEnv("VERCEL_BLOB_RW_TOKEN"),
       }).catch((reason) => {
         consola
           .withTag("PROCESS")
           .error(
-            "deleteAvatarData: Failed to delete image from storage, storage's or connection's fault.",
+            "deleteAvatarData: Failed to delete image from storage, storage's or connection's fault",
             reason,
           );
+
+        throw new AppError(etm.unknown_error.construct());
       });
 
       await tx
