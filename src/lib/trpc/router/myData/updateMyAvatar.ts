@@ -107,11 +107,15 @@ export const updateMyAvatarProc = createBaseProcedure
             throw new Error("Unknown error while creating image record");
           });
 
-        const uploaded = await put(`${mediaPathComp}/${record.id}.webp`, webp, {
-          access: "public",
-          token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-          storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
-        }).catch((reason) => {
+        const uploaded = await put(
+          `${mediaPathComp.path}/${record.id}.webp`,
+          webp,
+          {
+            access: "public",
+            token: getEnv("VERCEL_BLOB_RW_TOKEN"),
+            storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
+          },
+        ).catch((reason) => {
           consola
             .withTag("PROCESS")
             .error(
