@@ -74,10 +74,12 @@ export const _relations = defineRelations(schema, (r) => ({
       from: r.project.userId,
       to: r.user.id,
     }),
+
     taskCategories: r.many.taskCategory({
       from: r.project.id,
       to: r.taskCategory.projectId,
     }),
+
     uncategorizedTasks: r.many.task({
       from: r.project.id,
       to: r.task.projectId,
@@ -90,6 +92,7 @@ export const _relations = defineRelations(schema, (r) => ({
         },
       },
     }),
+
     archivedTasks: r.many.task({
       from: r.project.id,
       to: r.task.projectId,
@@ -136,6 +139,11 @@ export const _relations = defineRelations(schema, (r) => ({
     tasks: r.many.task({
       from: r.taskCategory.id,
       to: r.task.taskCategoryId,
+      where: {
+        archivedAt: {
+          isNull: true,
+        },
+      },
     }),
   },
 }));
