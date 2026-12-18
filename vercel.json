@@ -11,5 +11,6 @@
       "function": "api/image-cleanup"
     }
   },
-  "bunVersion": "1.x"
+  "bunVersion": "1.x",
+  "regions": ["sin1"]
 }
