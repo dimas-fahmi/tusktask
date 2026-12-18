@@ -49,15 +49,22 @@ export const useTaskActions = ({
   const updateMutation = useMutation({
     ...trpc.task.updateTask.mutationOptions(),
 
-    onMutate: (data, ctx) => {
-      const taskDetail_ou_update = c_taskDetail.ou.update.onMutate(
+    onMutate: async (data, ctx) => {
+      const taskDetail_ou_update = await c_taskDetail.ou.update.onMutate(
         task?.id,
+        data,
+        ctx,
+      );
+
+      const projectDetail_ou = await c_projectDetail.ou.tasks.update.onMutate(
+        task?.projectId,
         data,
         ctx,
       );
 
       return {
         ...taskDetail_ou_update,
+        ...projectDetail_ou,
       };
     },
 
@@ -68,6 +75,11 @@ export const useTaskActions = ({
        * Rollback: taskDetail
        */
       c_taskDetail.ou.update.onError(omr, ctx);
+
+      /**
+       * Rollback: projectDetail
+       */
+      c_projectDetail.ou.tasks.update.onError(omr, ctx);
     },
 
     onSuccess: () => {},
