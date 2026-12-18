@@ -67,6 +67,14 @@ function constructWhereClause(
     where.push(gte(task.deadlineAt, input.startGt));
   }
 
+  if (input.parentId !== undefined) {
+    if (input.parentId === null) {
+      where.push(isNull(task.parentId));
+    } else {
+      where.push(eq(task.parentId, input.parentId));
+    }
+  }
+
   return where;
 }
 

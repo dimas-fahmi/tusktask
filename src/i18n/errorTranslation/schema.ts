@@ -202,6 +202,7 @@ export const etzs = {
     return z.object({
       name: this.taskName().optional(),
       projectId: this.uuidv7(undefined, "projectId").optional(),
+      parentId: this.uuidv7(undefined, "parentId").optional().nullable(),
       taskCategoryId: this.uuidv7(undefined, "taskCategoryId")
         .optional()
         .nullable(),
