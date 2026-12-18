@@ -118,10 +118,11 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
             data: UpdateTaskVariable,
             ctx: MutationFunctionContext,
           ): Promise<ProjectDetail_OU> {
-            if (projectId)
+            if (!projectId) {
               return {
                 projectDetail_ou: null,
               };
+            }
 
             const queryKey = trpc.project.getProjectDetail.queryKey({
               id: projectId,
@@ -143,6 +144,7 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
                 (task) => task.id === data.taskId,
               );
 
+              // Processing Input
               if (targetTask) {
                 // Process Target Task Update
                 const taskCategory = targetTask.taskCategoryId
