@@ -1,4 +1,5 @@
 import type { MutationFunctionContext } from "@tanstack/react-query";
+import { z } from "zod";
 import type { ClientTRPCInstance } from "@/src/lib/trpc/client/client";
 import type { getProjectDetailProcResult } from "@/src/lib/trpc/router/project/getProjectDetail";
 import type {
@@ -145,6 +146,12 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
               );
 
               // Processing Input
+              const isArchiving = z
+                .date()
+                .safeParse(data?.data?.archivedAt).success;
+
+              const isUnarchiving = data?.data?.archivedAt === null;
+
               if (targetTask) {
                 // Process Target Task Update
                 const taskCategory = targetTask.taskCategoryId
@@ -160,12 +167,16 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
                   ...data.data,
                 };
 
-                const newCatTasksPool = taskCategory
+                const should_NCTP_include_task = isArchived
+                  ? isUnarchiving
+                  : !isArchiving;
+
+                const newCatTasksPool: TaskSelectType[] | null = taskCategory
                   ? [
                       ...taskCategory.tasks.filter(
-                        (t) => t.id !== targetTask.id,
+                        (task) => task.id !== targetTask.id,
                       ),
-                      newTargetTask,
+                      ...(should_NCTP_include_task ? [newTargetTask] : []),
                     ]
                   : null;
 
@@ -185,21 +196,26 @@ export function projectDetailCollections(trpc: ClientTRPCInstance) {
                     ]
                   : oldData?.taskCategories;
 
-                const newArchivedTasksPool = isArchived
-                  ? [
-                      ...oldData.archivedTasks.filter(
-                        (t) => t.id !== targetTask.id,
-                      ),
-                      newTargetTask,
-                    ]
-                  : oldData.archivedTasks;
+                const should_NATP_include_task = isArchived
+                  ? !isUnarchiving
+                  : isArchiving;
+                const newArchivedTasksPool = [
+                  ...oldData.archivedTasks.filter(
+                    (t) => t.id !== targetTask.id,
+                  ),
+                  ...(should_NATP_include_task ? [newTargetTask] : []),
+                ];
+
+                const should_NUTP_include_task = isArchived
+                  ? isUnarchiving
+                  : !isArchiving;
 
                 const newUncatTaskPool = !taskCategory
                   ? [
                       ...oldData.uncategorizedTasks.filter(
                         (t) => t.id !== targetTask.id,
                       ),
-                      newTargetTask,
+                      ...(should_NUTP_include_task ? [newTargetTask] : []),
                     ]
                   : oldData.uncategorizedTasks;
 
