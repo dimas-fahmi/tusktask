@@ -14,7 +14,7 @@ type InlineKeyboardButton = {
   | { pay: true }
 );
 
-type TGM_InlineKeyboard = InlineKeyboardButton[][];
+export type TGM_InlineKeyboard = InlineKeyboardButton[][];
 
 const logger = consola.withTag("sendTGM");
 
@@ -29,6 +29,8 @@ export async function sendTGM({
   inlineKeyboard?: TGM_InlineKeyboard;
   shouldThrow?: boolean;
 }) {
+  logger.info("sendTGM called, sending message to devTeam.");
+
   const url = getTGMBotURL("sendMessage");
   const CHAT_ID = getEnv("TGM_DEVTEAM_GROUP_ID");
 
@@ -51,11 +53,11 @@ export async function sendTGM({
   const result = await response.json();
 
   if (!response.ok || !result.ok) {
-    logger.error("Telegram API Unknown Error", result);
+    console.error("ERROR?", result, response);
     if (shouldThrow) {
       throw new Error("Telegram API Unknown Error", result);
     }
   }
 
-  return result;
+  logger.info("Message sent to devTeam group.");
 }
