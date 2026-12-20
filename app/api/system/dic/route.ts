@@ -88,19 +88,6 @@ export async function POST(req: NextRequest) {
     images: 0,
   };
 
-  if (!records.length) {
-    return NextResponse.json(
-      {
-        error: false,
-        message: "No upload manifest found.",
-        summary,
-      },
-      {
-        status: 200,
-      },
-    );
-  }
-
   const manifest = new Set<string>(
     records.flatMap((r) => r.src ?? []).filter(Boolean),
   );
