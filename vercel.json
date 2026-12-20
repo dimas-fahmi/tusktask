@@ -16,7 +16,7 @@
     },
     "cleanup-test": {
       "schedule": "0 0 * * *",
-      "function": "api/image-cleanup"
+      "function": "api/cleanup-test"
     }
   },
   "bunVersion": "1.x",
