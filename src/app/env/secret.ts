@@ -11,4 +11,5 @@ export const ENV_SECRET_KEYS = [
   "VERCEL_BLOB_RW_TOKEN",
   "TGMBOT_TOKEN_ALERTBOT",
   "TGM_DEVTEAM_GROUP_ID",
+  "CJ_DIC_KEY",
 ] as const;
