@@ -1,16 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/cleanup.ts": {
-      "triggers": [{ "type": "schedule/v1beta" }]
-    }
-  },
-  "schedules": {
-    "cleanup": {
-      "schedule": "0 0 * * *",
-      "function": "api/cleanup"
-    }
-  },
   "bunVersion": "1.4.x",
   "regions": ["sin1"]
 }
