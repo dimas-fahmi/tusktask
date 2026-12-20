@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/image-cleanup.ts": {
-      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "includeFiles": "{src/**,tsconfig.json,package.json}"
     }
   },
   "schedules": {
