@@ -4,10 +4,17 @@
     "api/image-cleanup.ts": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }],
       "includeFiles": "{src/**,tsconfig.json,package.json}"
+    },
+    "api/cleanup-test.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     }
   },
   "schedules": {
     "image-cleanup": {
+      "schedule": "0 0 * * *",
+      "function": "api/image-cleanup"
+    },
+    "cleanup-test": {
       "schedule": "0 0 * * *",
       "function": "api/image-cleanup"
     }
