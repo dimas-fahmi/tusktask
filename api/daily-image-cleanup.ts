@@ -1,16 +1,25 @@
 import { del, list } from "@vercel/blob";
+import { handleSchedule } from "@vercel/schedules";
 import { consola } from "consola";
-import { getEnv } from "../../app/env";
-import { nidb } from "../../db";
+import { getEnv } from "../src/app/env";
+import { nidb } from "../src/db";
+import { tgm_bot_alert } from "../src/lib/tgm/bots/template/alert";
 import {
   sendTGM,
   type TGM_InlineKeyboard,
-} from "../../utils/serverOnly/sendTGM";
+} from "../src/utils/serverOnly/sendTGM";
 import {
   constructMediaPathComponent,
   getMediaUrlFromPathComponent,
-} from "../../utils/vercelBlobURL";
-import { tgm_bot_alert } from "../tgm/bots/template/alert";
+} from "../src/utils/vercelBlobURL";
+
+export const POST = handleSchedule(async (metadata) => {
+  console.log(
+    `Running ${metadata.name}, scheduled for ${metadata.scheduledAt.toISOString()}`,
+  );
+
+  await cleanup(metadata.scheduledAt);
+});
 
 const fileName = "src/lib/schedules/image-cleanup.ts" as const;
 
@@ -47,7 +56,7 @@ const inlineKeyboard: TGM_InlineKeyboard = [
   ],
 ];
 
-export async function imageCleanup(scheduledAt: Date) {
+export async function cleanup(scheduledAt: Date) {
   if (Number.isNaN(scheduledAt.getTime())) {
     await sendTGM({
       message: tgm_bot_alert({
