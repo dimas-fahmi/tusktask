@@ -5,6 +5,15 @@ import { getEnv } from "@/src/app/env";
 import { nidb } from "@/src/db";
 import { formatUTC } from "@/src/utils/date";
 
+type Summary = {
+  records: number;
+  manifest: number;
+  deletionPool: number;
+  startDate: Date;
+  prefix: string;
+  images: number;
+};
+
 export async function POST(req: NextRequest) {
   const apiKey = req.headers.get("x-api-key");
 
@@ -13,6 +22,7 @@ export async function POST(req: NextRequest) {
       {
         error: true,
         message: "Missing or invalid api_key",
+        summary: null,
       },
       {
         status: 401,
@@ -28,7 +38,7 @@ export async function POST(req: NextRequest) {
     error: bodyCheckError,
   } = z
     .object({
-      startAt: z.date().optional(),
+      startAt: z.coerce.date().optional(),
       gracePeriod: z.number().optional(),
     })
     .safeParse(_body);
@@ -38,6 +48,7 @@ export async function POST(req: NextRequest) {
       {
         error: true,
         message: prettifyError(bodyCheckError),
+        summary: null,
       },
       {
         status: 400,
@@ -68,11 +79,21 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  if (records.length) {
+  const summary: Summary = {
+    deletionPool: 0,
+    manifest: 0,
+    records: records.length,
+    prefix: prefix.string,
+    startDate: startDate,
+    images: 0,
+  };
+
+  if (!records.length) {
     return NextResponse.json(
       {
         error: false,
         message: "No upload manifest found.",
+        summary,
       },
       {
         status: 200,
@@ -83,6 +104,8 @@ export async function POST(req: NextRequest) {
   const manifest = new Set<string>(
     records.flatMap((r) => r.src ?? []).filter(Boolean),
   );
+
+  summary.manifest = manifest.size;
 
   const imageList: string[] = [];
 
@@ -105,6 +128,8 @@ export async function POST(req: NextRequest) {
     cursor = listResult.cursor;
   }
 
+  summary.images = imageList.length;
+
   const deletionPool: string[] = [];
 
   for (const image of imageList) {
@@ -115,37 +140,43 @@ export async function POST(req: NextRequest) {
     deletionPool.push(image);
   }
 
+  summary.deletionPool = deletionPool.length;
+
   if (!deletionPool.length) {
     return NextResponse.json(
       {
         error: false,
         message: `${imageList.length} image(s) scanned, nothing to be deleted.`,
+        summary,
       },
       { status: 200 },
     );
   }
 
-  await del(deletionPool, {
-    storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
-    token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-  }).catch((reason) => {
-    console.error("system_dic, unknown error on delete process: ", reason);
-
+  try {
+    await del(deletionPool, {
+      storeId: getEnv("NEXT_PUBLIC_VERCEL_BLOB_ID"),
+      token: getEnv("VERCEL_BLOB_RW_TOKEN"),
+    });
+  } catch (error) {
+    console.error("system-dic, unknown error: ", error);
     return NextResponse.json(
       {
         error: true,
-        message: "Delete process throw an error.",
+        message: "Unknown error when deleting image(s) from storage",
+        summary,
       },
       {
         status: 500,
       },
     );
-  });
+  }
 
   return NextResponse.json(
     {
       error: false,
       message: ` Total ${imageList.length} image(s) scanned. ${deletionPool.length} image(s) deleted.`,
+      summary,
     },
     {
       status: 200,
