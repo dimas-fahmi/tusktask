@@ -1,5 +1,5 @@
 import { handleSchedule } from "@vercel/schedules";
-import { nidb } from "@/src/db";
+import { nidb } from "../src/db";
 
 export const POST = handleSchedule(async (metadata) => {
   console.log(
