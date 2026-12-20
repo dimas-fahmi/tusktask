@@ -3,7 +3,12 @@ import { type NextRequest, NextResponse } from "next/server";
 import { prettifyError, z } from "zod";
 import { getEnv } from "@/src/app/env";
 import { nidb } from "@/src/db";
+import { tgm_bot_alert } from "@/src/lib/tgm/bots/template/alert";
 import { formatUTC } from "@/src/utils/date";
+import {
+  sendTGM,
+  type TGM_InlineKeyboard,
+} from "@/src/utils/serverOnly/sendTGM";
 
 type Summary = {
   records: number;
@@ -14,10 +19,33 @@ type Summary = {
   images: number;
 };
 
+const fileName = "app/api/system/dic/route.ts" as const;
+
+const inlineKeyboard: TGM_InlineKeyboard = [
+  [{ text: "Schedules", url: "https://console.cron-job.org/jobs" }],
+  [{ text: "Repository", url: "https://github.com/dimas-fahmi/tusktask" }],
+  [
+    {
+      text: "Deployment",
+      url: "https://vercel.com/dimas-fahmis-projects/tusktask",
+    },
+  ],
+];
+
 export async function POST(req: NextRequest) {
   const apiKey = req.headers.get("x-api-key");
 
   if (apiKey !== getEnv("CJ_DIC_KEY")) {
+    await sendTGM({
+      message: tgm_bot_alert({
+        title: "TuskTask - Image Cleanup Job Report",
+        description:
+          "A request to start a cleanup job is failed because of an invalid api_key",
+        fileName,
+      }),
+      inlineKeyboard,
+    });
+
     return NextResponse.json(
       {
         error: true,
@@ -44,6 +72,19 @@ export async function POST(req: NextRequest) {
     .safeParse(_body);
 
   if (!bodyCheckSuccess) {
+    await sendTGM({
+      message: tgm_bot_alert({
+        title: "TuskTask - Image Cleanup Job Report",
+        description: `
+HOLD FAST GENTLEMAN!
+
+This cleanup job has failed because a bad request.
+
+Zod Said: ${prettifyError(bodyCheckError)}`,
+        fileName,
+      }),
+      inlineKeyboard,
+    });
     return NextResponse.json(
       {
         error: true,
@@ -130,6 +171,16 @@ export async function POST(req: NextRequest) {
   summary.deletionPool = deletionPool.length;
 
   if (!deletionPool.length) {
+    await sendTGM({
+      message: tgm_bot_alert({
+        title: "TuskTask - Image Cleanup Job Report",
+        description: `
+Cleanup job ended with no error. ${imageList.length} image(s) scanned, all referred by the manifest, nothing to be deleted.`,
+        fileName,
+      }),
+      inlineKeyboard,
+    });
+
     return NextResponse.json(
       {
         error: false,
@@ -147,6 +198,21 @@ export async function POST(req: NextRequest) {
     });
   } catch (error) {
     console.error("system-dic, unknown error: ", error);
+
+    await sendTGM({
+      message: tgm_bot_alert({
+        title: "TuskTask - Image Cleanup Job Report",
+        description: `
+HOLD FAST GENTLEMAN!
+
+This cleanup job ended with a fatal error, deletion failed. Found ${deletionPool.length} image(s) to be deleted, and it failed!
+
+`,
+        fileName,
+      }),
+      inlineKeyboard,
+    });
+
     return NextResponse.json(
       {
         error: true,
@@ -158,6 +224,28 @@ export async function POST(req: NextRequest) {
       },
     );
   }
+
+  await sendTGM({
+    message: tgm_bot_alert({
+      title: "TuskTask - Image Cleanup Job Report",
+      description: `
+As smooth as a butter gentleman!
+
+This cleanup job ended with no errors and successfully deleted orphaned file(s).
+
+Fetched ${records.length} image(s) from database.
+
+With ${manifest.size} manifest size.
+
+Scanned ${imageList.length} image(s) from storage.
+
+Deleted ${deletionPool.length} orphaned files.
+
+`,
+      fileName,
+    }),
+    inlineKeyboard,
+  });
 
   return NextResponse.json(
     {
