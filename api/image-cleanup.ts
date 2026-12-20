@@ -29,14 +29,16 @@ const CONFIG = {
 } as const;
 
 export const POST = handleSchedule(async (metadata) => {
-  logger.info("Starting scheduled cleanup", {
-    schedule: metadata.name,
-    scheduledAt: metadata.scheduledAt.toISOString(),
-  });
-
-  await cleanup(metadata.scheduledAt);
-
-  logger.info("Scheduled cleanup completed");
+  try {
+    console.log("handler reached", metadata.name);
+    await cleanup(metadata.scheduledAt);
+  } catch (err) {
+    console.error(
+      "IMAGE-CLEANUP FATAL:",
+      err instanceof Error ? err.stack : err,
+    );
+    throw err;
+  }
 });
 
 type CleanupSummary = {
