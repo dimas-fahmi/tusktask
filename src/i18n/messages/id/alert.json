@@ -15,5 +15,10 @@
 
   "type_x_to_confirm": "Ketik <bold>text</bold> untuk mengkonfirmasi",
 
-  "item_deleted": "{item} berhasil dihapus."
+  "item_deleted": "{item} berhasil dihapus.",
+
+  "avatar_deletion_confirmation": {
+    "title": "Hapus Avatar",
+    "desc": "Apakah kamu yakin mau menghapus avatar kamu?"
+  }
 }

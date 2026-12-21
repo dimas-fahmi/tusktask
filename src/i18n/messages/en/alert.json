@@ -15,5 +15,10 @@
 
   "type_x_to_confirm": "Type <bold>text</bold> to confirm",
 
-  "item_deleted": "{item} deleted successfully."
+  "item_deleted": "{item} deleted successfully.",
+
+  "avatar_deletion_confirmation": {
+    "title": "Delete Avatar",
+    "desc": "Are you sure you want to delete your avatar?"
+  }
 }
