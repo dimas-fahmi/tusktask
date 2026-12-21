@@ -13,37 +13,7 @@ import { createBaseProcedure } from "../../server/init";
 
 export const updateMyDataProc = createBaseProcedure
   .concat(sessionRequiredPlugin().mainProc)
-  .input(
-    z.input(
-      z.object(
-        {
-          name: etzs.string_min_max(1, 255).optional(),
-          username: etzs.username().optional(),
-          colorThemeId: z
-            .enum(
-              COLOR_THEME_IDS,
-              etm.invalid_parameter.construct("colorThemeId"),
-            )
-            .optional(),
-          registrationStep: z
-            .enum(
-              REGISTRATION_STEPS,
-              etm.invalid_parameter.construct("registrationStep"),
-            )
-            .optional(),
-          attribution: z
-            .enum(
-              ATTRIBUTION_CHANNELS_KEYS,
-              etm.invalid_parameter.construct("attribution"),
-            )
-            .optional(),
-          soundNotification: z.boolean().optional(),
-          soundEffect: z.boolean().optional(),
-        },
-        etm.object_invalid.construct(),
-      ),
-    ),
-  )
+  .input(z.input(etzs.updateMyDataInput()))
   .mutation(async (opts) => {
     const { input, ctx } = opts;
 
