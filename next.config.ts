@@ -13,8 +13,6 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
     agentFeedback: false,
   },
-
-  transpilePackages: ["@sentry/nextjs"],
 };
 
 const withNextIntl = createNextIntlPlugin(

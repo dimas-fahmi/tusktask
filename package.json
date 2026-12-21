@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "bun --bun next dev",
-    "nb:prod": "bun --bun next build",
+    "nb:prod": "bun next build --webpack",
     "start": "bun --bun next start",
     "nb": "bun check && bun --bun next build",
     "db:gen": "bunx drizzle-kit generate",
