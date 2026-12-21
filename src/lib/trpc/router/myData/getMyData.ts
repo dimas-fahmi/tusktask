@@ -32,3 +32,5 @@ export const getMyDataProc = authProcedure
       });
     }
   });
+
+export type GetMyDataProcResult = Awaited<ReturnType<typeof getMyDataProc>>;
