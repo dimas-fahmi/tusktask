@@ -263,10 +263,10 @@ Deleted ${deletionPool.length} orphaned files.
 }
 
 export async function POST(req: NextRequest) {
-  Sentry.withMonitor(
+  return await Sentry.withMonitor(
     OPERATION_SLUG,
     async () => {
-      await cleanup(req);
+      return await cleanup(req);
     },
     {
       schedule: {
