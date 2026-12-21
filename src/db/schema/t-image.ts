@@ -64,3 +64,5 @@ export const image = mediaSchema.table(
     index("idx_media_image_createdAt").on(t.format),
   ],
 );
+
+export type ImageSelectType = typeof image.$inferSelect;
