@@ -1,17 +1,16 @@
 "use client";
 
-import {
-  IconDots,
-  IconFolder,
-  IconTrash,
-  IconUpload,
-  IconX,
-} from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
-import { type Transition, type Variants } from "motion/react";
-import * as m from "motion/react-m";
-import { ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
+import {
+  ChangeEvent,
+  ComponentPropsWithoutRef,
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
 import { AppError } from "@/src/app/error";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
@@ -20,126 +19,51 @@ import { useImageCropper } from "@/src/hooks/useImageCropperDialog";
 import { useMyData } from "@/src/hooks/useMyData";
 import { etm } from "@/src/i18n/errorTranslation/init";
 import { getQueryClient, useTRPC } from "@/src/lib/trpc/client/client";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/src/ui/shadcn/components/ui/avatar";
-import { Button, type ButtonProps } from "@/src/ui/shadcn/components/ui/button";
+
 import { handleImageInput } from "@/src/utils/clientOnly/handleImageInput";
 import { Toaster } from "@/src/utils/clientOnly/triggerToast";
-import IconProcessButton, {
-  type IconProcessStatus,
-} from "../../ui/IconProcessButton";
-
-const OFFSET_EXPAND = 32 as const;
-
-const transition = {
-  duration: 0.8,
-  damping: 10,
-  stiffness: 80,
-  type: "spring",
-  opacity: {
-    type: "tween",
-  },
-  scale: {
-    type: "tween",
-  },
-} as const satisfies Transition;
-
-const toolVariants = {
-  expand: {
-    opacity: 1,
-    rotate: 0,
-    x: OFFSET_EXPAND,
-    transition,
-  },
-
-  shrink: {
-    opacity: 0,
-    rotate: -360,
-    x: 0,
-    transition,
-  },
-} as const satisfies Variants;
-
-const expandShrinkVariants = {
-  shrink: {
-    x: 0,
-    rotate: 0,
-    transition,
-  },
-
-  expand: {
-    x: OFFSET_EXPAND,
-    rotate: 360,
-    transition,
-  },
-
-  uploadMode: {
-    x: 0,
-    scale: 1,
-    rotate: -360,
-    transition,
-  },
-} as const satisfies Variants;
-
-const uploadVariants = {
-  hide: {
-    x: OFFSET_EXPAND,
-    scale: 0,
-    opacity: 0,
-    rotate: 380,
-    transition,
-  },
-
-  uploadMode: {
-    x: 0,
-    opacity: 1,
-    scale: 1,
-    rotate: 0,
-    transition,
-  },
-} as const satisfies Variants;
+import { type IconProcessStatus } from "../../ui/IconProcessButton";
+import ButtonsContainer from "./ButtonsContainer";
+import { GetMyDataProcResult } from "@/src/lib/trpc/router/myData/getMyData";
+import PreviewContainer from "./PreviewContainer";
 
 export type AvatarPickerProps = {
   setIsPending?: (pending: boolean) => void;
   rootProps?: ComponentPropsWithoutRef<"div">;
+  buttonsContainerProps?: ComponentPropsWithoutRef<"div">;
+  offsets?: {
+    x?: string;
+    y?: string;
+  };
 };
 
-type ToolVariant = keyof typeof toolVariants;
-type ToolAnimate = ToolVariant | (() => ToolVariant);
+export interface AvatarPickerCtx {
+  isExpanded: boolean;
+  previewURL: string | null;
+  status: IconProcessStatus;
+  setStatus: (status: IconProcessStatus) => void;
+  deleteImage: () => void;
+  isTotalSuspense: boolean;
+  myData?: GetMyDataProcResult;
+  handleClickInput: () => void;
+  handleUpload: () => void;
+  setPreviewURL: (value: string | null) => void;
+  rootProps: AvatarPickerProps;
+  setIsExpanded: (value: boolean) => void;
+  blob: Blob | null;
+  imgSrc: string | null | undefined;
+}
 
-const ToolButton = ({
-  animate,
-  ...props
-}: ButtonProps & { animate?: ToolAnimate }) => {
-  return (
-    <m.div
-      variants={toolVariants}
-      initial={"shrink"}
-      animate={typeof animate === "function" ? animate() : animate}
-      exit={"shrink"}
-    >
-      <Button variant={"outline"} size={"icon-sm"} {...props} />
-    </m.div>
-  );
-};
+export const AvatarPickerCtx = createContext<AvatarPickerCtx | null>(null);
 
-const ToolContainer = ({
-  animate,
-  ...props
-}: ButtonProps & { animate?: ToolAnimate }) => {
-  return (
-    <m.div
-      variants={toolVariants}
-      initial={"shrink"}
-      animate={typeof animate === "function" ? animate() : animate}
-      exit={"shrink"}
-    >
-      {props?.children}
-    </m.div>
-  );
+export const useAvatarPickerCtx = () => {
+  const ctx = useContext(AvatarPickerCtx);
+  if (!ctx) {
+    throw new Error(
+      "AvatarPickerCtx is undefined, this context is only available inside its provider.",
+    );
+  }
+  return ctx;
 };
 
 const AvatarPicker = (props: AvatarPickerProps) => {
@@ -251,148 +175,91 @@ const AvatarPicker = (props: AvatarPickerProps) => {
     },
   });
 
+  const handleClickInput = () => {
+    inputRef?.current?.click?.();
+  };
+
+  const handleUpload = () => {
+    if (!blob) return;
+
+    const formData = new FormData();
+    formData.append("blob", blob);
+    upload(formData);
+  };
+
+  const handleInputOnChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    try {
+      await handleImageInput(e, "avatar", (file) => {
+        triggerCropper({
+          file,
+          config: "avatar",
+          callback: setBlob,
+          defaultShape: "round",
+        });
+      });
+    } catch (err) {
+      const toast = new Toaster({
+        id: "error-handle-image-input",
+        title: translate(etm.generic.construct()),
+        type: "error",
+        trigger: false,
+      });
+
+      if (err instanceof AppError) {
+        toast.update({ description: translate(err.message) });
+      } else {
+        toast.update({
+          description: translate(etm.unknown_error.construct()),
+        });
+      }
+
+      toast.trigger();
+    }
+  };
+
   return (
-    <div
-      {...props?.rootProps}
-      className={cn(
-        "relative min-w-[120px] min-h-[120px] aspect-square",
-        status === "pending" ? "animate-pulse" : "",
-        props?.rootProps?.className,
-      )}
+    <AvatarPickerCtx.Provider
+      value={{
+        deleteImage,
+        handleClickInput,
+        handleUpload,
+        isExpanded,
+        isTotalSuspense,
+        previewURL,
+        setPreviewURL,
+        setStatus,
+        status,
+        myData,
+        rootProps: props,
+        blob,
+        setIsExpanded,
+        imgSrc,
+      }}
     >
-      <input
-        ref={inputRef}
-        aria-hidden
-        className="hidden"
-        type="file"
-        accept="image/jpeg, image/webp, image/png"
-        onChange={async (e) => {
-          try {
-            await handleImageInput(e, "avatar", (file) => {
-              triggerCropper({
-                file,
-                config: "avatar",
-                callback: setBlob,
-                defaultShape: "round",
-              });
-            });
-          } catch (err) {
-            const toast = new Toaster({
-              id: "error-handle-image-input",
-              title: translate(etm.generic.construct()),
-              type: "error",
-              trigger: false,
-            });
+      <div
+        {...props?.rootProps}
+        className={cn(
+          "relative min-w-[120px] min-h-[120px] aspect-square",
+          status === "pending" ? "animate-pulse" : "",
+          props?.rootProps?.className,
+        )}
+      >
+        <input
+          ref={inputRef}
+          aria-hidden
+          className="hidden"
+          type="file"
+          accept="image/jpeg, image/webp, image/png"
+          onChange={handleInputOnChange}
+        />
 
-            if (err instanceof AppError) {
-              toast.update({ description: translate(err.message) });
-            } else {
-              toast.update({
-                description: translate(etm.unknown_error.construct()),
-              });
-            }
+        {/* Preview */}
+        <PreviewContainer />
 
-            toast.trigger();
-          }
-        }}
-      />
-
-      {/* Preview */}
-      <Avatar className={"w-full h-full rounded-full overflow-hidden"}>
-        {imgSrc && <AvatarImage src={imgSrc} />}
-        <AvatarFallback
-          className={"[container-type:inline-size] w-full h-full"}
-        >
-          <span
-            className={"block whitespace-nowrap text-[clamp(16px,15cqi,80px)]"}
-          >
-            {myData?.name?.[0]}
-          </span>
-        </AvatarFallback>
-      </Avatar>
-
-      {/* Buttons */}
-      <div className="absolute bottom-0 right-0 translate-x-[20%] translate-y-[-25%] flex items-center gap-1">
-        <ToolContainer
-          key={"tool-delete"}
-          animate={isExpanded && !previewURL ? "expand" : "shrink"}
-          className={"text-destructive not-disabled:hover:text-destructive"}
-        >
-          <IconProcessButton
-            status={status}
-            setStatus={setStatus}
-            idleIcon={IconTrash}
-            onClick={() => {
-              deleteImage();
-            }}
-            disabled={isTotalSuspense || !myData?.image}
-            className={"text-destructive"}
-          />
-        </ToolContainer>
-
-        {/* Input Button */}
-        <ToolButton
-          key={"tool-input"}
-          animate={isExpanded && !previewURL ? "expand" : "shrink"}
-          onClick={() => {
-            inputRef?.current?.click();
-          }}
-          disabled={isTotalSuspense}
-        >
-          <IconFolder />
-        </ToolButton>
-
-        {/* Expand & Shrink Button */}
-        <m.div
-          key={"tool-expand-toggle"}
-          variants={expandShrinkVariants}
-          initial={"shrink"}
-          animate={
-            isExpanded ? (previewURL ? "uploadMode" : "expand") : "shrink"
-          }
-        >
-          <Button
-            variant={"outline"}
-            disabled={isTotalSuspense}
-            size={"icon-sm"}
-            {...props}
-            onClick={(e) => {
-              if (e.defaultPrevented) return;
-
-              if (previewURL) {
-                setPreviewURL(null);
-                return;
-              }
-
-              setIsExpanded(!isExpanded);
-            }}
-          >
-            {isExpanded ? <IconX /> : <IconDots />}
-          </Button>
-        </m.div>
-
-        {/* Upload Button */}
-        <m.div
-          key={"tool-upload"}
-          variants={uploadVariants}
-          initial={"shrink"}
-          animate={isExpanded ? (previewURL ? "uploadMode" : "hide") : "hide"}
-        >
-          <IconProcessButton
-            {...{ status, setStatus }}
-            disabled={isTotalSuspense || !blob}
-            idleIcon={IconUpload}
-            onClick={() => {
-              if (!blob) return;
-
-              const formData = new FormData();
-              formData.append("blob", blob);
-              upload(formData);
-            }}
-          />
-        </m.div>
+        {/* Buttons */}
+        <ButtonsContainer />
       </div>
-    </div>
+    </AvatarPickerCtx.Provider>
   );
 };
 
