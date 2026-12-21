@@ -75,7 +75,9 @@ export class ErrorTranslation<
   public static createProtoValidator<TRegisteredKey extends string>(
     messages: Map<TRegisteredKey, MessageInstance>,
   ) {
-    return (proto: string): proto is string => {
+    return (proto: string | undefined): proto is string => {
+      if (!proto || typeof proto !== "string") return false;
+
       const [key, _params] = proto.split(ErrorTranslation.groupSeparator);
 
       const params = _params
