@@ -9,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
-import { AnimatePresence, type Transition, type Variants } from "motion/react";
+import { type Transition, type Variants } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -309,91 +309,85 @@ const AvatarPicker = (props: AvatarPickerProps) => {
       </Avatar>
 
       {/* Buttons */}
-      <div className="absolute bottom-5 left-3 right-3 flex items-center justify-end gap-1">
-        <AnimatePresence mode="sync">
-          {isExpanded && !previewURL && (
-            <ToolContainer
-              key={"tool-delete"}
-              animate={"expand"}
-              className={"text-destructive not-disabled:hover:text-destructive"}
-            >
-              <IconProcessButton
-                status={status}
-                setStatus={setStatus}
-                idleIcon={IconTrash}
-                onClick={() => {
-                  deleteImage();
-                }}
-                disabled={isTotalSuspense || !myData?.image}
-                className={"text-destructive"}
-              />
-            </ToolContainer>
-          )}
+      <div className="absolute bottom-0 right-0 translate-x-[20%] translate-y-[-25%] flex items-center gap-1">
+        <ToolContainer
+          key={"tool-delete"}
+          animate={isExpanded && !previewURL ? "expand" : "shrink"}
+          className={"text-destructive not-disabled:hover:text-destructive"}
+        >
+          <IconProcessButton
+            status={status}
+            setStatus={setStatus}
+            idleIcon={IconTrash}
+            onClick={() => {
+              deleteImage();
+            }}
+            disabled={isTotalSuspense || !myData?.image}
+            className={"text-destructive"}
+          />
+        </ToolContainer>
 
-          {/* Input Button */}
-          {isExpanded && !previewURL && (
-            <ToolButton
-              key={"tool-input"}
-              animate={"expand"}
-              onClick={() => {
-                inputRef?.current?.click();
-              }}
-              disabled={isTotalSuspense}
-            >
-              <IconFolder />
-            </ToolButton>
-          )}
+        {/* Input Button */}
+        <ToolButton
+          key={"tool-input"}
+          animate={isExpanded && !previewURL ? "expand" : "shrink"}
+          onClick={() => {
+            inputRef?.current?.click();
+          }}
+          disabled={isTotalSuspense}
+        >
+          <IconFolder />
+        </ToolButton>
 
-          {/* Expand & Shrink Button */}
-          <m.div
-            key={"tool-expand-toggle"}
-            variants={expandShrinkVariants}
-            initial={"shrink"}
-            animate={
-              isExpanded ? (previewURL ? "uploadMode" : "expand") : "shrink"
-            }
+        {/* Expand & Shrink Button */}
+        <m.div
+          key={"tool-expand-toggle"}
+          variants={expandShrinkVariants}
+          initial={"shrink"}
+          animate={
+            isExpanded ? (previewURL ? "uploadMode" : "expand") : "shrink"
+          }
+        >
+          <Button
+            variant={"outline"}
+            disabled={isTotalSuspense}
+            size={"icon-sm"}
+            {...props}
+            onClick={(e) => {
+              if (e.defaultPrevented) return;
+
+              if (previewURL) {
+                setPreviewURL(null);
+                return;
+              }
+
+              setIsExpanded(!isExpanded);
+            }}
           >
-            <Button
-              variant={"outline"}
-              disabled={isTotalSuspense}
-              size={"icon-sm"}
-              {...props}
-              onClick={(e) => {
-                if (e.defaultPrevented) return;
+            {isExpanded ? <IconX /> : <IconDots />}
+          </Button>
+        </m.div>
 
-                if (previewURL) {
-                  setPreviewURL(null);
-                  return;
-                }
+        {/* Upload Button */}
+        <m.div
+          key={"tool-upload"}
+          variants={uploadVariants}
+          initial={"shrink"}
+          animate={isExpanded ? (previewURL ? "uploadMode" : "hide") : "hide"}
+        >
+          <IconProcessButton
+            {...{ status, setStatus }}
+            disabled={isTotalSuspense || !blob}
+            idleIcon={IconUpload}
+            onClick={() => {
+              if (!blob) return;
 
-                setIsExpanded(!isExpanded);
-              }}
-            >
-              {isExpanded ? <IconX /> : <IconDots />}
-            </Button>
-          </m.div>
-
-          {/* Upload Button */}
-          <m.div
-            key={"tool-upload"}
-            variants={uploadVariants}
-            initial={"shrink"}
-            animate={isExpanded ? (previewURL ? "uploadMode" : "hide") : "hide"}
-          >
-            <IconProcessButton
-              {...{ status, setStatus }}
-              disabled={isTotalSuspense || !blob}
-              idleIcon={IconUpload}
-              onClick={() => {
-                if (!blob) return;
-
-                const formData = new FormData();
-                formData.append("blob", blob);
-                upload(formData);
-              }}
-            />
-          </m.div>
-        </AnimatePresence>
+              const formData = new FormData();
+              formData.append("blob", blob);
+              upload(formData);
+            }}
+          />
+        </m.div>
       </div>
     </div>
   );
