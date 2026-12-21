@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
     agentFeedback: false,
   },
+
+  serverExternalPackages: ["undici"],
 };
 
 const withNextIntl = createNextIntlPlugin(
