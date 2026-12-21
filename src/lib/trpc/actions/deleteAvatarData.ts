@@ -1,63 +1,81 @@
+import * as Sentry from "@sentry/nextjs";
 import { del } from "@vercel/blob";
-import { consola } from "consola";
 import { eq } from "drizzle-orm";
 import { getEnv } from "@/src/app/env";
 import { AppError } from "@/src/app/error";
 import type { User } from "@/src/auth";
 import type { AsyncTransaction } from "@/src/db";
-import { image } from "@/src/db/schema/t-image";
+import { type ImageSelectType, image } from "@/src/db/schema/t-image";
 import { etm } from "@/src/i18n/errorTranslation/init";
 
 export async function deleteAvatarData(
   currentUser: User,
   tx: AsyncTransaction,
 ): Promise<true> {
-  if (!currentUser.image || !currentUser.isImageInStorage) return true;
+  return await Sentry.withScope(async (scope): Promise<true> => {
+    scope.setTag("function", "deleteAvatarData");
 
-  const storedImageData = await tx.query.image
-    .findFirst({
-      where: {
-        src: {
-          eq: currentUser.image,
-        },
-      },
-    })
-    .catch((err) => {
-      console.error(
-        "Failed to fetch image data: required for image deletion",
-        err,
-      );
-      throw new AppError(etm.unknown_error.construct());
+    scope.setUser({
+      id: currentUser.id,
     });
 
-  if (storedImageData) {
-    if (storedImageData.userId === currentUser.id) {
+    if (!currentUser.image || !currentUser.isImageInStorage) return true;
+
+    scope.addBreadcrumb({
+      category: "image-deletion",
+      level: "info",
+      message: "Fetching avatar image data.",
+    });
+
+    let storedImageData:
+      | Pick<ImageSelectType, "src" | "userId" | "id">
+      | undefined;
+
+    try {
+      scope.setTag("step", "Fetch image data from database");
+      storedImageData = await tx.query.image.findFirst({
+        where: {
+          src: {
+            eq: currentUser.image,
+          },
+        },
+        columns: {
+          id: true,
+          src: true,
+          userId: true,
+        },
+      });
+    } catch (error) {
+      scope.captureException(error);
+      throw new AppError(etm.unknown_error.construct());
+    }
+
+    if (!storedImageData) {
+      return true;
+    }
+
+    if (storedImageData.userId !== currentUser.id) {
+      return true;
+    }
+
+    try {
+      scope.setTag("step", "Deleting image from storage");
       await del(currentUser.image, {
         token: getEnv("VERCEL_BLOB_RW_TOKEN"),
-      }).catch((reason) => {
-        consola
-          .withTag("PROCESS")
-          .error(
-            "deleteAvatarData: Failed to delete image from storage, storage's or connection's fault",
-            reason,
-          );
-
-        throw new AppError(etm.unknown_error.construct());
       });
-
-      await tx
-        .delete(image)
-        .where(eq(image.id, storedImageData.id))
-        .catch((err) => {
-          consola
-            .withTag("PROCESS")
-            .warn(
-              "deleteAvatarData: Failed to delete image record from database, passed to garbace collection",
-              err,
-            );
-        });
+    } catch (error) {
+      scope.captureException(error);
+      throw new AppError(etm.unknown_error.construct());
     }
-  }
 
-  return true;
+    try {
+      scope.setTag("step", "Deleting image record from database");
+      await tx.delete(image).where(eq(image.id, storedImageData.id));
+    } catch (error) {
+      scope.captureException(error);
+      throw new AppError(etm.unknown_error.construct());
+    }
+
+    return true;
+  });
 }
