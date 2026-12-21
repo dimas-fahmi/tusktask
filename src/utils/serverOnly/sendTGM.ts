@@ -99,7 +99,12 @@ export async function sendTGM({
     });
 
     if (!response.ok || !(result as { ok?: boolean })?.ok) {
-      console.error("ERROR?", result, response);
+      scope.captureMessage("Negative response from telegram API", "error", {
+        data: {
+          response,
+          result,
+        },
+      });
       if (shouldThrow) {
         throw new Error("Telegram API Unknown Error");
       }
