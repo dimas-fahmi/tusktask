@@ -2,6 +2,9 @@ import { z } from "zod";
 import { VIEW_LAYOUTS_KEYS } from "@/src/app/data/viewLayout";
 import { ICON_NAMES } from "@/src/ui/components/IconRenderer/collections";
 import { etm } from "./init";
+import { COLOR_THEME_IDS } from "@/src/app/colorTheme";
+import { REGISTRATION_STEPS } from "@/src/app/registrationPhase";
+import { ATTRIBUTION_CHANNELS_KEYS } from "@/src/app/attribution";
 
 export const etzs = {
   string() {
@@ -212,6 +215,36 @@ export const etzs = {
       startLt: this.date().optional(),
       startGt: this.date().optional(),
     });
+  },
+
+  updateMyDataInput() {
+    return z.object(
+      {
+        name: etzs.string_min_max(1, 255).optional(),
+        username: etzs.username().optional(),
+        colorThemeId: z
+          .enum(
+            COLOR_THEME_IDS,
+            etm.invalid_parameter.construct("colorThemeId"),
+          )
+          .optional(),
+        registrationStep: z
+          .enum(
+            REGISTRATION_STEPS,
+            etm.invalid_parameter.construct("registrationStep"),
+          )
+          .optional(),
+        attribution: z
+          .enum(
+            ATTRIBUTION_CHANNELS_KEYS,
+            etm.invalid_parameter.construct("attribution"),
+          )
+          .optional(),
+        soundNotification: z.boolean().optional(),
+        soundEffect: z.boolean().optional(),
+      },
+      etm.object_invalid.construct(),
+    );
   },
 
   deleteTaskInput() {
