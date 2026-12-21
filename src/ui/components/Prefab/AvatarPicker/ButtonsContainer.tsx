@@ -108,7 +108,6 @@ const ToolContainer = ({
 
 const ButtonsContainer = () => {
   const {
-    deleteImage,
     handleClickInput,
     handleUpload,
     isExpanded,
@@ -121,6 +120,7 @@ const ButtonsContainer = () => {
     rootProps: props,
     blob,
     setIsExpanded,
+    handleDeleteImage,
   } = useAvatarPickerCtx();
 
   const offsetX = props?.offsets?.x ?? "0%";
@@ -146,9 +146,7 @@ const ButtonsContainer = () => {
           status={status}
           setStatus={setStatus}
           idleIcon={IconTrash}
-          onClick={() => {
-            deleteImage();
-          }}
+          onClick={handleDeleteImage}
           disabled={isTotalSuspense || !myData?.image}
           className={"text-destructive"}
         />

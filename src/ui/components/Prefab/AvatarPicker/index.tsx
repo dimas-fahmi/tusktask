@@ -26,6 +26,8 @@ import { type IconProcessStatus } from "../../ui/IconProcessButton";
 import ButtonsContainer from "./ButtonsContainer";
 import { GetMyDataProcResult } from "@/src/lib/trpc/router/myData/getMyData";
 import PreviewContainer from "./PreviewContainer";
+import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
+import { useTranslations } from "next-intl";
 
 export type AvatarPickerProps = {
   setIsPending?: (pending: boolean) => void;
@@ -42,7 +44,6 @@ export interface AvatarPickerCtx {
   previewURL: string | null;
   status: IconProcessStatus;
   setStatus: (status: IconProcessStatus) => void;
-  deleteImage: () => void;
   isTotalSuspense: boolean;
   myData?: GetMyDataProcResult;
   handleClickInput: () => void;
@@ -52,6 +53,7 @@ export interface AvatarPickerCtx {
   setIsExpanded: (value: boolean) => void;
   blob: Blob | null;
   imgSrc: string | null | undefined;
+  handleDeleteImage: () => void;
 }
 
 export const AvatarPickerCtx = createContext<AvatarPickerCtx | null>(null);
@@ -67,6 +69,8 @@ export const useAvatarPickerCtx = () => {
 };
 
 const AvatarPicker = (props: AvatarPickerProps) => {
+  const t = useTranslations();
+
   const { translate } = useErrorTranslation();
   const { toast } = useHandleQueryError();
 
@@ -86,6 +90,8 @@ const AvatarPicker = (props: AvatarPickerProps) => {
   const [status, setStatus] = useState<IconProcessStatus>("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const lastUrlRef = useRef<string | null>(null);
+
+  const openCD = useConfirmationDialog((s) => s.openDialog);
 
   // Create ObjectURL as soon as processed blob exist
   useEffect(() => {
@@ -217,10 +223,27 @@ const AvatarPicker = (props: AvatarPickerProps) => {
     }
   };
 
+  const handleDeleteImage = () => {
+    openCD({
+      title: t("alert.avatar_deletion_confirmation.title"),
+      desc: t("alert.avatar_deletion_confirmation.desc"),
+      positiveButtonProps: {
+        onClick: () => {
+          deleteImage();
+        },
+      },
+      negativeButtonProps: {
+        onClick: () => {
+          setStatus("idle");
+        },
+      },
+      confirmationText: t("common.delete_my_avatar"),
+    });
+  };
+
   return (
     <AvatarPickerCtx.Provider
       value={{
-        deleteImage,
         handleClickInput,
         handleUpload,
         isExpanded,
@@ -234,6 +257,7 @@ const AvatarPicker = (props: AvatarPickerProps) => {
         blob,
         setIsExpanded,
         imgSrc,
+        handleDeleteImage,
       }}
     >
       <div
