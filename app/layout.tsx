@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <LazyMotion features={domLayout} strict>
           <TRPCReactProvider>
-            <TooltipProvider delay={500}>{children}</TooltipProvider>
+            <TooltipProvider delay={300}>{children}</TooltipProvider>
             <ReactQueryDevtools />
           </TRPCReactProvider>
         </LazyMotion>
