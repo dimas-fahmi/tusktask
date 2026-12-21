@@ -48,7 +48,7 @@ const RankDialog = dynamic(() => import("@/src/ui/dialogs/RankDialog"), {
   ssr: false,
 });
 
-const CROPPER_REQUIRED_ROUTES = [route.onboarding()] as const;
+const CROPPER_REQUIRED_ROUTES = [route.onboarding(), route.settings()] as const;
 
 const GlobalDialogs = () => {
   const [cropperRequired, setCropperRequired] = useState(false);
