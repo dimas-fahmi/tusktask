@@ -9,7 +9,7 @@ const SettingsPageIndex = () => {
       <div className="hidden md:block">Nav</div>
 
       {/* Main */}
-      <div>
+      <div className="min-h-[1000px]">
         {/* Account Sections */}
         <AccountSection />
       </div>
