@@ -12,4 +12,5 @@ export const ENV_SECRET_KEYS = [
   "TGMBOT_TOKEN_ALERTBOT",
   "TGM_DEVTEAM_GROUP_ID",
   "CJ_DIC_KEY",
+  "SENTRY_AUTH_TOKEN",
 ] as const;
