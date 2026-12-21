@@ -30,3 +30,5 @@ export type AsyncTransaction = PgAsyncTransaction<
   PostgresJsQueryResultHKT,
   typeof relations
 >;
+
+export type DrizzleInstance = typeof idb | typeof nidb | AsyncTransaction;
