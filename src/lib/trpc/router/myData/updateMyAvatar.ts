@@ -106,9 +106,9 @@ export const updateMyAvatarProc = createBaseProcedure
       let record: ImageSelectType;
 
       try {
-        record = await idb.transaction(async () => {
+        record = await idb.transaction(async (tx) => {
           scope.setTag("step", "Creating image record");
-          const [result] = await nidb
+          const [result] = await tx
             .insert(image)
             .values({
               date: mediaPathComp.utc_component.date,
@@ -127,7 +127,7 @@ export const updateMyAvatarProc = createBaseProcedure
             .returning();
 
           scope.setTag("step", "Deleting old avatar");
-          await deleteAvatarData(currentUser, idb);
+          await deleteAvatarData(currentUser, tx);
 
           return result;
         });
