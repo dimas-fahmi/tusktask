@@ -4,13 +4,13 @@ import { eq } from "drizzle-orm";
 import { getEnv } from "@/src/app/env";
 import { AppError } from "@/src/app/error";
 import type { User } from "@/src/auth";
-import type { AsyncTransaction } from "@/src/db";
+import type { DrizzleInstance } from "@/src/db";
 import { type ImageSelectType, image } from "@/src/db/schema/t-image";
 import { etm } from "@/src/i18n/errorTranslation/init";
 
 export async function deleteAvatarData(
   currentUser: User,
-  tx: AsyncTransaction,
+  db: DrizzleInstance,
 ): Promise<true> {
   return await Sentry.withScope(async (scope): Promise<true> => {
     scope.setTag("function", "deleteAvatarData");
@@ -33,7 +33,7 @@ export async function deleteAvatarData(
 
     try {
       scope.setTag("step", "Fetch image data from database");
-      storedImageData = await tx.query.image.findFirst({
+      storedImageData = await db.query.image.findFirst({
         where: {
           src: {
             eq: currentUser.image,
@@ -70,7 +70,7 @@ export async function deleteAvatarData(
 
     try {
       scope.setTag("step", "Deleting image record from database");
-      await tx.delete(image).where(eq(image.id, storedImageData.id));
+      await db.delete(image).where(eq(image.id, storedImageData.id));
     } catch (error) {
       scope.captureException(error);
       throw new AppError(etm.unknown_error.construct());
