@@ -232,11 +232,6 @@ const AvatarPicker = (props: AvatarPickerProps) => {
           deleteImage();
         },
       },
-      negativeButtonProps: {
-        onClick: () => {
-          setStatus("idle");
-        },
-      },
       confirmationText: t("common.delete_my_avatar"),
     });
   };

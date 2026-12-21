@@ -144,7 +144,6 @@ const ButtonsContainer = () => {
       >
         <IconProcessButton
           status={status}
-          setStatus={setStatus}
           idleIcon={IconTrash}
           onClick={handleDeleteImage}
           disabled={isTotalSuspense || !myData?.image}
