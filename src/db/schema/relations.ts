@@ -122,6 +122,10 @@ export const _relations = defineRelations(schema, (r) => ({
       from: r.task.id,
       to: r.task.parentId,
     }),
+    parent: r.one.task({
+      from: r.task.parentId,
+      to: r.task.id,
+    }),
   },
 
   image: {

@@ -34,10 +34,25 @@ export const getTaskDetailProc = createBaseProcedure
             image: true,
           },
         },
+        parent: {
+          columns: {
+            name: true,
+            id: true,
+          },
+        },
         subtasks: {
           where: {
             completedAt: {
               isNull: true,
+            },
+          },
+          with: {
+            subtasks: {
+              where: {
+                completedAt: {
+                  isNull: true,
+                },
+              },
             },
           },
         },
