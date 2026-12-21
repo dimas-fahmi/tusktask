@@ -25,6 +25,8 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   // For all available options, see:
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/uploading/bundler-plugin-options/
 
+  telemetry: false,
+
   org: "dimas-fahmi",
 
   project: "tusktask",
