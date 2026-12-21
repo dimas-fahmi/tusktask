@@ -6,6 +6,6 @@ export default chain([withlocale, withAuth]);
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|_vercel|favicon.ico|images|res).*)",
+    "/((?!api|_next/static|_next/image|sentry-tunnel|_vercel|favicon.ico|images|res).*)",
   ],
 };
