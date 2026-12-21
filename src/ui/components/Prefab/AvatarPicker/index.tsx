@@ -11,7 +11,7 @@ import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
 import { type Transition, type Variants } from "motion/react";
 import * as m from "motion/react-m";
-import { useEffect, useRef, useState } from "react";
+import { ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { AppError } from "@/src/app/error";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
@@ -104,6 +104,7 @@ const uploadVariants = {
 
 export type AvatarPickerProps = {
   setIsPending?: (pending: boolean) => void;
+  rootProps?: ComponentPropsWithoutRef<"div">;
 };
 
 type ToolVariant = keyof typeof toolVariants;
@@ -252,9 +253,11 @@ const AvatarPicker = (props: AvatarPickerProps) => {
 
   return (
     <div
+      {...props?.rootProps}
       className={cn(
         "relative min-w-[120px] min-h-[120px] aspect-square",
         status === "pending" ? "animate-pulse" : "",
+        props?.rootProps?.className,
       )}
     >
       <input
