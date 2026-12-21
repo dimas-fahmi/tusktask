@@ -222,5 +222,21 @@ export const etm = et.messages;
 const etmMap = new Map(
   Object.entries(etm) as [ErrorTranslationKey, MessageInstance][],
 );
+
 export const deserializer = ErrorTranslation.createDeserializer(etmMap);
 export const protoValidator = ErrorTranslation.createProtoValidator(etmMap);
+
+export const getProto = (config: {
+  error?: unknown;
+  proto?: string;
+}): string => {
+  if (protoValidator(config?.proto)) {
+    return config.proto;
+  }
+
+  if (protoValidator((config?.error as { message?: string })?.message)) {
+    return (config.error as { message: string }).message;
+  }
+
+  return etm.unknown_error.construct();
+};
