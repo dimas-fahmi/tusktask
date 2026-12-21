@@ -16,5 +16,10 @@
   "archive_page": {
     "title": "Tugas Yang Diarsipkan",
     "desc": "Ini adalah semua tugas-tugas yang kamu arsipkan."
+  },
+
+  "settings_page": {
+    "title": "Pengaturan",
+    "desc": "Atur detail akun kamu, keamanan dan preferensi aplikasi kamu."
   }
 }

@@ -16,5 +16,10 @@
   "archive_page": {
     "title": "Archived Tasks",
     "desc": "This is all of your archived tasks."
+  },
+
+  "settings_page": {
+    "title": "Settings",
+    "desc": "Configure your account details, security and preferences."
   }
 }
