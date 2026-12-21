@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { del, list } from "@vercel/blob";
 import { type NextRequest, NextResponse } from "next/server";
 import { prettifyError, z } from "zod";
@@ -32,7 +33,9 @@ const inlineKeyboard: TGM_InlineKeyboard = [
   ],
 ];
 
-export async function POST(req: NextRequest) {
+const OPERATION_SLUG = "daily-image-cleanup" as const;
+
+async function cleanup(req: NextRequest) {
   const apiKey = req.headers.get("x-api-key");
 
   if (apiKey !== getEnv("CJ_DIC_KEY")) {
@@ -255,6 +258,22 @@ Deleted ${deletionPool.length} orphaned files.
     },
     {
       status: 200,
+    },
+  );
+}
+
+export async function POST(req: NextRequest) {
+  Sentry.withMonitor(
+    OPERATION_SLUG,
+    async () => {
+      await cleanup(req);
+    },
+    {
+      schedule: {
+        type: "crontab",
+        value: "0 0 * * *",
+      },
+      timezone: "Asia/Jakarta",
     },
   );
 }
