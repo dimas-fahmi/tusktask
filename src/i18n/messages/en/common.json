@@ -170,5 +170,7 @@
     "desc": "Well done, no tasks are archived."
   },
 
-  "task_name": "Task Name"
+  "task_name": "Task Name",
+
+  "delete_my_avatar": "Delete My Avatar"
 }
