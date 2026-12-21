@@ -10,4 +10,10 @@ Sentry.init({
     userInfo: false,
     httpBodies: [],
   },
+
+  integrations: (integrations) => {
+    return integrations.filter(
+      (integration) => integration.name !== "NodeFetch",
+    );
+  },
 });
