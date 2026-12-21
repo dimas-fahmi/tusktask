@@ -22,7 +22,7 @@ export async function sendTGM({
   message,
   inlineKeyboard,
   parse_mode: _parse_mode,
-  shouldThrow = true,
+  shouldThrow = false,
 }: {
   parse_mode?: "HTML" | "Markdown" | "MarkdownV2";
   message: string;
