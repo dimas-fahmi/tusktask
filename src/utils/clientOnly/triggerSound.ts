@@ -2,11 +2,7 @@ import { Howl } from "howler";
 import { usePreferences } from "@/src/hooks/usePreferences";
 
 export type SpriteKey =
-  | "alert_chime"
-  | "alert_echo"
-  | "pop_positive"
-  | "pop"
-  | "pop_negative";
+  "alert_chime" | "alert_echo" | "pop_positive" | "pop" | "pop_negative";
 
 export type SoundReason = "notification" | "effect";
 

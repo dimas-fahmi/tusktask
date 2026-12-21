@@ -7,7 +7,9 @@ import type { TaskSelectType } from "./t-task";
 export const taskCategory = appSchema.table(
   "task_category",
   {
-    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+    id: uuid("id")
+      .default(sql`pg_catalog.uuidv7()`)
+      .primaryKey(),
     name: text("name").notNull().default("untitled"),
     projectId: uuid("project_id")
       .references(() => project.id, { onDelete: "cascade" })

@@ -22,7 +22,9 @@ export const user = authSchema.table(
   "user",
   {
     // METADATA
-    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+    id: uuid("id")
+      .default(sql`pg_catalog.uuidv7()`)
+      .primaryKey(),
     name: text("name").notNull(),
     username: text("username")
       .unique()

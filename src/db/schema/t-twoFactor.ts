@@ -13,7 +13,9 @@ import { user } from "./t-user";
 export const twoFactor = authSchema.table(
   "two_factor",
   {
-    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+    id: uuid("id")
+      .default(sql`pg_catalog.uuidv7()`)
+      .primaryKey(),
     secret: text("secret").notNull(),
     backupCodes: text("backup_codes").notNull(),
     userId: uuid("user_id")

@@ -14,7 +14,9 @@ export const image = mediaSchema.table(
   "image",
   {
     // ID
-    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+    id: uuid("id")
+      .default(sql`pg_catalog.uuidv7()`)
+      .primaryKey(),
 
     // INFORMATION
     name: text("name").default("untitled").notNull(),

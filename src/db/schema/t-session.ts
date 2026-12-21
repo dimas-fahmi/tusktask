@@ -6,7 +6,9 @@ import { user } from "./t-user";
 export const session = authSchema.table(
   "session",
   {
-    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
+    id: uuid("id")
+      .default(sql`pg_catalog.uuidv7()`)
+      .primaryKey(),
     expiresAt: timestamp("expires_at", TIMESTAMPZ_CONFIG).notNull(),
     token: text("token").notNull().unique(),
     createdAt: timestamp("created_at", TIMESTAMPZ_CONFIG).notNull(),
