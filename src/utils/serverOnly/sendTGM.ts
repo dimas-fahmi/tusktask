@@ -1,5 +1,7 @@
-import { consola } from "consola";
+import * as Sentry from "@sentry/nextjs";
 import { getEnv } from "@/src/app/env";
+import { AppError } from "@/src/app/error";
+import { etm } from "@/src/i18n/errorTranslation/init";
 import { getTGMBotURL } from "../telegramBot";
 
 type InlineKeyboardButton = {
@@ -16,12 +18,10 @@ type InlineKeyboardButton = {
 
 export type TGM_InlineKeyboard = InlineKeyboardButton[][];
 
-const logger = consola.withTag("sendTGM");
-
 export async function sendTGM({
   message,
   inlineKeyboard,
-  parse_mode,
+  parse_mode: _parse_mode,
   shouldThrow = true,
 }: {
   parse_mode?: "HTML" | "Markdown" | "MarkdownV2";
@@ -29,35 +29,80 @@ export async function sendTGM({
   inlineKeyboard?: TGM_InlineKeyboard;
   shouldThrow?: boolean;
 }) {
-  logger.info("sendTGM called, sending message to devTeam.");
+  await Sentry.withScope(async (scope) => {
+    scope.setTag("function", "sendTGM");
+    scope.setTag("operation", "sending-telegram");
+    scope.setTag("step", "Initialization");
 
-  const url = getTGMBotURL("sendMessage");
-  const CHAT_ID = getEnv("TGM_DEVTEAM_GROUP_ID");
+    const url = getTGMBotURL("sendMessage");
+    const CHAT_ID = getEnv("TGM_DEVTEAM_GROUP_ID");
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      chat_id: CHAT_ID,
-      text: message,
-      parse_mode: parse_mode ?? "HTML",
-      disable_web_page_preview: true,
-      reply_markup: {
-        inline_keyboard: inlineKeyboard,
+    scope.setTag("step", "Sending request");
+
+    const parse_mode = _parse_mode ?? "HTML";
+
+    scope.addBreadcrumb({
+      category: "devteam_telegram_integration",
+      message: "Sending request to telegram, method: sendMessage",
+      data: {
+        message,
+        inlineKeyboard,
+        parse_mode,
       },
-    }),
-  });
+    });
 
-  const result = await response.json();
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: message,
+        parse_mode,
+        disable_web_page_preview: true,
+        reply_markup: {
+          inline_keyboard: inlineKeyboard,
+        },
+      }),
+    });
 
-  if (!response.ok || !result.ok) {
-    console.error("ERROR?", result, response);
-    if (shouldThrow) {
-      throw new Error("Telegram API Unknown Error", result);
+    let result: unknown;
+
+    try {
+      scope.setTag("step", "Parsing response");
+
+      scope.addBreadcrumb({
+        category: "devteam_telegram_integration",
+        message: "Parsing response from telegram",
+        data: {
+          response,
+        },
+      });
+
+      result = await response.json();
+    } catch (error) {
+      scope.captureException(error);
+      if (shouldThrow) {
+        throw new AppError(etm.unknown_error.construct());
+      }
     }
-  }
 
-  logger.info("Message sent to devTeam group.");
+    scope.setTag("step", "Validating response");
+
+    scope.addBreadcrumb({
+      category: "devteam_telegram_integration",
+      message: "Validating response from telegram",
+      data: {
+        result,
+      },
+    });
+
+    if (!response.ok || !(result as { ok?: boolean })?.ok) {
+      console.error("ERROR?", result, response);
+      if (shouldThrow) {
+        throw new Error("Telegram API Unknown Error");
+      }
+    }
+  });
 }
