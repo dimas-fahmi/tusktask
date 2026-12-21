@@ -84,6 +84,10 @@ export const etzs = {
     );
   },
 
+  email() {
+    return z.email(etm.invalid_parameter.construct("email"));
+  },
+
   uuidv7(customMessage?: string, parameter?: string) {
     return z.uuidv7(
       customMessage ?? etm.invalid_parameter.construct(parameter ?? "uuidv7"),
