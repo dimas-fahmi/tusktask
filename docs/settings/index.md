@@ -107,22 +107,6 @@ Small muted right chevron. Convenience export.
 
 ---
 
-### `RenderBlock` (deprecated)
-
-Do not use in new code. Prefer composing with `Setting` directly.
-
-```tsx
-// old
-<RenderBlock title="..." items={[...]} />
-
-// current
-<Setting title="...">
-  {/* render items here */}
-</Setting>
-```
-
----
-
 ## Usage Patterns
 
 ### Standard action row (button on the right)
