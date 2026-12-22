@@ -20,5 +20,10 @@
   "avatar_deletion_confirmation": {
     "title": "Delete Avatar",
     "desc": "Are you sure you want to delete your avatar?"
+  },
+
+  "cant_unlink_last_account": {
+    "title": "Can't Unlink Your Last Account",
+    "desc": "If we unlink that, you won't be able to login later."
   }
 }

@@ -197,5 +197,8 @@
 
   "new_passkey": "New Passkey",
 
-  "continue_with_passkey": "Continue with Passkey"
+  "continue_with_passkey": "Continue with Passkey",
+
+  "link": "Link",
+  "unlink": "Unlink"
 }

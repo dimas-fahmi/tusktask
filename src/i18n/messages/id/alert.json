@@ -20,5 +20,10 @@
   "avatar_deletion_confirmation": {
     "title": "Hapus Avatar",
     "desc": "Apakah kamu yakin mau menghapus avatar kamu?"
+  },
+
+  "cant_unlink_last_account": {
+    "title": "Tidak Bisa Memutuskan Akun Terakhir",
+    "desc": "Jika kita memutuskan akun tersebut, kamu tidak akan bisa masuk lagi nantinya."
   }
 }

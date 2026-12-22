@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { SOCIAL_PROVIDER_ENTRIES } from "@/src/auth/social";
 import { Setting } from "..";
-import SocialAccount, { type SocialAccountProps } from "../items/SocialAccount";
+import SocialAccount from "../items/SocialAccount";
 
 const ConnectedAccountsSetting = ({
   hideTitle = false,
@@ -11,18 +12,18 @@ const ConnectedAccountsSetting = ({
   hideTitle?: boolean;
 }) => {
   const t = useTranslations();
-
-  const items: SocialAccountProps[] = SOCIAL_PROVIDER_ENTRIES.map(
-    ([key, item]) => ({
-      icon: item.icon,
-      name: key,
-    }),
-  );
+  const [isPending, setIsPending] = useState(false);
 
   return (
     <Setting title={!hideTitle ? t("common.social_account.plural") : undefined}>
-      {items.map((item) => (
-        <SocialAccount key={item.name} {...item} />
+      {SOCIAL_PROVIDER_ENTRIES.map(([key, item]) => (
+        <SocialAccount
+          key={key}
+          icon={item.icon}
+          name={key}
+          isPending={isPending}
+          setIsPending={setIsPending}
+        />
       ))}
     </Setting>
   );

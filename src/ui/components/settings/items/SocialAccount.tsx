@@ -2,7 +2,6 @@
 
 import type { TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { getEnv } from "@/src/app/env";
 import { authClient } from "@/src/auth/client";
 import type { SocialProviderName } from "@/src/auth/social";
@@ -14,16 +13,21 @@ import { SettingItem, SettingItemAction, SettingItemInfo } from "..";
 
 export type SocialAccountProps = {
   icon: TablerIcon;
+  isPending: boolean;
   name: SocialProviderName;
+  setIsPending: (pending: boolean) => void;
 };
 
-const SocialAccount = ({ icon, name }: SocialAccountProps) => {
+const SocialAccount = ({
+  icon,
+  name,
+  isPending,
+  setIsPending,
+}: SocialAccountProps) => {
   const t = useTranslations();
 
-  const [isPending, setIsPending] = useState(false);
-
   const toast = new Toaster({
-    title: t("error.unknown_error"),
+    title: t("error.generic"),
     trigger: false,
   });
 
@@ -46,9 +50,18 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
         <Button
           variant={isConnected ? "destructive" : "outline"}
           size={"sm"}
-          disabled={isPending || isLastProvider}
+          disabled={isPending}
           onClick={async () => {
-            if (isLastProvider) return;
+            if (isLastProvider) {
+              new Toaster({
+                title: t("alert.cant_unlink_last_account.title"),
+                description: t("alert.cant_unlink_last_account.desc"),
+                trigger: true,
+              });
+              return;
+            }
+
+            setIsPending(true);
 
             if (isConnected && id) {
               await authClient.unlinkAccount(
@@ -56,16 +69,11 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
                   accountId: id,
                 },
                 {
-                  onRequest() {
-                    setIsPending(true);
-                  },
                   onError() {
                     toast.trigger();
-                    setIsPending(false);
                   },
                   async onSuccess() {
                     qc.invalidateQueries({ queryKey });
-                    setIsPending(false);
                   },
                 },
               );
@@ -78,19 +86,17 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
                   callbackURL: `${getEnv("NEXT_PUBLIC_APP_URL")}/app/settings/signin`,
                 },
                 {
-                  onRequest() {
-                    setIsPending(true);
-                  },
                   onError() {
                     toast.trigger();
-                    setIsPending(false);
                   },
                 },
               );
             }
+
+            setIsPending(false);
           }}
         >
-          {isConnected ? "Remove" : "Connect"}
+          {!isConnected ? t("common.link") : t("common.unlink")}
         </Button>
       </SettingItemAction>
     </SettingItem>

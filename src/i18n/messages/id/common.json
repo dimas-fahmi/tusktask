@@ -197,5 +197,8 @@
 
   "new_passkey": "Passkey Baru",
 
-  "continue_with_passkey": "Lanjutkan dengan Passkey"
+  "continue_with_passkey": "Lanjutkan dengan Passkey",
+
+  "link": "Hubungkan",
+  "unlink": "Putuskan"
 }
