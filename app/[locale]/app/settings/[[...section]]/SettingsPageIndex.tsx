@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import AccessibilitySection from "./AccessibilitySection";
 import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";
@@ -87,8 +87,18 @@ export const useSettingsPageCtx = () => {
   return ctx;
 };
 
-const SettingsPageIndex = () => {
+const SettingsPageIndex = ({ section }: { section?: string[] }) => {
   const [panels, setPanels] = useState<SettingPanelEntry[]>(POOLS_ENTRIES);
+
+  useEffect(() => {
+    const sectionId = section?.[0];
+    if (!section || !sectionId) return;
+
+    const dom = document.getElementById(sectionId);
+    dom?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [section]);
 
   return (
     <SettingsPageCtx.Provider
@@ -99,7 +109,10 @@ const SettingsPageIndex = () => {
       }}
     >
       {/* Nav */}
-      <div className="hidden md:block">Nav</div>
+      <div className="hidden md:block">
+        <div>Nav</div>
+        <div>{section?.[0]}</div>
+      </div>
 
       {/* Main */}
       <div className="min-h-[1000px] space-y-6">

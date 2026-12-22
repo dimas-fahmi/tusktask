@@ -16,8 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const SettingsPage = async () => {
+const SettingsPage = async ({
+  params,
+}: {
+  params: Promise<{ section?: string[] }>;
+}) => {
   const t = await _getTranslation();
+  const { section } = await params;
 
   return (
     <div className="space-y-6">
@@ -37,7 +42,7 @@ const SettingsPage = async () => {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-[280px_auto]">
-        <SettingsPageIndex />
+        <SettingsPageIndex section={section} />
       </div>
     </div>
   );
