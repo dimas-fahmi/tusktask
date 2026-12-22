@@ -1,3 +1,10 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { z } from "zod";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
 import { useMyData } from "@/src/hooks/useMyData";
 import { etzs } from "@/src/i18n/errorTranslation/schema";
@@ -10,13 +17,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/src/ui/shadcn/components/ui/tooltip";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
 
-const EmailSections = () => {
+const EmailSection = () => {
   const t = useTranslations();
   const { translate } = useErrorTranslation();
 
@@ -64,6 +66,7 @@ const EmailSections = () => {
           name="email"
           render={({ field, fieldState: state }) => (
             <MainInput
+              id="email_address"
               icon={ICONS.mail.icon}
               label={t("common.email_address")}
               {...field}
@@ -104,4 +107,4 @@ const EmailSections = () => {
     </Dropdown_A>
   );
 };
-export default EmailSections;
+export default EmailSection;
