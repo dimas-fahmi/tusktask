@@ -50,5 +50,7 @@
   "number_max": "Number can't exceed {max}",
   "number_min_max": "Number must be between {min} and {max}",
 
-  "resource_not_found": "Resource not found: {resource}"
+  "resource_not_found": "Resource not found: {resource}",
+
+  "passkey_invalid": "Passkey not found or invalid"
 }
