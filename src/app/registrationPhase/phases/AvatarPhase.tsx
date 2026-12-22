@@ -26,8 +26,13 @@ const AvatarPhase = () => {
 
       <div className="flex-1">
         {/* Avatar Picker */}
-        <div className="max-w-[320px] mx-auto">
-          <AvatarPicker />
+        <div className="min-w-72 max-w-72 mx-auto">
+          <AvatarPicker
+            offsets={{
+              x: "0%",
+              y: "-35%",
+            }}
+          />
         </div>
       </div>
 
