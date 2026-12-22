@@ -134,40 +134,11 @@ export type RenderBlockProps = {
   renderedItems?: React.ReactNode[];
 };
 
-/**
- * @deprecated use `Setting` directly.
- *
- * @example
- * ```
- * import {Setting} from "@/src/ui/components/settings"
- * <Setting title={"Title Here"}>
- * // render items here by parent directly
- * </Setting>
- * ```
- *
- */
-const RenderBlock = ({
-  title,
-  items = [],
-  renderedItems = [],
-}: RenderBlockProps) => {
-  return (
-    <Setting title={title}>
-      {items.length
-        ? items.map((Item) => <Item key={crypto.randomUUID()} />)
-        : renderedItems.length
-          ? renderedItems.map((item) => item)
-          : ""}
-    </Setting>
-  );
-};
-
 const SettingChevronRight = () => {
   return <IconChevronRight className="w-4 h-4 opacity-50" />;
 };
 
 export {
-  RenderBlock,
   Setting,
   SettingChevronRight,
   SettingItem,
