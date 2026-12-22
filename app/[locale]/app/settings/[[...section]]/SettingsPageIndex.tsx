@@ -1,7 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { Messages } from "@/src/i18n/definition";
+import React, { createContext, useContext, useState } from "react";
 import AccessibilitySection from "./AccessibilitySection";
 import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";
@@ -11,13 +10,11 @@ import SignInSection from "./SignInSection";
 
 export type SettingPanel = {
   keywords: string[];
-  render: React.FC;
-  t_key: keyof Messages["common"];
+  render: React.FC<{ id: string }>;
 };
 
 const PANEL_POOLS = {
   account: {
-    t_key: "account_details",
     keywords: [
       "account details",
       "detail akun",
@@ -29,12 +26,10 @@ const PANEL_POOLS = {
     render: AccountSection,
   },
   email: {
-    t_key: "email_address",
     keywords: ["email address", "alamat surel"],
     render: EmailSection,
   },
   personalization: {
-    t_key: "personalization",
     keywords: [
       "personalization",
       "personalisasi",
@@ -52,12 +47,10 @@ const PANEL_POOLS = {
     render: PersonalizationSection,
   },
   accessibility: {
-    t_key: "accessibility",
     keywords: ["aksesibilitas", "accessibility", "language", "bahasa"],
     render: AccessibilitySection,
   },
   signin: {
-    t_key: "signin_method",
     keywords: [
       "masuk",
       "signin",
@@ -113,10 +106,11 @@ const SettingsPageIndex = () => {
         <SearchBar />
 
         {panels.map(([key, Item]) => (
-          <Item.render key={key} />
+          <Item.render key={key} id={key} />
         ))}
       </div>
     </SettingsPageCtx.Provider>
   );
 };
+
 export default SettingsPageIndex;

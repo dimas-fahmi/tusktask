@@ -4,11 +4,11 @@ import { useTranslations } from "next-intl";
 import AccessibilitySettings from "@/src/ui/components/settings/blocks/Accessibility";
 import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 
-const AccessibilitySection = () => {
+const AccessibilitySection = ({ id }: { id: string }) => {
   const t = useTranslations();
 
   return (
-    <Dropdown_A title={t("common.accessibility")}>
+    <Dropdown_A id={id} title={t("common.accessibility")}>
       <div className="p-2">
         <AccessibilitySettings hideTitle />
       </div>

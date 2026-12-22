@@ -18,7 +18,7 @@ import {
   TooltipTrigger,
 } from "@/src/ui/shadcn/components/ui/tooltip";
 
-const EmailSection = () => {
+const EmailSection = ({ id }: { id: string }) => {
   const t = useTranslations();
   const { translate } = useErrorTranslation();
 
@@ -59,7 +59,7 @@ const EmailSection = () => {
   };
 
   return (
-    <Dropdown_A title="Email Address">
+    <Dropdown_A id={id} title="Email Address">
       <form className="p-2 space-y-4" onSubmit={onSubmit}>
         <Controller
           control={control}

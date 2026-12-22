@@ -11,7 +11,7 @@ import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 import MainInput from "@/src/ui/components/ui/MainInput";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 
-const AccountSection = () => {
+const AccountSection = ({ id }: { id: string }) => {
   const t = useTranslations();
 
   const { data: myData, isFetched: isMyDataFetched } = useMyData();
@@ -49,7 +49,7 @@ const AccountSection = () => {
   };
 
   return (
-    <Dropdown_A title="Account Details">
+    <Dropdown_A id={id} title="Account Details">
       <div className="p-4 py-6 space-y-6">
         {/* Basic Information & Avatar */}
         <div className="flex flex-col md:flex-row gap-4 md:gap-8">
