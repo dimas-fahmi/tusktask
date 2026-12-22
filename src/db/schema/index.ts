@@ -1,5 +1,6 @@
 import { account } from "./t-account";
 import { image } from "./t-image";
+import { passkey } from "./t-passkey";
 import { pointHistory } from "./t-pointHistory";
 import { project } from "./t-project";
 import { session } from "./t-session";
@@ -21,6 +22,9 @@ export const schema = {
 
   // USER TABLE
   user,
+
+  // PASSKEY TABLE
+  passkey,
 
   // VERIFICATION TABLE
   verification,
