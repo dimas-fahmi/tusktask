@@ -1,9 +1,8 @@
 "use client";
 
 import type { TablerIcon } from "@tabler/icons-react";
-import type { Account } from "better-auth";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getEnv } from "@/src/app/env";
 import { authClient } from "@/src/auth/client";
 import type { SocialProviderName } from "@/src/auth/social";
