@@ -1,3 +1,4 @@
+import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { emailOTP, twoFactor } from "better-auth/plugins";
@@ -71,6 +72,9 @@ export const auth = betterAuth({
 
     // TWO FACTOR PLUGIN
     twoFactor(),
+
+    // PASSKEY
+    passkey(),
   ],
 
   // SESSION

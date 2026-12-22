@@ -39,6 +39,20 @@ CREATE TABLE "media"."image" (
 	"created_at" timestamp(6) with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "auth"."passkey" (
+	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
+	"name" text,
+	"public_key" text NOT NULL,
+	"user_id" uuid NOT NULL,
+	"credential_id" text NOT NULL,
+	"counter" integer NOT NULL,
+	"device_type" text NOT NULL,
+	"backed_up" boolean NOT NULL,
+	"transports" text,
+	"created_at" timestamp(6) with time zone,
+	"aaguid" text
+);
+--> statement-breakpoint
 CREATE TABLE "app"."point_history" (
 	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"user_id" uuid NOT NULL,
@@ -157,6 +171,7 @@ CREATE INDEX "idx_media_image_month" ON "media"."image" ("month");--> statement-
 CREATE INDEX "idx_media_image_date" ON "media"."image" ("date");--> statement-breakpoint
 CREATE INDEX "idx_media_image_userId" ON "media"."image" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_media_image_createdAt" ON "media"."image" ("format");--> statement-breakpoint
+CREATE INDEX "idx_auth_passkey_userId" ON "auth"."passkey" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_userId" ON "app"."point_history" ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_app_pointHistory_createdAt" ON "app"."point_history" ("created_at");--> statement-breakpoint
 CREATE INDEX "fts_app_project_name" ON "app"."project" USING gin (to_tsvector('simple', "name"));--> statement-breakpoint
@@ -185,6 +200,7 @@ CREATE INDEX "idx_auth_user_deletedAt" ON "auth"."user" ("deleted_at");--> state
 CREATE INDEX "idx_auth_verification_identifier" ON "auth"."verification" ("identifier");--> statement-breakpoint
 ALTER TABLE "auth"."account" ADD CONSTRAINT "account_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "media"."image" ADD CONSTRAINT "image_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE RESTRICT;--> statement-breakpoint
+ALTER TABLE "auth"."passkey" ADD CONSTRAINT "passkey_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "app"."point_history" ADD CONSTRAINT "point_history_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "app"."project" ADD CONSTRAINT "project_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "auth"."session" ADD CONSTRAINT "session_user_id_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."user"("id") ON DELETE CASCADE;--> statement-breakpoint
