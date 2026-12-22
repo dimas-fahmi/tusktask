@@ -215,6 +215,10 @@ export const et = ErrorTranslation.init<ErrorTranslationKey>()({
         }),
       interpolation: (params) => ({ resource: params[0] }),
     },
+
+    passkey_invalid: {
+      construct: () => serializer({ key: "passkey_invalid" }),
+    },
   },
 });
 
