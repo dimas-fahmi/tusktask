@@ -172,5 +172,7 @@
 
   "task_name": "Task Name",
 
-  "delete_my_avatar": "Delete My Avatar"
+  "delete_my_avatar": "Delete My Avatar",
+
+  "account_details": "Account Details"
 }
