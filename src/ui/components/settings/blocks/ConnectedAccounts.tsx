@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { SOCIAL_PROVIDER_ENTRIES, SocialProviderName } from "@/src/auth/social";
-import { RenderBlock } from "..";
-import SocialAccount, { SocialAccountProps } from "../items/SocialAccount";
+import { SOCIAL_PROVIDER_ENTRIES } from "@/src/auth/social";
+import { Setting } from "..";
+import SocialAccount, { type SocialAccountProps } from "../items/SocialAccount";
 
 const ConnectedAccountsSetting = ({
   hideTitle = false,
@@ -20,12 +20,11 @@ const ConnectedAccountsSetting = ({
   );
 
   return (
-    <RenderBlock
-      title={hideTitle ? undefined : t("common.social_account.plural")}
-      renderedItems={items.map((item) => (
+    <Setting title={!hideTitle ? t("common.social_account.plural") : undefined}>
+      {items.map((item) => (
         <SocialAccount key={item.name} {...item} />
       ))}
-    />
+    </Setting>
   );
 };
 export default ConnectedAccountsSetting;
