@@ -71,7 +71,9 @@ export const auth = betterAuth({
     }),
 
     // TWO FACTOR PLUGIN
-    twoFactor(),
+    twoFactor({
+      allowPasswordless: true,
+    }),
 
     // PASSKEY
     passkey(),

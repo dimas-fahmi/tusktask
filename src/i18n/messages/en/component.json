@@ -27,5 +27,10 @@
   "UpdateTaskDialog": {
     "title": "Edit Task",
     "desc": "Edit task information"
+  },
+
+  "TOTPDialog": {
+    "title": "TOTP",
+    "description": "Manage your Time-Based One-Time password"
   }
 }

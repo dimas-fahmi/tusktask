@@ -25,5 +25,15 @@
   "cant_unlink_last_account": {
     "title": "Can't Unlink Your Last Account",
     "desc": "If we unlink that, you won't be able to login later."
+  },
+
+  "setup_passkey_for_totp": {
+    "title": "Passkey Required",
+    "desc": "You have to setup a passkey first"
+  },
+
+  "backup_code_alert": {
+    "title": "Back-Up Code",
+    "desc": "This is your backup code, store it safely. If you lose access to your authenticator, this is the only way you'll get your account back."
   }
 }

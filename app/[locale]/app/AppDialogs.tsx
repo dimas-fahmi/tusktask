@@ -5,6 +5,7 @@ import { useNewProject } from "@/src/hooks/useNewProject";
 import { useNewTask } from "@/src/hooks/useNewTask";
 import { useTaskDialog } from "@/src/hooks/useTaskDialog";
 import { useTaskUpdateDialog } from "@/src/hooks/useTaskUpdateDialog";
+import { useTOTP } from "@/src/hooks/useTOTP";
 import DialogAnimation from "@/src/ui/components/ui/DialogAnimation";
 
 const TaskUpdateDialog = dynamic(
@@ -27,6 +28,8 @@ const TaskDialog = dynamic(() => import("@/src/ui/dialogs/TaskDialog"), {
 
 const NewTaskDialog = dynamic(() => import("@/src/ui/dialogs/NewTaskDialog"));
 
+const TOTPDialog = dynamic(() => import("@/src/ui/dialogs/TOTPDialog"));
+
 const AppDialogs = () => {
   const taskUpdateData = useTaskUpdateDialog((s) => s.data);
 
@@ -36,6 +39,8 @@ const AppDialogs = () => {
 
   //   TODO: Why is it open if its not a boolean?
   const newTaskDialogOpen = useNewTask((s) => !!s.open);
+
+  const totpDialogOpen = useTOTP((s) => !!s.value);
 
   return (
     <AnimatePresence>
@@ -60,6 +65,12 @@ const AppDialogs = () => {
       {newTaskDialogOpen && (
         <DialogAnimation key={"new-task-dialog"}>
           <NewTaskDialog />
+        </DialogAnimation>
+      )}
+
+      {totpDialogOpen && (
+        <DialogAnimation key={"totp-dialog"}>
+          <TOTPDialog />
         </DialogAnimation>
       )}
     </AnimatePresence>

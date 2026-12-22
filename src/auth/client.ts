@@ -1,5 +1,8 @@
 import { passkeyClient } from "@better-auth/passkey/client";
-import { inferAdditionalFields } from "better-auth/client/plugins";
+import {
+  inferAdditionalFields,
+  twoFactorClient,
+} from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { getEnv } from "../app/env";
 import type { Auth } from ".";
@@ -15,5 +18,8 @@ export const authClient = createAuthClient({
 
     // PASSKEY
     passkeyClient(),
+
+    // TWO FACTOR
+    twoFactorClient(),
   ],
 });

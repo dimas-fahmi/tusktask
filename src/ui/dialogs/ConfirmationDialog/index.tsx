@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
 import { Button } from "../../shadcn/components/ui/button";
@@ -33,6 +33,24 @@ const Body = () => {
 
   const [confirmationText, setConfirmationText] = useState("");
 
+  const [positiveValid, setPositiveValid] = useState(false);
+  const [negativeValid, setNegativeValid] = useState(false);
+
+  useEffect(() => {
+    const positiveD = setTimeout(() => {
+      setPositiveValid(true);
+    }, data?.delayPositive ?? 1000);
+
+    const negativeD = setTimeout(() => {
+      setNegativeValid(true);
+    }, data?.delayPositive ?? 1000);
+
+    return () => {
+      clearTimeout(positiveD);
+      clearTimeout(negativeD);
+    };
+  }, [data]);
+
   const isValid = data?.confirmationText
     ? confirmationText === data?.confirmationText
     : true;
@@ -40,6 +58,10 @@ const Body = () => {
   return (
     <>
       {/* Body */}
+      {data?.body && (
+        <div className="space-y-1.5 py-4 border-y">{data.body}</div>
+      )}
+
       {data?.confirmationText && (
         <div className="space-y-1.5 py-4 border-y">
           <Label className="font-light text-xs" htmlFor="confirmationText">
@@ -73,6 +95,7 @@ const Body = () => {
             reset();
           }}
           className={cn("flex-1", data?.negativeButtonProps?.className)}
+          disabled={!negativeValid}
         >
           {data?.negativeButtonProps?.children ?? t("common.cancel")}
         </Button>
@@ -84,7 +107,9 @@ const Body = () => {
             reset();
           }}
           className={cn("flex-1", data?.positiveButtonProps?.className)}
-          disabled={!isValid || data?.positiveButtonProps?.disabled}
+          disabled={
+            !isValid || data?.positiveButtonProps?.disabled || !positiveValid
+          }
         >
           {data?.positiveButtonProps?.children ?? t("common.continue")}
         </Button>

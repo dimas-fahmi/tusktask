@@ -200,5 +200,7 @@
   "continue_with_passkey": "Lanjutkan dengan Passkey",
 
   "link": "Hubungkan",
-  "unlink": "Putuskan"
+  "unlink": "Putuskan",
+
+  "my_authenticator": "Autentikator Saya"
 }

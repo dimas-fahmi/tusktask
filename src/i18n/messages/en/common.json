@@ -200,5 +200,7 @@
   "continue_with_passkey": "Continue with Passkey",
 
   "link": "Link",
-  "unlink": "Unlink"
+  "unlink": "Unlink",
+
+  "my_authenticator": "My authenticator"
 }

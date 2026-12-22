@@ -27,5 +27,10 @@
   "UpdateTaskDialog": {
     "title": "Rubah Tugas",
     "desc": "Rubah informasi tugas"
+  },
+
+  "TOTPDialog": {
+    "title": "TOTP",
+    "description": "Atur sandi berbasis waktu sekali pakai kamu"
   }
 }
