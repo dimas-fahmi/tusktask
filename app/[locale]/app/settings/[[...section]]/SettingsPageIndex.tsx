@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { Messages } from "@/src/i18n/definition";
-
+import AccessibilitySection from "./AccessibilitySection";
 import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";
 import PersonalizationSection from "./PersonalizationSection";
@@ -49,6 +49,11 @@ const PANEL_POOLS = [
       "mode terang",
     ],
     render: PersonalizationSection,
+  },
+  {
+    t_key: "accessibility",
+    keywords: ["aksesibilitas", "accessibility", "language", "bahasa"],
+    render: AccessibilitySection,
   },
 ] as const satisfies SettingPanel[];
 
