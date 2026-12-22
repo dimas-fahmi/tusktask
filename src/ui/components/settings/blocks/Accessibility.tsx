@@ -4,12 +4,16 @@ import { useTranslations } from "next-intl";
 import { RenderBlock } from "..";
 import LocaleSettingItem from "../items/Locale";
 
-const AccessibilitySettings = () => {
+const AccessibilitySettings = ({
+  hideTitle = false,
+}: {
+  hideTitle?: boolean;
+}) => {
   const t = useTranslations();
 
   return (
     <RenderBlock
-      title={t("common.accessibility")}
+      title={hideTitle ? undefined : t("common.accessibility")}
       items={[LocaleSettingItem]}
     />
   );
