@@ -16,7 +16,7 @@ const PasskeySettings = ({ hideTitle = false }: { hideTitle?: boolean }) => {
   return (
     <Setting title={!hideTitle ? t("common.passkey") : undefined}>
       {...passkeys.map((pk) => <PasskeySettingItem key={pk.id} passkey={pk} />)}
-      <NewPasskeySettingItem key={"new-passkey-setting-item"} />,
+      <NewPasskeySettingItem key={"new-passkey-setting-item"} />
     </Setting>
   );
 };
