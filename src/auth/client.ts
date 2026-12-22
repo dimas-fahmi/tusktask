@@ -1,3 +1,4 @@
+import { passkeyClient } from "@better-auth/passkey/client";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { getEnv } from "../app/env";
@@ -11,5 +12,8 @@ export const authClient = createAuthClient({
   plugins: [
     // INFER ADDITIONAL FIELDS
     inferAdditionalFields<Auth>(),
+
+    // PASSKEY
+    passkeyClient(),
   ],
 });
