@@ -23,7 +23,7 @@
   },
 
   "cant_unlink_last_account": {
-    "title": "Tidak Bisa Memutuskan Akun Terakhir",
-    "desc": "Jika kita memutuskan akun tersebut, kamu tidak akan bisa masuk lagi nantinya."
+    "title": "Metode Masuk Satu-Satunya",
+    "desc": "Tidak bisa memutuskan akun tersebut. Itu adalah metode masuk kamu satu-satunya."
   }
 }
