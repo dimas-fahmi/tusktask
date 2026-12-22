@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { getEnv } from "@/src/app/env";
 import { authClient } from "@/src/auth/client";
 import type { SocialProviderName } from "@/src/auth/social";
+import { useGetAccounts } from "@/src/hooks/useGetAccounts";
+import { getQueryClient } from "@/src/lib/trpc/client/client";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 import { Toaster } from "@/src/utils/clientOnly/triggerToast";
 import { SettingItem, SettingItemAction, SettingItemInfo } from "..";
@@ -21,28 +23,15 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
 
   const [isPending, setIsPending] = useState(false);
 
-  const [accounts, setAccounts] = useState<Account[]>([]);
-
   const toast = new Toaster({
     title: t("error.unknown_error"),
     trigger: false,
   });
 
-  useEffect(() => {
-    async function getAccounts() {
-      const { data: accounts, error } = await authClient.listAccounts();
+  const { data: _accounts, queryKey } = useGetAccounts();
+  const qc = getQueryClient();
 
-      if (Array.isArray(accounts)) {
-        setAccounts(accounts);
-      }
-
-      if (error) {
-        toast.trigger();
-      }
-    }
-
-    getAccounts();
-  }, [toast]);
+  const accounts = _accounts ?? [];
 
   const thisProvider = accounts.find((a) => a.providerId === name);
   const isConnected = !!thisProvider;
@@ -72,14 +61,12 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
                     setIsPending(true);
                   },
                   onError() {
+                    toast.trigger();
                     setIsPending(false);
                   },
                   async onSuccess() {
+                    qc.invalidateQueries({ queryKey });
                     setIsPending(false);
-                    const { data: accounts } = await authClient.listAccounts();
-                    if (Array.isArray(accounts)) {
-                      setAccounts(accounts);
-                    }
                   },
                 },
               );
@@ -96,6 +83,7 @@ const SocialAccount = ({ icon, name }: SocialAccountProps) => {
                     setIsPending(true);
                   },
                   onError() {
+                    toast.trigger();
                     setIsPending(false);
                   },
                 },
