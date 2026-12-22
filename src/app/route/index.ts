@@ -35,7 +35,7 @@ const route = {
     return `${this.app()}/calendar`;
   },
 
-  settings(section?: "account" | "session" | "security") {
+  settings(section?: "account" | "session" | "security" | "signin") {
     return `${this.app()}/settings${section ? `/${section}` : ""}`;
   },
 

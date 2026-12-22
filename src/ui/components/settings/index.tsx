@@ -108,7 +108,7 @@ const SettingItemInfo = ({
           <Icon className="w-4 h-4" />
         </div>
       )}
-      <span className="opacity-75">{name ?? "Name"}</span>
+      <span className="opacity-75 capitalize">{name ?? "Name"}</span>
     </div>
   );
 };
@@ -131,14 +131,21 @@ const SettingItemAction = ({
 export type RenderBlockProps = {
   title?: string;
   items?: React.FC[];
+  renderedItems?: React.ReactNode[];
 };
 
-const RenderBlock = ({ title, items = [] }: RenderBlockProps) => {
+const RenderBlock = ({
+  title,
+  items = [],
+  renderedItems = [],
+}: RenderBlockProps) => {
   return (
     <Setting title={title}>
-      {items.map((Item) => (
-        <Item key={crypto.randomUUID()} />
-      ))}
+      {items.length
+        ? items.map((Item) => <Item key={crypto.randomUUID()} />)
+        : renderedItems.length
+          ? renderedItems.map((item) => item)
+          : ""}
     </Setting>
   );
 };

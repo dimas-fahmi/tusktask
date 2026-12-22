@@ -7,6 +7,7 @@ import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";
 import PersonalizationSection from "./PersonalizationSection";
 import SearchBar from "./SearchBar";
+import SignInSection from "./SignInSection";
 
 export type SettingPanel = {
   keywords: string[];
@@ -54,6 +55,19 @@ const PANEL_POOLS = [
     t_key: "accessibility",
     keywords: ["aksesibilitas", "accessibility", "language", "bahasa"],
     render: AccessibilitySection,
+  },
+  {
+    t_key: "signin_method",
+    keywords: [
+      "masuk",
+      "signin",
+      "login",
+      "google",
+      "social",
+      "authentication",
+      "autentikasi",
+    ],
+    render: SignInSection,
   },
 ] as const satisfies SettingPanel[];
 
