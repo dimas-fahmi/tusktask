@@ -57,7 +57,7 @@ const SearchBar = () => {
 
   return (
     <InputGroup>
-      <InputGroupAddon>
+      <InputGroupAddon align={"inline-start"}>
         <IconRenderer iconName={"search"} />
       </InputGroupAddon>
       <InputGroupInput
@@ -67,7 +67,21 @@ const SearchBar = () => {
           setSearchVal(e.target.value);
           searchDebouncer(e.target.value);
         }}
+        autoComplete="off"
       />
+      <InputGroupAddon align={"inline-end"}>
+        <button
+          type="button"
+          className={`transition-all duration-200 ${searchVal.length ? "opacity-100 pointer-events-auto" : "pointer-events-none opacity-0"}`}
+          disabled={!searchVal.length}
+          onClick={() => {
+            setSearchVal("");
+            setSearchKey("");
+          }}
+        >
+          <IconRenderer iconName={"x"} className={`w-4 h-4`} />
+        </button>
+      </InputGroupAddon>
     </InputGroup>
   );
 };
