@@ -4,6 +4,7 @@ import { getEnv } from "@/src/app/env";
 import { Separator } from "@/src/ui/shadcn/components/ui/separator";
 import AuthHeader from "../components/AuthHeader";
 import EmailSignInSection from "./sections/EmailSignInSection";
+import PasskeySignInSection from "./sections/PasskeySignInSection";
 import SocialSignInSection from "./sections/SocialSignInSection";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,6 +26,10 @@ const SignInPage = async () => {
       />
 
       <SocialSignInSection />
+
+      <Separator />
+
+      <PasskeySignInSection />
 
       <Separator />
 

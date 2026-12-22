@@ -33,9 +33,7 @@ const SignOutSettingItem = () => {
             onSuccess: () => {
               router.push(route.signin());
               setOpenQSD(false);
-              qc.invalidateQueries({
-                queryKey,
-              });
+              qc.setQueryData(queryKey, null);
             },
           },
         });

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import ConnectedAccountsSetting from "@/src/ui/components/settings/blocks/ConnectedAccounts";
+import PasskeySettings from "@/src/ui/components/settings/blocks/Passkey";
 import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 
 const SignInSection = ({ id }: { id: string }) => {
@@ -9,8 +10,9 @@ const SignInSection = ({ id }: { id: string }) => {
 
   return (
     <Dropdown_A id={id} title={t("common.signin_method.plural")}>
-      <div className="p-2">
+      <div className="p-2 space-y-4">
         <ConnectedAccountsSetting hideTitle />
+        <PasskeySettings />
       </div>
     </Dropdown_A>
   );

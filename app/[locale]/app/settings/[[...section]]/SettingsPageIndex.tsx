@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import type React from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import AccessibilitySection from "./AccessibilitySection";
 import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";

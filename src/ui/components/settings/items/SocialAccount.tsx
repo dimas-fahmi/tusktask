@@ -1,13 +1,12 @@
 "use client";
 
-import { TablerIcon } from "@tabler/icons-react";
-import { Account } from "better-auth";
-import { usePathname } from "next/navigation";
+import type { TablerIcon } from "@tabler/icons-react";
+import type { Account } from "better-auth";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { getEnv } from "@/src/app/env";
 import { authClient } from "@/src/auth/client";
-import { SocialProviderName } from "@/src/auth/social";
+import type { SocialProviderName } from "@/src/auth/social";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 import { Toaster } from "@/src/utils/clientOnly/triggerToast";
 import { SettingItem, SettingItemAction, SettingItemInfo } from "..";

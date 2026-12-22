@@ -14,6 +14,7 @@ import route from "@/src/app/route";
 import { authClient } from "@/src/auth/client";
 import { useMyData } from "@/src/hooks/useMyData";
 import { useQuickSettings } from "@/src/hooks/useQuickSettings";
+import { getQueryClient } from "@/src/lib/trpc/client/client";
 import { getUserRank } from "@/src/utils/getUserRank";
 import {
   Avatar,
@@ -59,6 +60,9 @@ const UserNavCard = () => {
   const rank = getUserRank(myData?.points ?? 0);
 
   const router = useRouter();
+
+  const { queryKey } = useMyData();
+  const qc = getQueryClient();
 
   return isPending ? (
     <UserNavCardSkeleton />
@@ -152,6 +156,7 @@ const UserNavCard = () => {
               authClient.signOut({
                 fetchOptions: {
                   onSuccess: () => {
+                    qc.setQueryData(queryKey, null);
                     router.push(route.signin());
                   },
                 },
