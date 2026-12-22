@@ -148,11 +148,11 @@ const SettingChevronRight = () => {
 };
 
 export {
-  Setting,
-  SettingItem,
-  SettingItemInfo,
-  SettingItemAction,
   RenderBlock,
+  Setting,
   SettingChevronRight,
+  SettingItem,
+  SettingItemAction,
   SettingItemButton,
+  SettingItemInfo,
 };
