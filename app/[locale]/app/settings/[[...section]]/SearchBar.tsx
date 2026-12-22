@@ -47,7 +47,7 @@ const SearchBar = () => {
 
     setPanels(
       panelPools.filter(
-        (p) =>
+        ([_, p]) =>
           !!(p.keywords as string[]).some(
             (k) => !!k.toLocaleLowerCase().includes(searchKey.toLowerCase()),
           ),
