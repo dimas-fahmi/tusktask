@@ -19,7 +19,11 @@ import { SettingItem, SettingItemAction, SettingItemInfo } from "..";
 const ColorTheme = () => {
   const t = useTranslations();
 
-  const [current] = usePreferences(useShallow((s) => [s.states.colorThemeId]));
+  const [current, set] = usePreferences(
+    useShallow((s) => [s.states.colorThemeId, s.actions.setColorThemeId]),
+  );
+
+  const { data: myData } = useMyData();
 
   const trpc = useTRPC();
   const { queryKey } = useMyData();
@@ -76,6 +80,8 @@ const ColorTheme = () => {
                 key={id}
                 value={id}
                 onClick={() => {
+                  set(id);
+                  if (!myData) return;
                   mutate({
                     colorThemeId: id,
                   });
