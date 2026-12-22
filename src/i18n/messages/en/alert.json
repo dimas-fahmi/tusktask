@@ -35,5 +35,10 @@
   "backup_code_alert": {
     "title": "Back-Up Code",
     "desc": "This is your backup code, store it safely. If you lose access to your authenticator, this is the only way you'll get your account back."
+  },
+
+  "passkey_verification_required": {
+    "title": "Verification Failed",
+    "desc": "Unable to proceed, please use the correct passkey"
   }
 }

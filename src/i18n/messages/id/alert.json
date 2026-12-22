@@ -35,5 +35,10 @@
   "backup_code_alert": {
     "title": "Kode Cadangan",
     "desc": "Ini adalah kode cadangan Anda; simpanlah dengan aman. Jika Anda kehilangan akses ke alat autentikasi Anda, ini adalah satu-satunya cara untuk memulihkan akun Anda."
+  },
+
+  "passkey_verification_required": {
+    "title": "Verifikasi Gagal",
+    "desc": "Tidak dapat melanjutkan, silahkan gunakan passkey yang benar"
   }
 }
