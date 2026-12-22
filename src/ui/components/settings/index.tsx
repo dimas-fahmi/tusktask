@@ -134,6 +134,18 @@ export type RenderBlockProps = {
   renderedItems?: React.ReactNode[];
 };
 
+/**
+ * @deprecated use `Setting` directly.
+ *
+ * @example
+ * ```
+ * import {Setting} from "@/src/ui/components/settings"
+ * <Setting title={"Title Here"}>
+ * // render items here by parent directly
+ * </Setting>
+ * ```
+ *
+ */
 const RenderBlock = ({
   title,
   items = [],
