@@ -2,17 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import { useMyData } from "@/src/hooks/useMyData";
-import { RenderBlock } from "..";
+import { Setting } from "..";
 import SignOutSettingItem from "../items/SignOut";
 
-const AccountSettings = () => {
+const AccountSettings = ({ hideTitle }: { hideTitle?: boolean }) => {
   const { data: myData } = useMyData();
 
   const t = useTranslations();
 
   return (
     !!myData && (
-      <RenderBlock title={t("common.Account")} items={[SignOutSettingItem]} />
+      <Setting title={!hideTitle ? t("common.account") : undefined}>
+        <SignOutSettingItem />
+      </Setting>
     )
   );
 };

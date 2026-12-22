@@ -69,7 +69,7 @@
     "id": "Indonesia"
   },
 
-  "Account": "Akun",
+  "account": "Akun",
 
   "notification_sound": "Suara Notifikasi",
   "sound_effects": "Efek Suara",
