@@ -1,3 +1,5 @@
+import { SettingSection } from "@/app/[locale]/app/settings/[[...section]]/SettingsPageIndex";
+
 const route = {
   homepage() {
     return "/";
@@ -35,7 +37,7 @@ const route = {
     return `${this.app()}/calendar`;
   },
 
-  settings(section?: "account" | "session" | "security" | "signin") {
+  settings(section?: SettingSection) {
     return `${this.app()}/settings${section ? `/${section}` : ""}`;
   },
 
