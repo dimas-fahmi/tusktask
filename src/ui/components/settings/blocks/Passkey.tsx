@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useGetPasskeys } from "@/src/hooks/useGetPasskeys";
-import { RenderBlock } from "..";
+import { Setting } from "..";
 import NewPasskeySettingItem from "../items/NewPasskey";
 import PasskeySettingItem from "../items/Passkey";
 
@@ -14,15 +14,10 @@ const PasskeySettings = ({ hideTitle = false }: { hideTitle?: boolean }) => {
   const passkeys = _passkeys ?? [];
 
   return (
-    <RenderBlock
-      title={hideTitle ? undefined : t("common.passkey")}
-      renderedItems={[
-        ...passkeys.map((pk) => (
-          <PasskeySettingItem key={pk.id} passkey={pk} />
-        )),
-        <NewPasskeySettingItem key={"new-passkey-setting-item"} />,
-      ]}
-    />
+    <Setting title={!hideTitle ? t("common.passkey") : undefined}>
+      {...passkeys.map((pk) => <PasskeySettingItem key={pk.id} passkey={pk} />)}
+      <NewPasskeySettingItem key={"new-passkey-setting-item"} />,
+    </Setting>
   );
 };
 
