@@ -6,12 +6,16 @@ import ColorTheme from "../items/ColorTheme";
 import NotificationSoundSettingItem from "../items/NotificationSound";
 import SoundEffectSettingItem from "../items/SoundEffect";
 
-const PersonalizationSettings = () => {
+const PersonalizationSettings = ({
+  hideTitle = false,
+}: {
+  hideTitle?: boolean;
+}) => {
   const t = useTranslations();
 
   return (
     <RenderBlock
-      title={t("common.personalization")}
+      title={hideTitle ? undefined : t("common.personalization")}
       items={[ColorTheme, NotificationSoundSettingItem, SoundEffectSettingItem]}
     />
   );

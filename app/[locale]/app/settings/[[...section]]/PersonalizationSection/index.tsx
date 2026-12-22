@@ -8,7 +8,9 @@ const PersonalizationSection = () => {
   const t = useTranslations();
   return (
     <Dropdown_A title={t("common.personalization")}>
-      <PersonalizationSettings />
+      <div className="p-2">
+        <PersonalizationSettings hideTitle />
+      </div>
     </Dropdown_A>
   );
 };

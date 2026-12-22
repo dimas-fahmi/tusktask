@@ -5,6 +5,7 @@ import { Messages } from "@/src/i18n/definition";
 
 import AccountSection from "./AccountSection";
 import EmailSection from "./EmailSection";
+import PersonalizationSection from "./PersonalizationSection";
 import SearchBar from "./SearchBar";
 
 export type SettingPanel = {
@@ -30,6 +31,24 @@ const PANEL_POOLS = [
     t_key: "email_address",
     keywords: ["email address", "alamat surel"],
     render: EmailSection,
+  },
+  {
+    t_key: "personalization",
+    keywords: [
+      "personalization",
+      "personalisasi",
+      "color theme",
+      "tema warna",
+      "light mode",
+      "dark mode",
+      "notification",
+      "notifikasi",
+      "sound effect",
+      "effect suara",
+      "mode gelap",
+      "mode terang",
+    ],
+    render: PersonalizationSection,
   },
 ] as const satisfies SettingPanel[];
 
