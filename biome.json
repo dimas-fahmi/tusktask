@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.2/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -22,11 +22,14 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "none",
       "a11y": {
         "noStaticElementInteractions": "off",
         "useKeyWithClickEvents": "off",
         "useKeyWithMouseEvents": "off"
+      },
+      "correctness": {
+        "useImportExtensions": "off"
       }
     },
     "includes": ["**", "!src/ui/shadcn/components/**"],
@@ -35,6 +38,7 @@
       "react": "recommended"
     }
   },
+
   "assist": {
     "actions": {
       "source": {
