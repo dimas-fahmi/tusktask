@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { RenderBlock } from "..";
+import { Setting } from "..";
 import LocaleSettingItem from "../items/Locale";
 
 const AccessibilitySettings = ({
@@ -12,10 +12,9 @@ const AccessibilitySettings = ({
   const t = useTranslations();
 
   return (
-    <RenderBlock
-      title={hideTitle ? undefined : t("common.accessibility")}
-      items={[LocaleSettingItem]}
-    />
+    <Setting title={!hideTitle ? t("common.accessibility") : undefined}>
+      <LocaleSettingItem />
+    </Setting>
   );
 };
 export default AccessibilitySettings;
