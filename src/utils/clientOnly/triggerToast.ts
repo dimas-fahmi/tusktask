@@ -71,6 +71,10 @@ export class Toaster {
     toast.update(this.id, {
       ...this.processedOpts,
     });
+
+    if (updated_opts.trigger) {
+      this.trigger();
+    }
   }
 
   public close() {
