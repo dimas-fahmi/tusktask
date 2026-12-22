@@ -1,15 +1,15 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { useMyData } from "@/src/hooks/useMyData";
 import { etzs } from "@/src/i18n/errorTranslation/schema";
 import AvatarPicker from "@/src/ui/components/Prefab/AvatarPicker";
 import Dropdown_A from "@/src/ui/components/ui/DropdownA";
 import MainInput from "@/src/ui/components/ui/MainInput";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
 
 const AccountSection = () => {
   const t = useTranslations();
@@ -40,7 +40,7 @@ const AccountSection = () => {
 
     setValue("name", myData?.name);
     setValue("username", myData?.username);
-  }, [myData, isMyDataFetched, isDirty, setValue]);
+  }, [myData, isDirty, setValue]);
 
   const onSubmit = handleSubmit((data) => {});
 
@@ -78,6 +78,7 @@ const AccountSection = () => {
                 name="name"
                 render={({ field, fieldState: state }) => (
                   <MainInput
+                    id="name"
                     label="Name"
                     {...field}
                     isInvalid={!!state?.error?.message}
@@ -95,6 +96,7 @@ const AccountSection = () => {
                 name="username"
                 render={({ field, fieldState: state }) => (
                   <MainInput
+                    id="name"
                     label="Username"
                     {...field}
                     isInvalid={!!state?.error?.message}

@@ -133,7 +133,9 @@ const MainInput = React.forwardRef<
                     isInvalid ? "text-destructive/75" : "",
                   )}
                 >
-                  <Label htmlFor={_id}>{label ?? "Label"}</Label>
+                  <Label htmlFor={_id} suppressHydrationWarning>
+                    {label ?? "Label"}
+                  </Label>
                 </InputGroupText>
               </m.div>
             )}
@@ -146,6 +148,7 @@ const MainInput = React.forwardRef<
                 exit={{ opacity: 0, y: -1 }}
               >
                 <InputGroupText
+                  suppressHydrationWarning
                   className={cn(
                     "text-xs",
                     isInvalid ? "text-destructive/75" : "",

@@ -1,23 +1,79 @@
 "use client";
 
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { Messages } from "@/src/i18n/definition";
+
 import AccountSection from "./AccountSection";
-import EmailSections from "./EmailSections";
+import EmailSection from "./EmailSection";
+import SearchBar from "./SearchBar";
+
+export type SettingPanel = {
+  keywords: string[];
+  render: React.FC;
+  t_key: keyof Messages["common"];
+};
+
+const PANEL_POOLS = [
+  {
+    t_key: "account_details",
+    keywords: [
+      "account details",
+      "detail akun",
+      "name",
+      "username",
+      "nama",
+      "pengguna",
+    ],
+    render: AccountSection,
+  },
+  {
+    t_key: "email_address",
+    keywords: ["email address", "alamat surel"],
+    render: EmailSection,
+  },
+] as const satisfies SettingPanel[];
+
+export interface SettingsPageCtx {
+  panels: SettingPanel[];
+  setPanels: (panels: SettingPanel[]) => void;
+  panelPools: SettingPanel[];
+}
+
+export const SettingsPageCtx = createContext<SettingsPageCtx | null>(null);
+
+export const useSettingsPageCtx = () => {
+  const ctx = useContext(SettingsPageCtx);
+  if (!ctx) {
+    throw new Error(
+      "SettingsPageCtx is unreachable, it should only be called inside its provider.",
+    );
+  }
+  return ctx;
+};
 
 const SettingsPageIndex = () => {
+  const [panels, setPanels] = useState<SettingPanel[]>(PANEL_POOLS);
+
   return (
-    <>
+    <SettingsPageCtx.Provider
+      value={{
+        panels,
+        setPanels,
+        panelPools: PANEL_POOLS,
+      }}
+    >
       {/* Nav */}
       <div className="hidden md:block">Nav</div>
 
       {/* Main */}
-      <div className="min-h-[1000px] space-y-4">
-        {/* Account Sections */}
-        <AccountSection />
+      <div className="min-h-[1000px] space-y-6">
+        <SearchBar />
 
-        {/* Email Sections */}
-        <EmailSections />
+        {panels.map(({ render: Render, t_key }) => (
+          <Render key={t_key} />
+        ))}
       </div>
-    </>
+    </SettingsPageCtx.Provider>
   );
 };
 export default SettingsPageIndex;
