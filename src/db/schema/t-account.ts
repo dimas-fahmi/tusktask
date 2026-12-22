@@ -6,9 +6,7 @@ import { user } from "./t-user";
 export const account = authSchema.table(
   "account",
   {
-    id: uuid("id")
-      .default(sql`pg_catalog.uuidv7()`)
-      .primaryKey(),
+    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
     accountId: text("account_id").notNull(),
     providerId: text("provider_id").notNull(),
     userId: uuid("user_id")

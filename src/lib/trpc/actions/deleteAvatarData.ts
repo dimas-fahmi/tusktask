@@ -28,7 +28,8 @@ export async function deleteAvatarData(
     });
 
     let storedImageData:
-      Pick<ImageSelectType, "src" | "userId" | "id"> | undefined;
+      | Pick<ImageSelectType, "src" | "userId" | "id">
+      | undefined;
 
     try {
       scope.setTag("step", "Fetch image data from database");

@@ -5,9 +5,7 @@ import { authSchema, TIMESTAMPZ_CONFIG } from "./module";
 export const verification = authSchema.table(
   "verification",
   {
-    id: uuid("id")
-      .default(sql`pg_catalog.uuidv7()`)
-      .primaryKey(),
+    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
     identifier: text("identifier").notNull(),
     value: text("value").notNull(),
     expiresAt: timestamp("expires_at", TIMESTAMPZ_CONFIG).notNull(),

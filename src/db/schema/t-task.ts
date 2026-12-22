@@ -18,9 +18,7 @@ export const task = appSchema.table(
   "task",
   {
     // METADATA
-    id: uuid("id")
-      .default(sql`pg_catalog.uuidv7()`)
-      .primaryKey(),
+    id: uuid("id").default(sql`pg_catalog.uuidv7()`).primaryKey(),
     name: text("name").notNull().default("untitled"),
     description: text("description"),
 
