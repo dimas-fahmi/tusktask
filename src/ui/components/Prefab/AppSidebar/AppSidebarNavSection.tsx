@@ -135,7 +135,7 @@ const AppSidebarNavSection = () => {
         {
           iconName: "lock",
           label: t("common.security"),
-          href: route.settings("security"),
+          href: route.settings("signin"),
         },
         { iconName: "help", label: t("common.support"), disabled: true },
       ],
