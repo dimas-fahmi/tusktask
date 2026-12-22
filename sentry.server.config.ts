@@ -23,4 +23,6 @@ Sentry.init({
       (integration) => integration.name !== "NodeFetch",
     );
   },
+
+  environment: process.env.NODE_ENV,
 });
