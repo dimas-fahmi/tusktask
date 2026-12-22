@@ -174,5 +174,24 @@
 
   "delete_my_avatar": "Delete My Avatar",
 
-  "account_details": "Account Details"
+  "account_details": "Account Details",
+
+  "signin_method": {
+    "singular": "Sign-In methods",
+    "plural": "Sign-In methods"
+  },
+
+  "social_account": {
+    "singular": "Social account",
+    "plural": "Social accounts"
+  },
+
+  "passkey": "Passkey",
+  "passkey_desc": "A passkey is a secure, password-free way to sign in to your accounts. It uses your fingerprint, face recognition, or device PIN to verify your identity. Passkeys are safer than traditional passwords because they cannot be easily stolen, guessed, or reused by hackers.",
+
+  "authenticator": "Authenticator",
+  "authenticator_desc": "An authenticator works by rotating 6-digit code or security key. Even if someone steals your password or hijacks your phone number, they still need your authenticator to get in. Save backup codes in case you lose your device.",
+
+  "two_factor_auth": "Two-Factor Authentication",
+  "two_factor_auth_desc": "Two-factor authentication adds an extra check after your initial authentication process—for instance, using a passkey. Once the passkey authentication is complete, an additional verification step, such as an authenticator or an OTP, will be required. If one of your login methods is stolen or compromised, this second layer of authentication will prevent a hacker from accessing your account."
 }
