@@ -202,5 +202,7 @@
   "link": "Hubungkan",
   "unlink": "Putuskan",
 
-  "my_authenticator": "Autentikator Saya"
+  "my_authenticator": "Autentikator Saya",
+
+  "i_saved_the_code": "Sudah Saya Simpan"
 }
