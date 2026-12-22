@@ -18,6 +18,11 @@ export const use2FA = () => {
     title: t("error.generic"),
   });
 
+  const failedPasskeyVerToast = new Toaster({
+    title: t("alert.passkey_verification_required.title"),
+    description: t("alert.passkey_verification_required.desc"),
+  });
+
   const [openCD, resetCD] = useConfirmationDialog(
     useShallow((s) => [s.openDialog, s.reset]),
   );
@@ -50,12 +55,19 @@ export const use2FA = () => {
     [openCD, openTOTP, t],
   );
 
-  const handleSetup2FA = useCallback(() => {
+  const handleSetup2FA = useCallback(async () => {
     openCD({
       title: t("common.two_factor_auth"),
       desc: t("common.two_factor_auth_desc"),
       positiveButtonProps: {
         onClick: async () => {
+          const { error: signinError } = await authClient.signIn.passkey();
+
+          if (signinError) {
+            failedPasskeyVerToast.trigger();
+            return;
+          }
+
           const { data, error } = await authClient.twoFactor.enable({
             method: "totp",
             password: "",
@@ -79,19 +91,18 @@ export const use2FA = () => {
         },
       },
     });
-  }, [resetCD, handleBackupCode, openCD, t, toast]);
+  }, [resetCD, handleBackupCode, openCD, t, toast, failedPasskeyVerToast]);
 
   const handleGetTOTP_URI = useCallback(async () => {
     await authClient.signIn.passkey({
       fetchOptions: {
         onError() {
-          toast.trigger();
+          failedPasskeyVerToast.trigger();
         },
         async onSuccess() {
           const { data, error } = await authClient.twoFactor.getTotpUri({});
 
           if (error) {
-            alert(error?.message);
             toast.trigger();
           } else {
             openTOTP(data?.totpURI);
@@ -99,7 +110,7 @@ export const use2FA = () => {
         },
       },
     });
-  }, [toast, openTOTP]);
+  }, [toast, openTOTP, failedPasskeyVerToast]);
 
   return {
     handleBackupCode,
