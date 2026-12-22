@@ -35,7 +35,7 @@ const PasskeySignInSection = () => {
       }}
     >
       <IconLock />
-      <span>{t("common.passkey")}</span>
+      <span>{t("common.continue_with_passkey")}</span>
     </Button>
   );
 };

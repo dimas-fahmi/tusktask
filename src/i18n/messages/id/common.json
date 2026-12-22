@@ -195,5 +195,7 @@
   "two_factor_auth": "Autentikasi Dua Faktor",
   "two_factor_auth_desc": "Autentikasi dua faktor menambahkan pemeriksaan ekstra setelah proses autentikasi awal Anda—seperti penggunaan *passkey*. Setelah autentikasi *passkey* selesai, langkah verifikasi tambahan, misalnya melalui aplikasi autentikator atau kode OTP, akan diperlukan. Jika salah satu metode masuk Anda dicuri atau disusupi, lapisan autentikasi kedua ini akan mencegah peretas mengakses akun Anda.",
 
-  "new_passkey": "Passkey Baru"
+  "new_passkey": "Passkey Baru",
+
+  "continue_with_passkey": "Lanjutkan dengan Passkey"
 }

@@ -195,5 +195,7 @@
   "two_factor_auth": "Two-Factor Authentication",
   "two_factor_auth_desc": "Two-factor authentication adds an extra check after your initial authentication process—for instance, using a passkey. Once the passkey authentication is complete, an additional verification step, such as an authenticator or an OTP, will be required. If one of your login methods is stolen or compromised, this second layer of authentication will prevent a hacker from accessing your account.",
 
-  "new_passkey": "New Passkey"
+  "new_passkey": "New Passkey",
+
+  "continue_with_passkey": "Continue with Passkey"
 }
