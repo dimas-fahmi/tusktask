@@ -2,6 +2,7 @@
 
 import type { TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { getEnv } from "@/src/app/env";
 import { authClient } from "@/src/auth/client";
 import type { SocialProviderName } from "@/src/auth/social";
@@ -13,23 +14,22 @@ import { SettingItem, SettingItemAction, SettingItemInfo } from "..";
 
 export type SocialAccountProps = {
   icon: TablerIcon;
-  isPending: boolean;
   name: SocialProviderName;
-  setIsPending: (pending: boolean) => void;
+  isPending?: boolean;
+  setIsPending?: (pending: boolean) => void;
 };
 
-const SocialAccount = ({
-  icon,
-  name,
-  isPending,
-  setIsPending,
-}: SocialAccountProps) => {
+const SocialAccount = ({ icon, name, ...props }: SocialAccountProps) => {
   const t = useTranslations();
 
   const toast = new Toaster({
     title: t("error.generic"),
     trigger: false,
   });
+
+  const [_isPending, _setIsPending] = useState(false);
+  const isPending = props?.isPending ?? _isPending;
+  const setIsPending = props?.setIsPending ?? _setIsPending;
 
   const { data: _accounts, queryKey } = useGetAccounts();
   const qc = getQueryClient();
