@@ -9,7 +9,7 @@ export const formatBytes = (bytes: number, decimals: number = 1): string => {
 
   // Define the sizes and their corresponding suffixes
   const k = 1024;
-  const dm = decimals < 0 ? 0 : decimals;
+  const dm = Math.max(decimals, 0);
   const sizes = ["B", "KB", "MB", "GB", "TB", "PB"];
 
   // Determine which unit bucket the bytes fit into

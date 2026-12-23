@@ -1,7 +1,7 @@
 import type { Messages } from "../definition";
 import { ErrorTranslation, type MessageInstance } from ".";
 
-export type ErrorTranslationKey = keyof Messages["error"];
+export type ErrorTranslationKey = Exclude<keyof Messages["error"], "$schema">;
 
 const serializer = ErrorTranslation.createSerializer<ErrorTranslationKey>();
 

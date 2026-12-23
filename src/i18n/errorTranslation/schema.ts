@@ -1,10 +1,10 @@
 import { z } from "zod";
+import { ATTRIBUTION_CHANNELS_KEYS } from "@/src/app/attribution";
+import { COLOR_THEME_IDS } from "@/src/app/colorTheme";
 import { VIEW_LAYOUTS_KEYS } from "@/src/app/data/viewLayout";
+import { REGISTRATION_STEPS } from "@/src/app/registrationPhase";
 import { ICON_NAMES } from "@/src/ui/components/IconRenderer/collections";
 import { etm } from "./init";
-import { COLOR_THEME_IDS } from "@/src/app/colorTheme";
-import { REGISTRATION_STEPS } from "@/src/app/registrationPhase";
-import { ATTRIBUTION_CHANNELS_KEYS } from "@/src/app/attribution";
 
 export const etzs = {
   string() {

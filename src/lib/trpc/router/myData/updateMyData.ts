@@ -1,9 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { ATTRIBUTION_CHANNELS_KEYS } from "@/src/app/attribution";
-import { COLOR_THEME_IDS } from "@/src/app/colorTheme";
-import { REGISTRATION_STEPS } from "@/src/app/registrationPhase";
 import { nidb } from "@/src/db";
 import { user } from "@/src/db/schema/t-user";
 import { etm } from "@/src/i18n/errorTranslation/init";

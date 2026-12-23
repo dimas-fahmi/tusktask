@@ -40,7 +40,7 @@ const SearchBar = () => {
   );
 
   useEffect(() => {
-    if (!searchKey || !searchKey.length) {
+    if (!searchKey?.length) {
       setPanels(panelPools);
       return;
     }

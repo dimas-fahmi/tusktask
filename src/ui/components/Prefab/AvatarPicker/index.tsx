@@ -2,9 +2,10 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
+import { useTranslations } from "next-intl";
 import {
-  ChangeEvent,
-  ComponentPropsWithoutRef,
+  type ChangeEvent,
+  type ComponentPropsWithoutRef,
   createContext,
   useContext,
   useEffect,
@@ -13,21 +14,19 @@ import {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { AppError } from "@/src/app/error";
+import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
 import { useHandleQueryError } from "@/src/hooks/useHandleQueryError";
 import { useImageCropper } from "@/src/hooks/useImageCropperDialog";
 import { useMyData } from "@/src/hooks/useMyData";
 import { etm } from "@/src/i18n/errorTranslation/init";
 import { getQueryClient, useTRPC } from "@/src/lib/trpc/client/client";
-
+import type { GetMyDataProcResult } from "@/src/lib/trpc/router/myData/getMyData";
 import { handleImageInput } from "@/src/utils/clientOnly/handleImageInput";
 import { Toaster } from "@/src/utils/clientOnly/triggerToast";
-import { type IconProcessStatus } from "../../ui/IconProcessButton";
+import type { IconProcessStatus } from "../../ui/IconProcessButton";
 import ButtonsContainer from "./ButtonsContainer";
-import { GetMyDataProcResult } from "@/src/lib/trpc/router/myData/getMyData";
 import PreviewContainer from "./PreviewContainer";
-import { useConfirmationDialog } from "@/src/hooks/useConfirmationDialog";
-import { useTranslations } from "next-intl";
 
 export type AvatarPickerProps = {
   setIsPending?: (pending: boolean) => void;

@@ -1,4 +1,4 @@
-import { SettingSection } from "@/app/[locale]/app/settings/[[...section]]/SettingsPageIndex";
+import type { SettingSection } from "@/app/[locale]/app/settings/[[...section]]/SettingsPageIndex";
 
 const route = {
   homepage() {

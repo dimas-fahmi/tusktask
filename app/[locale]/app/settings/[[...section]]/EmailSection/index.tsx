@@ -96,7 +96,7 @@ const EmailSection = ({ id }: { id: string }) => {
             <TooltipTrigger
               render={(props) => (
                 <span {...props}>
-                  <Button disabled>{t("common.save")}</Button>
+                  <Button disabled={!isValid}>{t("common.save")}</Button>
                 </span>
               )}
             />

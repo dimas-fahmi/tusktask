@@ -1,10 +1,3 @@
-import { spring_a as transition } from "@/src/ui/motion/transitions";
-import { Button, ButtonProps } from "@/src/ui/shadcn/components/ui/button";
-import { cn } from "cn";
-import type { Variants } from "motion";
-import * as m from "motion/react-m";
-import { useAvatarPickerCtx } from ".";
-import IconProcessButton from "../../ui/IconProcessButton";
 import {
   IconDots,
   IconFolder,
@@ -12,6 +5,13 @@ import {
   IconUpload,
   IconX,
 } from "@tabler/icons-react";
+import { cn } from "cn";
+import type { Variants } from "motion";
+import * as m from "motion/react-m";
+import { spring_a as transition } from "@/src/ui/motion/transitions";
+import { Button, type ButtonProps } from "@/src/ui/shadcn/components/ui/button";
+import IconProcessButton from "../../ui/IconProcessButton";
+import { useAvatarPickerCtx } from ".";
 
 const OFFSET_EXPAND = 32 as const;
 

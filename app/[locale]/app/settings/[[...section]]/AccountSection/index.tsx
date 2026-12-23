@@ -12,9 +12,9 @@ import MainInput from "@/src/ui/components/ui/MainInput";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 
 const AccountSection = ({ id }: { id: string }) => {
-  const t = useTranslations();
+  const _t = useTranslations();
 
-  const { data: myData, isFetched: isMyDataFetched } = useMyData();
+  const { data: myData, isFetched: _isMyDataFetched } = useMyData();
 
   const defaultValues = {
     name: myData?.name ?? "",
@@ -42,7 +42,7 @@ const AccountSection = ({ id }: { id: string }) => {
     setValue("username", myData?.username);
   }, [myData, isDirty, setValue]);
 
-  const onSubmit = handleSubmit((data) => {});
+  const onSubmit = handleSubmit((_data) => {});
 
   const handleReset = () => {
     reset(defaultValues);

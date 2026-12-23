@@ -117,7 +117,7 @@ const UsernamePhase = () => {
       return t("common.username_taken");
     }
 
-    if (isAvailable && !!usernameKey && !isCheckingUsername) {
+    if (isAvailable && usernameKey && !isCheckingUsername) {
       return t("common.username_available");
     }
   };
