@@ -7,6 +7,7 @@
     "nb": "bun biome check && bun i18n:check && bun next build --webpack",
     "start": "bun --bun next start",
     "i18n:check": "bun scripts/check-i18n",
+    "i18n:lint": "bun eloqnt lin",
     "db:gen": "bunx drizzle-kit generate",
     "db:gen:custom": "bunx drizzle-kit generate --custom",
     "db:mig": "bunx drizzle-kit migrate",
@@ -61,6 +62,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@eloqnt/cli": "^0.9.1",
     "@tailwindcss/postcss": "^4",
     "@types/howler": "^2.2.13",
     "@types/js-cookie": "^3.0.6",
