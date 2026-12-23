@@ -206,5 +206,13 @@
 
   "i_saved_the_code": "I saved the code",
 
-  "verify": "Verify"
+  "verify": "Verify",
+
+  "two_factor_enabled": "You verified your TOTP code, authenticator is active and available for your two-factor authentication sign in method.",
+
+  "two-factor-disabled": "Scan or input the secret above to your authenticator client, then verify the code.",
+
+  "totp_code_help": "You can find the code in your authenticator application",
+
+  "verified": "Verified"
 }

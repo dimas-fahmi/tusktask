@@ -219,6 +219,10 @@ export const et = ErrorTranslation.init<ErrorTranslationKey>()({
     passkey_invalid: {
       construct: () => serializer({ key: "passkey_invalid" }),
     },
+
+    bad_request: {
+      construct: () => serializer({ key: "bad_request" }),
+    },
   },
 });
 

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { use2FA } from "@/src/hooks/use2FA";
 import { useGetPasskeys } from "@/src/hooks/useGetPasskeys";
 import { useMyData } from "@/src/hooks/useMyData";
+import { Badge } from "@/src/ui/shadcn/components/ui/badge";
 import { Toaster } from "@/src/utils/clientOnly/triggerToast";
 import {
   SettingChevronRight,
@@ -48,6 +49,9 @@ const TOTPSettingItem = () => {
         name={t("common.my_authenticator")}
       />
       <SettingItemAction>
+        {myData?.twoFactorEnabled === true && (
+          <Badge className="me-1">{t("common.verified")}</Badge>
+        )}
         <SettingChevronRight />
       </SettingItemAction>
     </SettingItemButton>

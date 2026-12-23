@@ -10,6 +10,7 @@ import { useDatePickerDialog } from "@/src/hooks/useDatePickerDialog";
 import { useProjectSettings } from "@/src/hooks/useProjectSettings";
 import { useQuickSettings } from "@/src/hooks/useQuickSettings";
 import { useRank } from "@/src/hooks/useRankDialog";
+import { useVerifyTOTP } from "@/src/hooks/useVerifyTOTP";
 import { stripLocaleFromPathname } from "@/src/i18n";
 import DialogAnimation from "@/src/ui/components/ui/DialogAnimation";
 
@@ -48,6 +49,8 @@ const RankDialog = dynamic(() => import("@/src/ui/dialogs/RankDialog"), {
   ssr: false,
 });
 
+const VerifyTOTPDialog = dynamic(() => import("@/src/ui/dialogs/VerifyTOTP"));
+
 const CROPPER_REQUIRED_ROUTES = [route.onboarding(), route.settings()] as const;
 
 const GlobalDialogs = () => {
@@ -69,6 +72,8 @@ const GlobalDialogs = () => {
   const projectSettingsDialogOpen = useProjectSettings((s) => s.open);
 
   const datePickerDialogOpen = useDatePickerDialog((s) => !!s.data);
+
+  const verifyTOTPDialogOpen = useVerifyTOTP((s) => !!s.data);
 
   return (
     <AnimatePresence>
@@ -105,6 +110,12 @@ const GlobalDialogs = () => {
       {datePickerDialogOpen && (
         <DialogAnimation key={"date-picker-dialog"}>
           <DatePickerDialog />
+        </DialogAnimation>
+      )}
+
+      {verifyTOTPDialogOpen && (
+        <DialogAnimation key={"verify-totp-dialog"}>
+          <VerifyTOTPDialog />
         </DialogAnimation>
       )}
     </AnimatePresence>

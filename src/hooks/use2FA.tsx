@@ -10,6 +10,7 @@ import { Toaster } from "../utils/clientOnly/triggerToast";
 import { useConfirmationDialog } from "./useConfirmationDialog";
 // import { useMyData } from "./useMyData";
 import { useTOTP } from "./useTOTP";
+// import { useVerifyTOTP } from "./useVerifyTOTP";
 
 export const use2FA = () => {
   const t = useTranslations();
@@ -54,6 +55,8 @@ export const use2FA = () => {
     },
     [openCD, openTOTP, t],
   );
+
+  // const openVTOTP = useVerifyTOTP((s) => s.openDialog);
 
   const handleSetup2FA = useCallback(async () => {
     openCD({

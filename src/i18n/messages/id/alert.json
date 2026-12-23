@@ -40,5 +40,17 @@
   "passkey_verification_required": {
     "title": "Verifikasi Gagal",
     "desc": "Tidak dapat melanjutkan, silahkan gunakan passkey yang benar"
-  }
+  },
+
+  "totp_verification_failed": {
+    "title": "Verifikasi Gagal",
+    "desc": "Gagal untuk memverifikasi kode TOTP kamu"
+  },
+
+  "totp_verification_success": {
+    "title": "Verifikasi Berhasil",
+    "desc": "Kode 6-digit TOTP kamu berhasil diverifikasi"
+  },
+
+  "invalid_totp_code": "Kode 6-digit yang kamu masukan salah"
 }

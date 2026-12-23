@@ -206,5 +206,12 @@
 
   "i_saved_the_code": "Sudah Saya Simpan",
 
-  "verify": "Verifikasi"
+  "verify": "Verifikasi",
+
+  "two_factor_enabled": "Anda telah memverifikasi kode TOTP Anda; aplikasi autentikator kini aktif dan dapat digunakan sebagai metode masuk autentikasi dua faktor.",
+
+  "two-factor-disabled": "Pindai atau masukkan kode rahasia di atas ke dalam aplikasi autentikator Anda, lalu verifikasi kodenya.",
+
+  "totp_code_help": "Kamu bisa menemukan kode TOTP tersebut di aplikasi autentikator kamu",
+  "verified": "Diverifikasi"
 }
