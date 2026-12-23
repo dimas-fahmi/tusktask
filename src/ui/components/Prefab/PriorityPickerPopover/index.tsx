@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { type MouseEvent, useEffect, useState } from "react";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
 import {
   Popover,
@@ -80,6 +81,7 @@ export const PriorityPickerPopover = ({
   hideSaveButton,
 }: PriorityPickerPopoverProps) => {
   const t = useTranslations();
+  const { getPriority } = useDynamicTranslation();
 
   const isMobile = useIsMobile();
 
@@ -120,7 +122,7 @@ export const PriorityPickerPopover = ({
             <PriorityIcon priority={priority} />
             <div className="flex flex-col">
               <span className="text-sm">
-                {t(`common.task_priorities.${getTaskPriorityLabel(priority)}`)}
+                {getPriority(getTaskPriorityLabel(priority)).long}
               </span>
               <small>{priority}</small>
             </div>
@@ -137,7 +139,7 @@ export const PriorityPickerPopover = ({
               }}
             >
               <PriorityIcon priority={10} />
-              <span>{t("common.task_priorities.shorts.urgent")}</span>
+              <span>{t("common.urgent")}</span>
             </MenuItem>
 
             <MenuItem
@@ -150,7 +152,7 @@ export const PriorityPickerPopover = ({
               }}
             >
               <PriorityIcon priority={25} />
-              <span>{t("common.task_priorities.shorts.high")}</span>
+              <span>{t("common.high")}</span>
             </MenuItem>
             <MenuItem
               onClick={(e) => {
@@ -162,7 +164,7 @@ export const PriorityPickerPopover = ({
               }}
             >
               <PriorityIcon priority={50} />
-              <span>{t("common.task_priorities.shorts.medium")}</span>
+              <span>{t("common.medium")}</span>
             </MenuItem>
             <MenuItem
               onClick={(e) => {
@@ -174,7 +176,7 @@ export const PriorityPickerPopover = ({
               }}
             >
               <PriorityIcon priority={75} />
-              <span>{t("common.task_priorities.shorts.low")}</span>
+              <span>{t("common.low")}</span>
             </MenuItem>
             <MenuItem
               onClick={(e) => {
@@ -186,7 +188,7 @@ export const PriorityPickerPopover = ({
               }}
             >
               <PriorityIcon priority={100} />
-              <span>{t("common.task_priorities.shorts.trivial")}</span>
+              <span>{t("common.trivial")}</span>
             </MenuItem>
           </div>
 

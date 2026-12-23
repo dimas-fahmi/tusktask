@@ -249,21 +249,6 @@
                 "not_set": {
                     "type": "string"
                 },
-                "update_deadline_time": {
-                    "type": "string"
-                },
-                "update_start_time": {
-                    "type": "string"
-                },
-                "update_reminder_time": {
-                    "type": "string"
-                },
-                "update_priority": {
-                    "type": "string"
-                },
-                "set_priority": {
-                    "type": "string"
-                },
                 "priority": {
                     "type": "string"
                 },
@@ -279,8 +264,35 @@
                 "unset_date_time": {
                     "type": "string"
                 },
-                "task_priorities": {
-                    "$ref": "#/definitions/TaskPriorities"
+                "priority_urgent": {
+                    "type": "string"
+                },
+                "priority_high": {
+                    "type": "string"
+                },
+                "priority_medium": {
+                    "type": "string"
+                },
+                "priority_low": {
+                    "type": "string"
+                },
+                "priority_trivial": {
+                    "type": "string"
+                },
+                "urgent": {
+                    "type": "string"
+                },
+                "high": {
+                    "type": "string"
+                },
+                "medium": {
+                    "type": "string"
+                },
+                "low": {
+                    "type": "string"
+                },
+                "trivial": {
+                    "type": "string"
                 },
                 "project_name": {
                     "type": "string"
@@ -363,11 +375,14 @@
                 "display_language",
                 "edit",
                 "email_address",
+                "high",
                 "learn_more",
                 "link",
                 "locales_en",
                 "locales_id",
+                "low",
                 "main",
+                "medium",
                 "more",
                 "my_points",
                 "my_project",
@@ -392,6 +407,11 @@
                 "placeholders",
                 "points_left",
                 "priority",
+                "priority_high",
+                "priority_low",
+                "priority_medium",
+                "priority_trivial",
+                "priority_urgent",
                 "project",
                 "project_icon",
                 "project_name",
@@ -405,7 +425,6 @@
                 "select_category",
                 "select_project",
                 "selected",
-                "set_priority",
                 "settings",
                 "sign_in",
                 "sign_out",
@@ -416,17 +435,14 @@
                 "support",
                 "task_menu",
                 "task_name",
-                "task_priorities",
                 "today",
                 "tomorrow",
+                "trivial",
                 "unlink",
                 "unset_date_time",
                 "untitled",
                 "upcoming",
-                "update_deadline_time",
-                "update_priority",
-                "update_reminder_time",
-                "update_start_time",
+                "urgent",
                 "username",
                 "username_available",
                 "username_checking",
@@ -485,38 +501,6 @@
                 "singular"
             ],
             "title": "SigninMethod"
-        },
-        "TaskPriorities": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "urgent": {
-                    "type": "string"
-                },
-                "high": {
-                    "type": "string"
-                },
-                "medium": {
-                    "type": "string"
-                },
-                "low": {
-                    "type": "string"
-                },
-                "trivial": {
-                    "type": "string"
-                },
-                "shorts": {
-                    "$ref": "#/definitions/TaskPriorities"
-                }
-            },
-            "required": [
-                "high",
-                "low",
-                "medium",
-                "trivial",
-                "urgent"
-            ],
-            "title": "TaskPriorities"
         }
     }
 }

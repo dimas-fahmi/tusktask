@@ -113,12 +113,6 @@
 
   "not_set": "Not Set",
 
-  "update_deadline_time": "Update deadline time",
-  "update_start_time": "Update start time",
-  "update_reminder_time": "Update reminder time",
-  "update_priority": "Update priority",
-
-  "set_priority": "Set Priority",
   "priority": "Priority",
 
   "tomorrow": "Tomorrow",
@@ -126,21 +120,17 @@
   "next_week": "Next week",
   "unset_date_time": "Unset date & time",
 
-  "task_priorities": {
-    "urgent": "Priority Urgent",
-    "high": "Priority High",
-    "medium": "Priority Medium",
-    "low": "Priority Low",
-    "trivial": "Priority Trivial",
+  "priority_urgent": "Priority Urgent",
+  "priority_high": "Priority High",
+  "priority_medium": "Priority Medium",
+  "priority_low": "Priority Low",
+  "priority_trivial": "Priority Trivial",
 
-    "shorts": {
-      "urgent": "Urgent",
-      "high": "High",
-      "medium": "Medium",
-      "low": "Low",
-      "trivial": "Trivial"
-    }
-  },
+  "urgent": "Urgent",
+  "high": "High",
+  "medium": "Medium",
+  "low": "Low",
+  "trivial": "Trivial",
 
   "project_name": "Project Name",
   "my_project": "My Project",

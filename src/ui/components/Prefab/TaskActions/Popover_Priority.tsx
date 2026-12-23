@@ -1,9 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import type React from "react";
 import { type ComponentPropsWithoutRef, useEffect, useState } from "react";
 import type { TaskSelectType } from "@/src/db/schema/t-task";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { useTaskActions } from "@/src/hooks/useTaskActions";
 import { PriorityPickerPopover } from "@/src/ui/components/Prefab/PriorityPickerPopover";
 import { getTaskPriorityLabel } from "@/src/utils/getTaskPriorityLabel";
@@ -18,8 +18,9 @@ const Popover_Priority = ({
     ComponentPropsWithoutRef<"button"> & { priority?: number }
   >;
 }) => {
+  const { getPriority } = useDynamicTranslation();
+
   const [priority, setPriority] = useState(taskDetail.priority);
-  const t = useTranslations();
 
   const { update } = useTaskActions({ task: taskDetail });
 
@@ -47,9 +48,7 @@ const Popover_Priority = ({
         ) : (
           <TaskActionControlButton
             {...triggerProps}
-            label={t(
-              `common.task_priorities.${getTaskPriorityLabel(priority)}`,
-            )}
+            label={getPriority(getTaskPriorityLabel(priority)).long}
           />
         )
       }
