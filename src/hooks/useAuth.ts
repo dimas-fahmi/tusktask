@@ -1,5 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import route from "../app/route";
 import { authClient } from "../auth/client";
 import type { SocialProviderName } from "../auth/social";
 import { getQueryClient } from "../lib/trpc/client/client";
@@ -19,11 +20,15 @@ export type SignInConfigs = {
   requestCallbacks?: RequestCallbacks;
 };
 
-export type SignOutConfigs = Omit<SignInConfigs, "errorCallbackUrl">;
+export type SignOutConfigs = Omit<SignInConfigs, "errorCallbackUrl"> & {
+  redirectNow?: string;
+};
 
 export const useAuth = () => {
   const { queryKey: myDataQK } = useMyData();
   const qc = getQueryClient();
+
+  const router = useRouter();
 
   const socialSignin = useCallback(
     async (
@@ -62,6 +67,8 @@ export const useAuth = () => {
         },
       });
 
+      router.push(configs?.redirectNow || route.signin());
+
       if (!response?.error) {
         qc.invalidateQueries({
           queryKey: myDataQK,
@@ -70,7 +77,7 @@ export const useAuth = () => {
 
       return response;
     },
-    [qc.invalidateQueries, myDataQK],
+    [qc.invalidateQueries, myDataQK, router],
   );
 
   return {
