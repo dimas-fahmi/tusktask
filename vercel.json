@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["sin1"],
   "buildCommand": "bun nb",
-  "bunVersion": "1.4.x",
+  "bunVersion": "1.4.x"
 }
