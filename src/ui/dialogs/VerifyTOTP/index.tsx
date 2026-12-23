@@ -130,7 +130,7 @@ const VerifyTOTPDialog = () => {
   const title = t("component.verifyTOTP.title");
   const desc = t("component.verifyTOTP.description");
 
-  const handleVerify = async (code: string, trustDevice = true) => {
+  const handleVerify = async (code: string, trustDevice = false) => {
     const response = await authClient.twoFactor.verifyTotp({
       code,
       trustDevice,
