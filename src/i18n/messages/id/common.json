@@ -4,7 +4,6 @@
   "back": "Kembali",
   "continue": "Lanjutkan",
   "cancel": "Batalkan",
-  "abort": "Batalkan",
   "archive": "Arsipkan",
   "archived": "Diarsipkan",
   "delete": "Hapus",
@@ -13,7 +12,6 @@
 
   "save": "Simpan",
   "saving": "Menyimpan",
-  "saved": "Disimpan",
 
   "changes_saved": "Perubahan Disimpan",
 
@@ -21,10 +19,6 @@
   "username_taken": "Nama pengguna tidak tersedia",
   "username_available": "Nama pengguna tersedia",
   "username_checking": "Memeriksa nama pengguna",
-
-  "placeholders": {
-    "username": "jajang_nurdjaman"
-  },
 
   "email_address": "Alamat Surel",
 
@@ -37,7 +31,6 @@
 
   "settings": "Pengaturan",
 
-  "project_layout": "Tata Letak Proyek",
   "project_icon": "Ikon Proyek",
   "customize_project_icon": "Atur ikon proyekmu",
   "customize_project_configurations": "Atur pengaturan proyekmu",
@@ -47,28 +40,11 @@
 
   "color_theme": "Tema Warna",
 
-  "color_themes": {
-    "default": {
-      "name": "Bawaan"
-    },
-    "dark": {
-      "name": "Gelap"
-    },
-    "paper": {
-      "name": "Kertas"
-    }
-  },
-
   "personalization": "Personalisasi",
 
   "accessibility": "Aksesibilitas",
 
   "display_language": "Bahasa Tampilan",
-
-  "locales": {
-    "en": "Inggris",
-    "id": "Indonesia"
-  },
 
   "account": "Akun",
 
@@ -85,12 +61,6 @@
   "my_points": "Poinku",
   "points_left": "Tersisa {points} point lagi",
 
-  "view_layouts": {
-    "list": "Daftar",
-    "kanban": "Kanban"
-  },
-
-  "sidebar": "Bilah Sisi",
   "open_sidebar": "Bukan Bilah Sisi",
   "close_sidebar": "Tutup Bilah Sisi",
   "search": "Car",
@@ -130,12 +100,6 @@
 
   "not_set": "Tidak Diatur",
 
-  "update_deadline_time": "Perbarui tenggat waktu",
-  "update_start_time": "Perbarui waktu mulai",
-  "update_reminder_time": "Perbarui waktu pengingat",
-  "update_priority": "Perbarui prioritas",
-
-  "set_priority": "Atur Prioritas",
   "priority": "Prioritas",
 
   "tomorrow": "Besok",
@@ -143,49 +107,16 @@
   "next_week": "Minggu depan",
   "unset_date_time": "Hapus tanggal & waktu",
 
-  "task_priorities": {
-    "urgent": "Prioritas Mendesak",
-    "high": "Prioritas Tinggi",
-    "medium": "Prioritas Sedang",
-    "low": "Prioritas Rendah",
-    "trivial": "Prioritas Sepele",
-
-    "shorts": {
-      "urgent": "Mendesak",
-      "high": "Tinggi",
-      "medium": "Sedang",
-      "low": "Rendah",
-      "trivial": "Sepele"
-    }
-  },
-
   "project_name": "Nama Proyek",
   "my_project": "Proyek Saya",
 
-  "learn_more": "Pelajari Lebih Lanjut",
-
   "no_desc": "Tanpa deskripsi",
-
-  "no_archived_task_message": {
-    "title": "Tidak Ada Tugas",
-    "desc": "Kerja bagus, tidak ada tugas yang diarsipkan."
-  },
 
   "task_name": "Nama Tugas",
 
   "delete_my_avatar": "Hapus Avatar Saya",
 
   "account_details": "Detail Akun",
-
-  "signin_method": {
-    "singular": "Metode Masuk",
-    "plural": "Metode Masuk"
-  },
-
-  "social_account": {
-    "singular": "Social account",
-    "plural": "Social accounts"
-  },
 
   "passkey": "Passkey",
 
@@ -194,5 +125,31 @@
   "continue_with_passkey": "Lanjutkan dengan Passkey",
 
   "link": "Hubungkan",
-  "unlink": "Putuskan"
+  "unlink": "Putuskan",
+
+  "default": "Bawaan",
+  "dark": "Gelap",
+
+  "priority_urgent": "Prioritas Mendesak",
+  "priority_high": "Prioritas Tinggi",
+  "priority_medium": "Prioritas Sedang",
+  "priority_low": "Prioritas Rendah",
+  "priority_trivial": "Prioritas Sepele",
+
+  "urgent": "Mendesak",
+  "high": "Tinggi",
+  "medium": "Sedang",
+  "low": "Rendah",
+  "trivial": "Sepele",
+
+  "locales_en": "B. Inggris",
+  "locales_id": "B. Indonesia",
+
+  "placeholder_username": "jajang_nurdjaman",
+
+  "signin_methods": "Metode Masuk",
+  "social_accounts": "Akun Sosial",
+
+  "view_layout_kanban": "Kanban",
+  "view_layout_list": "Daftar"
 }

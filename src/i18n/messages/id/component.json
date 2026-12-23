@@ -28,15 +28,5 @@
   "UpdateTaskDialog": {
     "title": "Rubah Tugas",
     "desc": "Rubah informasi tugas"
-  },
-
-  "TOTPDialog": {
-    "title": "TOTP",
-    "description": "Atur sandi berbasis waktu sekali pakai kamu"
-  },
-
-  "verifyTOTP": {
-    "title": "Verifikasi TOTP",
-    "description": "Masukan 6-digit kode dari aplikasi autentikator kamu"
   }
 }
