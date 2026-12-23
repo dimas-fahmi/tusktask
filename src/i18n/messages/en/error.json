@@ -52,5 +52,7 @@
 
   "resource_not_found": "Resource not found: {resource}",
 
-  "passkey_invalid": "Passkey not found or invalid"
+  "passkey_invalid": "Passkey not found or invalid",
+
+  "bad_request": "Bad Request"
 }

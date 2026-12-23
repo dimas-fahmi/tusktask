@@ -51,5 +51,7 @@
 
   "resource_not_found": "Sumber daya tidak ditemukan: {resource}",
 
-  "passkey_invalid": "Passkey tidak ditemukan atau cacat"
+  "passkey_invalid": "Passkey tidak ditemukan atau cacat",
+
+  "bad_request": "Permintaan Buruk"
 }
