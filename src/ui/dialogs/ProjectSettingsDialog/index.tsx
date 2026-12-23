@@ -12,6 +12,7 @@ import {
   VIEW_LAYOUTS_ENTRIES,
   type ViewLayout,
 } from "@/src/app/data/viewLayout";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
 import { useHandleQueryError } from "@/src/hooks/useHandleQueryError";
 import { useProjectSettings } from "@/src/hooks/useProjectSettings";
@@ -48,7 +49,7 @@ import { useIsMobile } from "../../shadcn/hooks/use-mobile";
 
 const Body = () => {
   const t = useTranslations();
-
+  const { getViewLayout } = useDynamicTranslation();
   const [setOpen, projectId] = useProjectSettings(
     useShallow((s) => [s.setOpen, s.projectId]),
   );
@@ -274,7 +275,7 @@ const Body = () => {
                 disabled={isPending}
               >
                 <Icon className="w-4 h-4" />
-                <span>{t(`common.view_layouts.${key}`)}</span>
+                <span>{getViewLayout(key)}</span>
               </button>
             ))}
           </div>

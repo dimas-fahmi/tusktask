@@ -9,6 +9,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 import { VIEW_LAYOUTS_ENTRIES } from "@/src/app/data/viewLayout";
 import useProjectActions from "@/src/hooks/collections/useProjectActions";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { useErrorTranslation } from "@/src/hooks/useErrorTranslation";
 import { useNewProject } from "@/src/hooks/useNewProject";
 import { etzs } from "@/src/i18n/errorTranslation/schema";
@@ -39,7 +40,7 @@ import { useIsMobile } from "../../shadcn/hooks/use-mobile";
 
 const Body = () => {
   const t = useTranslations();
-
+  const { getViewLayout } = useDynamicTranslation();
   const { translate } = useErrorTranslation();
 
   const [setOpen, dataProps] = useNewProject(
@@ -194,7 +195,7 @@ const Body = () => {
               disabled={isPending}
             >
               <Icon className="w-4 h-4" />
-              <span>{t(`common.view_layouts.${key}`)}</span>
+              <span>{getViewLayout(key)}</span>
             </button>
           ))}
         </div>

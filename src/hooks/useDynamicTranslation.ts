@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import type { AttributionChannel } from "../app/attribution";
 import type { ColorThemeId } from "../app/colorTheme";
+import type { ViewLayout } from "../app/data/viewLayout";
 import type { SupportedLocale } from "../i18n";
 
 export const useDynamicTranslation = () => {
@@ -58,7 +59,7 @@ export const useDynamicTranslation = () => {
   );
 
   const getLocale = useCallback(
-    (key: SupportedLocale) => {
+    (key: SupportedLocale): string => {
       switch (key) {
         case "en":
           return t("common.locales_en");
@@ -69,9 +70,22 @@ export const useDynamicTranslation = () => {
     [t],
   );
 
+  const getViewLayout = useCallback(
+    (key: ViewLayout): string => {
+      switch (key) {
+        case "kanban":
+          return t("common.view_layout_kanban");
+        case "list":
+          return t("common.view_layout_list");
+      }
+    },
+    [t],
+  );
+
   return {
     getAttributionChannel,
     getColorTheme,
     getLocale,
+    getViewLayout,
   };
 };

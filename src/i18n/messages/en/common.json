@@ -71,10 +71,8 @@
   "my_points": "My Points",
   "points_left": "{points} points left",
 
-  "view_layouts": {
-    "list": "List",
-    "kanban": "Kanban"
-  },
+  "view_layout_list": "List",
+  "view_layout_kanban": "Kanban",
 
   "sidebar": "Sidebar",
   "open_sidebar": "Open Sidebar",

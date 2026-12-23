@@ -147,8 +147,11 @@
                 "points_left": {
                     "type": "string"
                 },
-                "view_layouts": {
-                    "$ref": "#/definitions/ViewLayouts"
+                "view_layout_list": {
+                    "type": "string"
+                },
+                "view_layout_kanban": {
+                    "type": "string"
                 },
                 "sidebar": {
                     "type": "string"
@@ -432,7 +435,8 @@
                 "username_available",
                 "username_checking",
                 "username_taken",
-                "view_layouts",
+                "view_layout_kanban",
+                "view_layout_list",
                 "wait_a_moment",
                 "weekend",
                 "without_category"
@@ -517,23 +521,6 @@
                 "urgent"
             ],
             "title": "TaskPriorities"
-        },
-        "ViewLayouts": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "list": {
-                    "type": "string"
-                },
-                "kanban": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "kanban",
-                "list"
-            ],
-            "title": "ViewLayouts"
         }
     }
 }
