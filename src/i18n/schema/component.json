@@ -23,6 +23,9 @@
                 },
                 "NLDatePicker": {
                     "$ref": "#/definitions/NLDatePicker"
+                },
+                "UpdateTaskDialog": {
+                    "$ref": "#/definitions/Dialog"
                 }
             },
             "required": [
@@ -31,7 +34,8 @@
                 "NewTaskDialog",
                 "QuickSettingsDialog",
                 "RankDialog",
-                "SocialSignInButton"
+                "SocialSignInButton",
+                "UpdateTaskDialog"
             ],
             "title": "Component"
         },
