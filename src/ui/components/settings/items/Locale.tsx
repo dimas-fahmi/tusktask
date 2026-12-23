@@ -4,6 +4,7 @@ import { IconGlobe } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { SEARCH_PARAMS } from "@/src/app/searchParams";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { SUPPORTED_LOCALES } from "@/src/i18n";
 import {
   Select,
@@ -20,6 +21,8 @@ const LocaleSettingItem = () => {
   const t = useTranslations();
 
   const router = useRouter();
+
+  const { getLocale } = useDynamicTranslation();
 
   return (
     <SettingItem>
@@ -43,7 +46,7 @@ const LocaleSettingItem = () => {
           <SelectContent>
             {SUPPORTED_LOCALES.map((locale) => (
               <SelectItem key={locale} value={locale}>
-                {t(`common.locales.${locale}`)}
+                {getLocale(locale)}
               </SelectItem>
             ))}
           </SelectContent>

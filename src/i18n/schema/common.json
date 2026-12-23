@@ -21,9 +21,6 @@
                 "cancel": {
                     "type": "string"
                 },
-                "abort": {
-                    "type": "string"
-                },
                 "archive": {
                     "type": "string"
                 },
@@ -45,16 +42,10 @@
                 "saving": {
                     "type": "string"
                 },
-                "saved": {
-                    "type": "string"
-                },
                 "changes_saved": {
                     "type": "string"
                 },
                 "settings": {
-                    "type": "string"
-                },
-                "project_layout": {
                     "type": "string"
                 },
                 "project_icon": {
@@ -90,8 +81,11 @@
                 "color_theme": {
                     "type": "string"
                 },
-                "color_themes": {
-                    "$ref": "#/definitions/ColorThemes"
+                "default": {
+                    "type": "string"
+                },
+                "dark": {
+                    "type": "string"
                 },
                 "username": {
                     "type": "string"
@@ -117,8 +111,11 @@
                 "display_language": {
                     "type": "string"
                 },
-                "locales": {
-                    "$ref": "#/definitions/Locales"
+                "locales_en": {
+                    "type": "string"
+                },
+                "locales_id": {
+                    "type": "string"
                 },
                 "account": {
                     "type": "string"
@@ -333,7 +330,6 @@
             },
             "required": [
                 "$schema",
-                "abort",
                 "accessibility",
                 "account",
                 "account_details",
@@ -350,16 +346,17 @@
                 "close",
                 "close_sidebar",
                 "color_theme",
-                "color_themes",
                 "continue",
                 "continue_to_app",
                 "continue_with_passkey",
                 "cross_out",
                 "customize_project_configurations",
                 "customize_project_icon",
+                "dark",
                 "dashboard",
                 "deadline_in_x",
                 "deadline_time",
+                "default",
                 "delete",
                 "delete_my_avatar",
                 "description",
@@ -368,7 +365,8 @@
                 "email_address",
                 "learn_more",
                 "link",
-                "locales",
+                "locales_en",
+                "locales_id",
                 "main",
                 "more",
                 "my_points",
@@ -396,13 +394,11 @@
                 "priority",
                 "project",
                 "project_icon",
-                "project_layout",
                 "project_name",
                 "projects",
                 "quick_settings",
                 "reminder",
                 "save",
-                "saved",
                 "saving",
                 "search",
                 "security",
@@ -442,57 +438,6 @@
                 "without_category"
             ],
             "title": "Common"
-        },
-        "ColorThemes": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "default": {
-                    "$ref": "#/definitions/Dark"
-                },
-                "dark": {
-                    "$ref": "#/definitions/Dark"
-                },
-                "paper": {
-                    "$ref": "#/definitions/Dark"
-                }
-            },
-            "required": [
-                "dark",
-                "default",
-                "paper"
-            ],
-            "title": "ColorThemes"
-        },
-        "Dark": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "name": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "name"
-            ],
-            "title": "Dark"
-        },
-        "Locales": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "en": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "en",
-                "id"
-            ],
-            "title": "Locales"
         },
         "NoArchivedTaskMessage": {
             "type": "object",

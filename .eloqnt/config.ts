@@ -1,7 +1,7 @@
 import { defineConfig } from "@eloqnt/cli";
 
 export default defineConfig({
-  srcPath: "./src",
+  srcPath: "./",
   messages: {
     path: "./src/i18n/messages/{locale}/{namespace}",
     locales: "infer",

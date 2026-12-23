@@ -4,7 +4,6 @@
   "back": "Back",
   "continue": "Continue",
   "cancel": "Cancel",
-  "abort": "Abort",
   "archive": "Archived",
   "archived": "Archived",
   "delete": "Delete",
@@ -13,13 +12,11 @@
 
   "save": "Save",
   "saving": "Saving",
-  "saved": "Saved",
 
   "changes_saved": "Changes Saved",
 
   "settings": "Settings",
 
-  "project_layout": "Project Layout",
   "project_icon": "Project Icon",
   "customize_project_icon": "Customize your project's icon",
   "customize_project_configurations": "Costumize your project's configurations",
@@ -38,17 +35,8 @@
 
   "color_theme": "Color Theme",
 
-  "color_themes": {
-    "default": {
-      "name": "Default"
-    },
-    "dark": {
-      "name": "Dark"
-    },
-    "paper": {
-      "name": "Paper"
-    }
-  },
+  "default": "Default",
+  "dark": "Dark",
 
   "username": "Username",
   "username_taken": "Username is taken",
@@ -65,10 +53,8 @@
 
   "display_language": "Display Language",
 
-  "locales": {
-    "en": "English",
-    "id": "Indonesian"
-  },
+  "locales_en": "English",
+  "locales_id": "Indonesian",
 
   "account": "Account",
 

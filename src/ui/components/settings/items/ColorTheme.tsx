@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useShallow } from "zustand/react/shallow";
 import { COLOR_THEME_IDS } from "@/src/app/colorTheme";
+import { useDynamicTranslation } from "@/src/hooks/useDynamicTranslation";
 import { useHandleQueryError } from "@/src/hooks/useHandleQueryError";
 import { useMyData } from "@/src/hooks/useMyData";
 import { usePreferences } from "@/src/hooks/usePreferences";
@@ -19,9 +20,13 @@ import { SettingItem, SettingItemAction, SettingItemInfo } from "..";
 const ColorTheme = () => {
   const t = useTranslations();
 
+  const { getColorTheme } = useDynamicTranslation();
+
   const [current, set] = usePreferences(
     useShallow((s) => [s.states.colorThemeId, s.actions.setColorThemeId]),
   );
+
+  const { name: currentName } = getColorTheme(current);
 
   const { data: myData } = useMyData();
 
@@ -69,27 +74,29 @@ const ColorTheme = () => {
       <SettingItemAction>
         <Select value={current} disabled={isPending}>
           <SelectTrigger size="sm" className={"min-w-24 text-xs"}>
-            <SelectValue>
-              {t(`common.color_themes.${current}.name`)}
-            </SelectValue>
+            <SelectValue>{currentName}</SelectValue>
           </SelectTrigger>
 
           <SelectContent>
-            {COLOR_THEME_IDS.map((id) => (
-              <SelectItem
-                key={id}
-                value={id}
-                onClick={() => {
-                  set(id);
-                  if (!myData) return;
-                  mutate({
-                    colorThemeId: id,
-                  });
-                }}
-              >
-                {t(`common.color_themes.${id}.name`)}
-              </SelectItem>
-            ))}
+            {COLOR_THEME_IDS.map((id) => {
+              const { name } = getColorTheme(id);
+
+              return (
+                <SelectItem
+                  key={id}
+                  value={id}
+                  onClick={() => {
+                    set(id);
+                    if (!myData) return;
+                    mutate({
+                      colorThemeId: id,
+                    });
+                  }}
+                >
+                  {name}
+                </SelectItem>
+              );
+            })}
           </SelectContent>
         </Select>
       </SettingItemAction>
