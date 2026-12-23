@@ -22,6 +22,24 @@ export default defineConfig({
           "orphan-message": "off",
         },
       },
+      {
+        keys: "time.*",
+        rules: {
+          "orphan-message": "off",
+        },
+      },
+      {
+        keys: "icon.*",
+        rules: {
+          "orphan-message": "off",
+        },
+      },
+      {
+        keys: "rank.*",
+        rules: {
+          "orphan-message": "off",
+        },
+      },
     ],
   },
 });

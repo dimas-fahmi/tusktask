@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { cache } from "react";
 import { getEnv } from "@/src/app/env";
 import IconRenderer from "@/src/ui/components/IconRenderer";
 import SettingsPageIndex from "./SettingsPageIndex";
 
-const _getTranslation = cache(async () => await getTranslations());
-
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await _getTranslation();
+  const t = await getTranslations();
 
   return {
     title: `${t("page.settings_page.title")} | ${getEnv("NEXT_PUBLIC_APP_NAME")}`,
@@ -21,7 +18,7 @@ const SettingsPage = async ({
 }: {
   params: Promise<{ section?: string[] }>;
 }) => {
-  const t = await _getTranslation();
+  const t = await getTranslations();
   const { section } = await params;
 
   return (
