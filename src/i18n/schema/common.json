@@ -153,9 +153,6 @@
                 "view_layout_kanban": {
                     "type": "string"
                 },
-                "sidebar": {
-                    "type": "string"
-                },
                 "open_sidebar": {
                     "type": "string"
                 },
@@ -410,7 +407,6 @@
                 "selected",
                 "set_priority",
                 "settings",
-                "sidebar",
                 "sign_in",
                 "sign_out",
                 "signin_method",

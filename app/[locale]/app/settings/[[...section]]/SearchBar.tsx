@@ -18,6 +18,7 @@ const SearchBar = () => {
 
   const { text: placeholder } = useTypewriter({
     strings: [
+      t("common.search"),
       t("common.email_address"),
       t("common.account_details"),
       t("common.username"),
