@@ -99,8 +99,8 @@
                 "username_checking": {
                     "type": "string"
                 },
-                "placeholders": {
-                    "$ref": "#/definitions/Placeholders"
+                "placeholder_username": {
+                    "type": "string"
                 },
                 "personalization": {
                     "type": "string"
@@ -400,7 +400,7 @@
                 "open_sidebar",
                 "passkey",
                 "personalization",
-                "placeholders",
+                "placeholder_username",
                 "points_left",
                 "priority",
                 "priority_high",
@@ -467,19 +467,6 @@
                 "title"
             ],
             "title": "NoArchivedTaskMessage"
-        },
-        "Placeholders": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "username": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "username"
-            ],
-            "title": "Placeholders"
         }
     }
 }

@@ -43,9 +43,7 @@
   "username_available": "Username is available",
   "username_checking": "Checking username",
 
-  "placeholders": {
-    "username": "jane_doe"
-  },
+  "placeholder_username": "jane_doe",
 
   "personalization": "Personalization",
 

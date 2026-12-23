@@ -144,7 +144,7 @@ const UsernamePhase = () => {
           render={({ field, fieldState: state }) => (
             <MainInput
               label={t("common.username")}
-              placeholder={t("common.placeholders.username")}
+              placeholder={t("common.placeholder_username")}
               {...field}
               icon={isAvailable ? IconCheck : undefined}
               onChange={(e) => {
