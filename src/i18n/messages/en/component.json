@@ -32,5 +32,10 @@
   "TOTPDialog": {
     "title": "TOTP",
     "description": "Manage your Time-Based One-Time password"
+  },
+
+  "verifyTOTP": {
+    "title": "Verify TOTP",
+    "description": "Input the 6-digit code from your authenticator app"
   }
 }
