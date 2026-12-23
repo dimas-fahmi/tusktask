@@ -1,451 +1,451 @@
 {
-    "$schema": "http://json-schema.org/draft-06/schema#",
-    "$ref": "#/definitions/Common",
-    "definitions": {
-        "Common": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "$schema": {
-                    "type": "string"
-                },
-                "close": {
-                    "type": "string"
-                },
-                "back": {
-                    "type": "string"
-                },
-                "continue": {
-                    "type": "string"
-                },
-                "cancel": {
-                    "type": "string"
-                },
-                "archive": {
-                    "type": "string"
-                },
-                "archived": {
-                    "type": "string"
-                },
-                "delete": {
-                    "type": "string"
-                },
-                "new_task": {
-                    "type": "string"
-                },
-                "open": {
-                    "type": "string"
-                },
-                "save": {
-                    "type": "string"
-                },
-                "saving": {
-                    "type": "string"
-                },
-                "changes_saved": {
-                    "type": "string"
-                },
-                "settings": {
-                    "type": "string"
-                },
-                "project_icon": {
-                    "type": "string"
-                },
-                "customize_project_icon": {
-                    "type": "string"
-                },
-                "customize_project_configurations": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "email_address": {
-                    "type": "string"
-                },
-                "sign_in": {
-                    "type": "string"
-                },
-                "sign_out": {
-                    "type": "string"
-                },
-                "wait_a_moment": {
-                    "type": "string"
-                },
-                "selected": {
-                    "type": "string"
-                },
-                "color_theme": {
-                    "type": "string"
-                },
-                "default": {
-                    "type": "string"
-                },
-                "dark": {
-                    "type": "string"
-                },
-                "username": {
-                    "type": "string"
-                },
-                "username_taken": {
-                    "type": "string"
-                },
-                "username_available": {
-                    "type": "string"
-                },
-                "username_checking": {
-                    "type": "string"
-                },
-                "placeholder_username": {
-                    "type": "string"
-                },
-                "personalization": {
-                    "type": "string"
-                },
-                "accessibility": {
-                    "type": "string"
-                },
-                "display_language": {
-                    "type": "string"
-                },
-                "locales_en": {
-                    "type": "string"
-                },
-                "locales_id": {
-                    "type": "string"
-                },
-                "account": {
-                    "type": "string"
-                },
-                "notification_sound": {
-                    "type": "string"
-                },
-                "sound_effects": {
-                    "type": "string"
-                },
-                "continue_to_app": {
-                    "type": "string"
-                },
-                "become_a_sponsor": {
-                    "type": "string"
-                },
-                "account_settings": {
-                    "type": "string"
-                },
-                "quick_settings": {
-                    "type": "string"
-                },
-                "notifications": {
-                    "type": "string"
-                },
-                "my_points": {
-                    "type": "string"
-                },
-                "points_left": {
-                    "type": "string"
-                },
-                "view_layout_list": {
-                    "type": "string"
-                },
-                "view_layout_kanban": {
-                    "type": "string"
-                },
-                "open_sidebar": {
-                    "type": "string"
-                },
-                "close_sidebar": {
-                    "type": "string"
-                },
-                "search": {
-                    "type": "string"
-                },
-                "main": {
-                    "type": "string"
-                },
-                "dashboard": {
-                    "type": "string"
-                },
-                "today": {
-                    "type": "string"
-                },
-                "upcoming": {
-                    "type": "string"
-                },
-                "calendar": {
-                    "type": "string"
-                },
-                "projects": {
-                    "type": "string"
-                },
-                "project": {
-                    "type": "string"
-                },
-                "select_project": {
-                    "type": "string"
-                },
-                "select_category": {
-                    "type": "string"
-                },
-                "without_category": {
-                    "type": "string"
-                },
-                "no_category": {
-                    "type": "string"
-                },
-                "category": {
-                    "type": "string"
-                },
-                "categories": {
-                    "type": "string"
-                },
-                "more": {
-                    "type": "string"
-                },
-                "security": {
-                    "type": "string"
-                },
-                "support": {
-                    "type": "string"
-                },
-                "new_project": {
-                    "type": "string"
-                },
-                "my_projects": {
-                    "type": "string"
-                },
-                "no_projects_yet": {
-                    "type": "string"
-                },
-                "start_time": {
-                    "type": "string"
-                },
-                "deadline_time": {
-                    "type": "string"
-                },
-                "reminder": {
-                    "type": "string"
-                },
-                "untitled": {
-                    "type": "string"
-                },
-                "deadline_in_x": {
-                    "type": "string"
-                },
-                "new_category": {
-                    "type": "string"
-                },
-                "task_menu": {
-                    "type": "string"
-                },
-                "cross_out": {
-                    "type": "string"
-                },
-                "edit": {
-                    "type": "string"
-                },
-                "not_set": {
-                    "type": "string"
-                },
-                "priority": {
-                    "type": "string"
-                },
-                "tomorrow": {
-                    "type": "string"
-                },
-                "weekend": {
-                    "type": "string"
-                },
-                "next_week": {
-                    "type": "string"
-                },
-                "unset_date_time": {
-                    "type": "string"
-                },
-                "priority_urgent": {
-                    "type": "string"
-                },
-                "priority_high": {
-                    "type": "string"
-                },
-                "priority_medium": {
-                    "type": "string"
-                },
-                "priority_low": {
-                    "type": "string"
-                },
-                "priority_trivial": {
-                    "type": "string"
-                },
-                "urgent": {
-                    "type": "string"
-                },
-                "high": {
-                    "type": "string"
-                },
-                "medium": {
-                    "type": "string"
-                },
-                "low": {
-                    "type": "string"
-                },
-                "trivial": {
-                    "type": "string"
-                },
-                "project_name": {
-                    "type": "string"
-                },
-                "my_project": {
-                    "type": "string"
-                },
-                "no_desc": {
-                    "type": "string"
-                },
-                "task_name": {
-                    "type": "string"
-                },
-                "delete_my_avatar": {
-                    "type": "string"
-                },
-                "account_details": {
-                    "type": "string"
-                },
-                "signin_methods": {
-                    "type": "string"
-                },
-                "social_accounts": {
-                    "type": "string"
-                },
-                "passkey": {
-                    "type": "string"
-                },
-                "new_passkey": {
-                    "type": "string"
-                },
-                "continue_with_passkey": {
-                    "type": "string"
-                },
-                "link": {
-                    "type": "string"
-                },
-                "unlink": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "$schema",
-                "accessibility",
-                "account",
-                "account_details",
-                "account_settings",
-                "archive",
-                "archived",
-                "back",
-                "become_a_sponsor",
-                "calendar",
-                "cancel",
-                "categories",
-                "category",
-                "changes_saved",
-                "close",
-                "close_sidebar",
-                "color_theme",
-                "continue",
-                "continue_to_app",
-                "continue_with_passkey",
-                "cross_out",
-                "customize_project_configurations",
-                "customize_project_icon",
-                "dark",
-                "dashboard",
-                "deadline_in_x",
-                "deadline_time",
-                "default",
-                "delete",
-                "delete_my_avatar",
-                "description",
-                "display_language",
-                "edit",
-                "email_address",
-                "high",
-                "link",
-                "locales_en",
-                "locales_id",
-                "low",
-                "main",
-                "medium",
-                "more",
-                "my_points",
-                "my_project",
-                "my_projects",
-                "name",
-                "new_category",
-                "new_passkey",
-                "new_project",
-                "new_task",
-                "next_week",
-                "no_category",
-                "no_desc",
-                "no_projects_yet",
-                "not_set",
-                "notification_sound",
-                "notifications",
-                "open",
-                "open_sidebar",
-                "passkey",
-                "personalization",
-                "placeholder_username",
-                "points_left",
-                "priority",
-                "priority_high",
-                "priority_low",
-                "priority_medium",
-                "priority_trivial",
-                "priority_urgent",
-                "project",
-                "project_icon",
-                "project_name",
-                "projects",
-                "quick_settings",
-                "reminder",
-                "save",
-                "saving",
-                "search",
-                "security",
-                "select_category",
-                "select_project",
-                "selected",
-                "settings",
-                "sign_in",
-                "sign_out",
-                "signin_methods",
-                "social_accounts",
-                "sound_effects",
-                "start_time",
-                "support",
-                "task_menu",
-                "task_name",
-                "today",
-                "tomorrow",
-                "trivial",
-                "unlink",
-                "unset_date_time",
-                "untitled",
-                "upcoming",
-                "urgent",
-                "username",
-                "username_available",
-                "username_checking",
-                "username_taken",
-                "view_layout_kanban",
-                "view_layout_list",
-                "wait_a_moment",
-                "weekend",
-                "without_category"
-            ],
-            "title": "Common"
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$ref": "#/definitions/Common",
+  "definitions": {
+    "Common": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "close": {
+          "type": "string"
+        },
+        "back": {
+          "type": "string"
+        },
+        "continue": {
+          "type": "string"
+        },
+        "cancel": {
+          "type": "string"
+        },
+        "archive": {
+          "type": "string"
+        },
+        "archived": {
+          "type": "string"
+        },
+        "delete": {
+          "type": "string"
+        },
+        "new_task": {
+          "type": "string"
+        },
+        "open": {
+          "type": "string"
+        },
+        "save": {
+          "type": "string"
+        },
+        "saving": {
+          "type": "string"
+        },
+        "changes_saved": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "string"
+        },
+        "project_icon": {
+          "type": "string"
+        },
+        "customize_project_icon": {
+          "type": "string"
+        },
+        "customize_project_configurations": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "email_address": {
+          "type": "string"
+        },
+        "sign_in": {
+          "type": "string"
+        },
+        "sign_out": {
+          "type": "string"
+        },
+        "wait_a_moment": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "string"
+        },
+        "color_theme": {
+          "type": "string"
+        },
+        "default": {
+          "type": "string"
+        },
+        "dark": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "username_taken": {
+          "type": "string"
+        },
+        "username_available": {
+          "type": "string"
+        },
+        "username_checking": {
+          "type": "string"
+        },
+        "placeholder_username": {
+          "type": "string"
+        },
+        "personalization": {
+          "type": "string"
+        },
+        "accessibility": {
+          "type": "string"
+        },
+        "display_language": {
+          "type": "string"
+        },
+        "locales_en": {
+          "type": "string"
+        },
+        "locales_id": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "notification_sound": {
+          "type": "string"
+        },
+        "sound_effects": {
+          "type": "string"
+        },
+        "continue_to_app": {
+          "type": "string"
+        },
+        "become_a_sponsor": {
+          "type": "string"
+        },
+        "account_settings": {
+          "type": "string"
+        },
+        "quick_settings": {
+          "type": "string"
+        },
+        "notifications": {
+          "type": "string"
+        },
+        "my_points": {
+          "type": "string"
+        },
+        "points_left": {
+          "type": "string"
+        },
+        "view_layout_list": {
+          "type": "string"
+        },
+        "view_layout_kanban": {
+          "type": "string"
+        },
+        "open_sidebar": {
+          "type": "string"
+        },
+        "close_sidebar": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        },
+        "main": {
+          "type": "string"
+        },
+        "dashboard": {
+          "type": "string"
+        },
+        "today": {
+          "type": "string"
+        },
+        "upcoming": {
+          "type": "string"
+        },
+        "calendar": {
+          "type": "string"
+        },
+        "projects": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "select_project": {
+          "type": "string"
+        },
+        "select_category": {
+          "type": "string"
+        },
+        "without_category": {
+          "type": "string"
+        },
+        "no_category": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "string"
+        },
+        "more": {
+          "type": "string"
+        },
+        "security": {
+          "type": "string"
+        },
+        "support": {
+          "type": "string"
+        },
+        "new_project": {
+          "type": "string"
+        },
+        "my_projects": {
+          "type": "string"
+        },
+        "no_projects_yet": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "deadline_time": {
+          "type": "string"
+        },
+        "reminder": {
+          "type": "string"
+        },
+        "untitled": {
+          "type": "string"
+        },
+        "deadline_in_x": {
+          "type": "string"
+        },
+        "new_category": {
+          "type": "string"
+        },
+        "task_menu": {
+          "type": "string"
+        },
+        "cross_out": {
+          "type": "string"
+        },
+        "edit": {
+          "type": "string"
+        },
+        "not_set": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "tomorrow": {
+          "type": "string"
+        },
+        "weekend": {
+          "type": "string"
+        },
+        "next_week": {
+          "type": "string"
+        },
+        "unset_date_time": {
+          "type": "string"
+        },
+        "priority_urgent": {
+          "type": "string"
+        },
+        "priority_high": {
+          "type": "string"
+        },
+        "priority_medium": {
+          "type": "string"
+        },
+        "priority_low": {
+          "type": "string"
+        },
+        "priority_trivial": {
+          "type": "string"
+        },
+        "urgent": {
+          "type": "string"
+        },
+        "high": {
+          "type": "string"
+        },
+        "medium": {
+          "type": "string"
+        },
+        "low": {
+          "type": "string"
+        },
+        "trivial": {
+          "type": "string"
+        },
+        "project_name": {
+          "type": "string"
+        },
+        "my_project": {
+          "type": "string"
+        },
+        "no_desc": {
+          "type": "string"
+        },
+        "task_name": {
+          "type": "string"
+        },
+        "delete_my_avatar": {
+          "type": "string"
+        },
+        "account_details": {
+          "type": "string"
+        },
+        "signin_methods": {
+          "type": "string"
+        },
+        "social_accounts": {
+          "type": "string"
+        },
+        "passkey": {
+          "type": "string"
+        },
+        "new_passkey": {
+          "type": "string"
+        },
+        "continue_with_passkey": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "unlink": {
+          "type": "string"
         }
+      },
+      "required": [
+        "$schema",
+        "accessibility",
+        "account",
+        "account_details",
+        "account_settings",
+        "archive",
+        "archived",
+        "back",
+        "become_a_sponsor",
+        "calendar",
+        "cancel",
+        "categories",
+        "category",
+        "changes_saved",
+        "close",
+        "close_sidebar",
+        "color_theme",
+        "continue",
+        "continue_to_app",
+        "continue_with_passkey",
+        "cross_out",
+        "customize_project_configurations",
+        "customize_project_icon",
+        "dark",
+        "dashboard",
+        "deadline_in_x",
+        "deadline_time",
+        "default",
+        "delete",
+        "delete_my_avatar",
+        "description",
+        "display_language",
+        "edit",
+        "email_address",
+        "high",
+        "link",
+        "locales_en",
+        "locales_id",
+        "low",
+        "main",
+        "medium",
+        "more",
+        "my_points",
+        "my_project",
+        "my_projects",
+        "name",
+        "new_category",
+        "new_passkey",
+        "new_project",
+        "new_task",
+        "next_week",
+        "no_category",
+        "no_desc",
+        "no_projects_yet",
+        "not_set",
+        "notification_sound",
+        "notifications",
+        "open",
+        "open_sidebar",
+        "passkey",
+        "personalization",
+        "placeholder_username",
+        "points_left",
+        "priority",
+        "priority_high",
+        "priority_low",
+        "priority_medium",
+        "priority_trivial",
+        "priority_urgent",
+        "project",
+        "project_icon",
+        "project_name",
+        "projects",
+        "quick_settings",
+        "reminder",
+        "save",
+        "saving",
+        "search",
+        "security",
+        "select_category",
+        "select_project",
+        "selected",
+        "settings",
+        "sign_in",
+        "sign_out",
+        "signin_methods",
+        "social_accounts",
+        "sound_effects",
+        "start_time",
+        "support",
+        "task_menu",
+        "task_name",
+        "today",
+        "tomorrow",
+        "trivial",
+        "unlink",
+        "unset_date_time",
+        "untitled",
+        "upcoming",
+        "urgent",
+        "username",
+        "username_available",
+        "username_checking",
+        "username_taken",
+        "view_layout_kanban",
+        "view_layout_list",
+        "wait_a_moment",
+        "weekend",
+        "without_category"
+      ],
+      "title": "Common"
     }
+  }
 }

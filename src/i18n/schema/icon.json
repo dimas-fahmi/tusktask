@@ -1,223 +1,223 @@
 {
-    "$schema": "http://json-schema.org/draft-06/schema#",
-    "$ref": "#/definitions/Icon",
-    "definitions": {
-        "Icon": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "$schema": {
-                    "type": "string"
-                },
-                "apple": {
-                    "type": "string"
-                },
-                "discord": {
-                    "type": "string"
-                },
-                "facebook": {
-                    "type": "string"
-                },
-                "google": {
-                    "type": "string"
-                },
-                "briefcase": {
-                    "type": "string"
-                },
-                "folder": {
-                    "type": "string"
-                },
-                "mortarboard": {
-                    "type": "string"
-                },
-                "books": {
-                    "type": "string"
-                },
-                "bus": {
-                    "type": "string"
-                },
-                "car": {
-                    "type": "string"
-                },
-                "airplane": {
-                    "type": "string"
-                },
-                "pallete": {
-                    "type": "string"
-                },
-                "luggage": {
-                    "type": "string"
-                },
-                "beach": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "search": {
-                    "type": "string"
-                },
-                "thermostat": {
-                    "type": "string"
-                },
-                "mail": {
-                    "type": "string"
-                },
-                "house": {
-                    "type": "string"
-                },
-                "bucket": {
-                    "type": "string"
-                },
-                "shopping_bag": {
-                    "type": "string"
-                },
-                "shopping_cart": {
-                    "type": "string"
-                },
-                "file_invoice": {
-                    "type": "string"
-                },
-                "calendar": {
-                    "type": "string"
-                },
-                "clock": {
-                    "type": "string"
-                },
-                "user": {
-                    "type": "string"
-                },
-                "settings": {
-                    "type": "string"
-                },
-                "heart": {
-                    "type": "string"
-                },
-                "star": {
-                    "type": "string"
-                },
-                "bookmark": {
-                    "type": "string"
-                },
-                "bell": {
-                    "type": "string"
-                },
-                "camera": {
-                    "type": "string"
-                },
-                "phone": {
-                    "type": "string"
-                },
-                "map": {
-                    "type": "string"
-                },
-                "location": {
-                    "type": "string"
-                },
-                "music": {
-                    "type": "string"
-                },
-                "video": {
-                    "type": "string"
-                },
-                "microphone": {
-                    "type": "string"
-                },
-                "wallet": {
-                    "type": "string"
-                },
-                "credit_card": {
-                    "type": "string"
-                },
-                "gift": {
-                    "type": "string"
-                },
-                "lock": {
-                    "type": "string"
-                },
-                "trash": {
-                    "type": "string"
-                },
-                "plus": {
-                    "type": "string"
-                },
-                "x": {
-                    "type": "string"
-                },
-                "pencil": {
-                    "type": "string"
-                },
-                "dashboard": {
-                    "type": "string"
-                },
-                "calendar_event": {
-                    "type": "string"
-                },
-                "calendar_week": {
-                    "type": "string"
-                },
-                "help": {
-                    "type": "string"
-                },
-                "archive": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "$schema",
-                "airplane",
-                "apple",
-                "archive",
-                "beach",
-                "bell",
-                "bookmark",
-                "books",
-                "briefcase",
-                "bucket",
-                "bus",
-                "calendar",
-                "calendar_event",
-                "calendar_week",
-                "camera",
-                "car",
-                "clock",
-                "code",
-                "credit_card",
-                "dashboard",
-                "discord",
-                "facebook",
-                "file_invoice",
-                "folder",
-                "gift",
-                "google",
-                "heart",
-                "help",
-                "house",
-                "location",
-                "lock",
-                "luggage",
-                "mail",
-                "map",
-                "microphone",
-                "mortarboard",
-                "music",
-                "pallete",
-                "pencil",
-                "phone",
-                "plus",
-                "search",
-                "settings",
-                "shopping_bag",
-                "shopping_cart",
-                "star",
-                "thermostat",
-                "trash",
-                "user",
-                "video",
-                "wallet",
-                "x"
-            ],
-            "title": "Icon"
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$ref": "#/definitions/Icon",
+  "definitions": {
+    "Icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "apple": {
+          "type": "string"
+        },
+        "discord": {
+          "type": "string"
+        },
+        "facebook": {
+          "type": "string"
+        },
+        "google": {
+          "type": "string"
+        },
+        "briefcase": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "mortarboard": {
+          "type": "string"
+        },
+        "books": {
+          "type": "string"
+        },
+        "bus": {
+          "type": "string"
+        },
+        "car": {
+          "type": "string"
+        },
+        "airplane": {
+          "type": "string"
+        },
+        "pallete": {
+          "type": "string"
+        },
+        "luggage": {
+          "type": "string"
+        },
+        "beach": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        },
+        "thermostat": {
+          "type": "string"
+        },
+        "mail": {
+          "type": "string"
+        },
+        "house": {
+          "type": "string"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "shopping_bag": {
+          "type": "string"
+        },
+        "shopping_cart": {
+          "type": "string"
+        },
+        "file_invoice": {
+          "type": "string"
+        },
+        "calendar": {
+          "type": "string"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "string"
+        },
+        "heart": {
+          "type": "string"
+        },
+        "star": {
+          "type": "string"
+        },
+        "bookmark": {
+          "type": "string"
+        },
+        "bell": {
+          "type": "string"
+        },
+        "camera": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "map": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "music": {
+          "type": "string"
+        },
+        "video": {
+          "type": "string"
+        },
+        "microphone": {
+          "type": "string"
+        },
+        "wallet": {
+          "type": "string"
+        },
+        "credit_card": {
+          "type": "string"
+        },
+        "gift": {
+          "type": "string"
+        },
+        "lock": {
+          "type": "string"
+        },
+        "trash": {
+          "type": "string"
+        },
+        "plus": {
+          "type": "string"
+        },
+        "x": {
+          "type": "string"
+        },
+        "pencil": {
+          "type": "string"
+        },
+        "dashboard": {
+          "type": "string"
+        },
+        "calendar_event": {
+          "type": "string"
+        },
+        "calendar_week": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "archive": {
+          "type": "string"
         }
+      },
+      "required": [
+        "$schema",
+        "airplane",
+        "apple",
+        "archive",
+        "beach",
+        "bell",
+        "bookmark",
+        "books",
+        "briefcase",
+        "bucket",
+        "bus",
+        "calendar",
+        "calendar_event",
+        "calendar_week",
+        "camera",
+        "car",
+        "clock",
+        "code",
+        "credit_card",
+        "dashboard",
+        "discord",
+        "facebook",
+        "file_invoice",
+        "folder",
+        "gift",
+        "google",
+        "heart",
+        "help",
+        "house",
+        "location",
+        "lock",
+        "luggage",
+        "mail",
+        "map",
+        "microphone",
+        "mortarboard",
+        "music",
+        "pallete",
+        "pencil",
+        "phone",
+        "plus",
+        "search",
+        "settings",
+        "shopping_bag",
+        "shopping_cart",
+        "star",
+        "thermostat",
+        "trash",
+        "user",
+        "video",
+        "wallet",
+        "x"
+      ],
+      "title": "Icon"
     }
+  }
 }

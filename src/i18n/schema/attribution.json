@@ -1,56 +1,52 @@
 {
-    "$schema": "http://json-schema.org/draft-06/schema#",
-    "$ref": "#/definitions/Attribution",
-    "definitions": {
-        "Attribution": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "$schema": {
-                    "type": "string"
-                },
-                "social_media": {
-                    "$ref": "#/definitions/Advertisement"
-                },
-                "search_engine": {
-                    "$ref": "#/definitions/Advertisement"
-                },
-                "advertisement": {
-                    "$ref": "#/definitions/Advertisement"
-                },
-                "word_of_mouth": {
-                    "$ref": "#/definitions/Advertisement"
-                }
-            },
-            "required": [
-                "$schema",
-                "advertisement",
-                "search_engine",
-                "social_media",
-                "word_of_mouth"
-            ],
-            "title": "Attribution"
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$ref": "#/definitions/Attribution",
+  "definitions": {
+    "Attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
         },
-        "Advertisement": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "title": {
-                    "type": "string"
-                },
-                "desc": {
-                    "type": "string"
-                },
-                "ps": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "desc",
-                "ps",
-                "title"
-            ],
-            "title": "Advertisement"
+        "social_media": {
+          "$ref": "#/definitions/Advertisement"
+        },
+        "search_engine": {
+          "$ref": "#/definitions/Advertisement"
+        },
+        "advertisement": {
+          "$ref": "#/definitions/Advertisement"
+        },
+        "word_of_mouth": {
+          "$ref": "#/definitions/Advertisement"
         }
+      },
+      "required": [
+        "$schema",
+        "advertisement",
+        "search_engine",
+        "social_media",
+        "word_of_mouth"
+      ],
+      "title": "Attribution"
+    },
+    "Advertisement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "ps": {
+          "type": "string"
+        }
+      },
+      "required": ["desc", "ps", "title"],
+      "title": "Advertisement"
     }
+  }
 }
