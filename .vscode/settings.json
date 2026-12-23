@@ -8,7 +8,7 @@
     "commands": [
       {
         "match": "src[\\\\/]i18n[\\\\/]messages[\\\\/]en[\\\\/].*\\.json$",
-        "cmd": "cd \"${workspaceFolder}\" && node src/scripts/gen-i18n-schema.mjs \"${file}\""
+        "cmd": "cd \"${workspaceFolder}\" && node scripts/gen-i18n-schema.mjs \"${file}\""
       }
     ]
   }
