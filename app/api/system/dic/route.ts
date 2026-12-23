@@ -3,7 +3,10 @@ import { del, list } from "@vercel/blob";
 import { type NextRequest, NextResponse } from "next/server";
 import { prettifyError, z } from "zod";
 import { getEnv } from "@/src/app/env";
+import { isErrorWithMsg } from "@/src/app/error";
+import { ApiError } from "@/src/app/error/apiError";
 import { nidb } from "@/src/db";
+import { etm, protoValidator } from "@/src/i18n/errorTranslation/init";
 import { tgm_bot_alert } from "@/src/lib/tgm/bots/template/alert";
 import { formatUTC } from "@/src/utils/date";
 import {
@@ -49,16 +52,7 @@ async function cleanup(req: NextRequest) {
       inlineKeyboard,
     });
 
-    return NextResponse.json(
-      {
-        error: true,
-        message: "Missing or invalid api_key",
-        summary: null,
-      },
-      {
-        status: 401,
-      },
-    );
+    throw new ApiError(etm.unauthorized.construct(), 401);
   }
 
   const _body = await req.json();
@@ -88,16 +82,8 @@ Zod Said: ${prettifyError(bodyCheckError)}`,
       }),
       inlineKeyboard,
     });
-    return NextResponse.json(
-      {
-        error: true,
-        message: prettifyError(bodyCheckError),
-        summary: null,
-      },
-      {
-        status: 400,
-      },
-    );
+
+    throw new ApiError(etm.bad_request.construct(), 400);
   }
 
   const gracePeriod = body?.gracePeriod ?? 2;
@@ -216,16 +202,7 @@ This cleanup job ended with a fatal error, deletion failed. Found ${deletionPool
       inlineKeyboard,
     });
 
-    return NextResponse.json(
-      {
-        error: true,
-        message: "Unknown error when deleting image(s) from storage",
-        summary,
-      },
-      {
-        status: 500,
-      },
-    );
+    throw new ApiError(etm.unknown_error.construct(), 500);
   }
 
   await sendTGM({
@@ -266,7 +243,35 @@ export async function POST(req: NextRequest) {
   return await Sentry.withMonitor(
     OPERATION_SLUG,
     async () => {
-      return await cleanup(req);
+      Sentry.captureCheckIn({
+        monitorSlug: OPERATION_SLUG,
+        status: "in_progress",
+      });
+
+      let response: NextResponse<{
+        error: boolean;
+        message: string;
+        summary: Summary | null;
+      }>;
+
+      try {
+        response = await cleanup(req);
+      } catch (error) {
+        Sentry.captureCheckIn({
+          monitorSlug: OPERATION_SLUG,
+          status: "error",
+        });
+
+        return NextResponse.json({
+          error: true,
+          message:
+            isErrorWithMsg(error) && protoValidator(error?.message)
+              ? error?.message
+              : etm.unknown_error.construct(),
+        });
+      }
+
+      return response;
     },
     {
       schedule: {
@@ -274,6 +279,8 @@ export async function POST(req: NextRequest) {
         value: "0 0 * * *",
       },
       timezone: "Asia/Jakarta",
+      checkinMargin: 10,
+      maxRuntime: 2,
     },
   );
 }
