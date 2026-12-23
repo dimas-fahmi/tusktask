@@ -82,8 +82,8 @@ const NamePhase = () => {
       })}
     >
       <AuthHeader
-        title={t(`registrationStep.${CURRENT}.title`)}
-        desc={t(`registrationStep.${CURRENT}.desc`)}
+        title={t(`registrationStep.name.title`)}
+        desc={t(`registrationStep.name.desc`)}
       />
 
       <div className="flex-1">

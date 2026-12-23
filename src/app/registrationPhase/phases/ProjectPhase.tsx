@@ -81,8 +81,8 @@ const ProjectPhase = () => {
       })}
     >
       <AuthHeader
-        title={t(`registrationStep.${CURRENT}.title`)}
-        desc={t(`registrationStep.${CURRENT}.desc`)}
+        title={t(`registrationStep.project.title`)}
+        desc={t(`registrationStep.project.desc`)}
       />
 
       <div>

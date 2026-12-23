@@ -64,8 +64,8 @@ const ConfirmationPhase = () => {
   return (
     <div className="flex flex-col gap-4 flex-1">
       <AuthHeader
-        title={t(`registrationStep.${CURRENT}.title`)}
-        desc={t(`registrationStep.${CURRENT}.desc`)}
+        title={t(`registrationStep.confirmation.title`)}
+        desc={t(`registrationStep.confirmation.desc`)}
       />
 
       <QuickSettingsBody hideAccountSettings />
