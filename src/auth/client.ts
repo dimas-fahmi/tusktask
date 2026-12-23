@@ -20,6 +20,8 @@ export const authClient = createAuthClient({
     passkeyClient(),
 
     // TWO FACTOR
-    twoFactorClient(),
+    twoFactorClient({
+      twoFactorPage: "/two-factor",
+    }),
   ],
 });

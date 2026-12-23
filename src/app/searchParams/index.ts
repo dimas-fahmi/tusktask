@@ -59,4 +59,13 @@ export const SEARCH_PARAMS = {
       },
     },
   },
+
+  twofa: {
+    required: {
+      key: "twofa_req",
+      construct() {
+        return `${this.key}=1`;
+      },
+    },
+  },
 } as const;

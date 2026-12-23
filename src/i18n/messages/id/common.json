@@ -187,13 +187,6 @@
   },
 
   "passkey": "Passkey",
-  "passkey_desc": "Passkey adalah metode autentikasi bebas kata sandi. Fitur ini menggunakan sidik jari, pengenalan wajah, atau PIN perangkat kamu untuk memverifikasi identitas. Passkey lebih aman dibandingkan kata sandi konvensional karena tidak mudah untuk dicuri, ditebak, atau digunakan kembali oleh peretas.",
-
-  "authenticator": "Autentikator",
-  "authenticator_desc": "Autentikator bekerja dengan merotasi kode 6 digit yang terus berganti. Meskipun seseorang mencuri kata sandi atau meretas nomor telepon Anda, mereka tetap memerlukan kode autentikator untuk dapat mengakses akun kamu. ",
-
-  "two_factor_auth": "Autentikasi Dua Faktor",
-  "two_factor_auth_desc": "Autentikasi dua faktor menambahkan pemeriksaan ekstra setelah proses autentikasi awal Anda—seperti penggunaan *passkey*. Setelah autentikasi *passkey* selesai, langkah verifikasi tambahan, misalnya melalui aplikasi autentikator atau kode OTP, akan diperlukan. Jika salah satu metode masuk Anda dicuri atau disusupi, lapisan autentikasi kedua ini akan mencegah peretas mengakses akun Anda.",
 
   "new_passkey": "Passkey Baru",
 
@@ -202,16 +195,5 @@
   "link": "Hubungkan",
   "unlink": "Putuskan",
 
-  "my_authenticator": "Autentikator Saya",
-
-  "i_saved_the_code": "Sudah Saya Simpan",
-
-  "verify": "Verifikasi",
-
-  "two_factor_enabled": "Anda telah memverifikasi kode TOTP Anda; aplikasi autentikator kini aktif dan dapat digunakan sebagai metode masuk autentikasi dua faktor.",
-
-  "two-factor-disabled": "Pindai atau masukkan kode rahasia di atas ke dalam aplikasi autentikator Anda, lalu verifikasi kodenya.",
-
-  "totp_code_help": "Kamu bisa menemukan kode TOTP tersebut di aplikasi autentikator kamu",
-  "verified": "Diverifikasi"
+  "verify": "Verifikasi"
 }
