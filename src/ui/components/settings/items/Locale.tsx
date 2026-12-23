@@ -40,7 +40,7 @@ const LocaleSettingItem = () => {
           }}
         >
           <SelectTrigger className={"text-xs min-w-24"} size="sm">
-            <SelectValue>{t(`common.locales.${current}`)}</SelectValue>
+            <SelectValue>{getLocale(current)}</SelectValue>
           </SelectTrigger>
 
           <SelectContent>
