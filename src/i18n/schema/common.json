@@ -300,9 +300,6 @@
                 "my_project": {
                     "type": "string"
                 },
-                "learn_more": {
-                    "type": "string"
-                },
                 "no_desc": {
                     "type": "string"
                 },
@@ -318,11 +315,11 @@
                 "account_details": {
                     "type": "string"
                 },
-                "signin_method": {
-                    "$ref": "#/definitions/SigninMethod"
+                "signin_methods": {
+                    "type": "string"
                 },
-                "social_account": {
-                    "$ref": "#/definitions/SigninMethod"
+                "social_accounts": {
+                    "type": "string"
                 },
                 "passkey": {
                     "type": "string"
@@ -376,7 +373,6 @@
                 "edit",
                 "email_address",
                 "high",
-                "learn_more",
                 "link",
                 "locales_en",
                 "locales_id",
@@ -428,8 +424,8 @@
                 "settings",
                 "sign_in",
                 "sign_out",
-                "signin_method",
-                "social_account",
+                "signin_methods",
+                "social_accounts",
                 "sound_effects",
                 "start_time",
                 "support",
@@ -484,23 +480,6 @@
                 "username"
             ],
             "title": "Placeholders"
-        },
-        "SigninMethod": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "singular": {
-                    "type": "string"
-                },
-                "plural": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "plural",
-                "singular"
-            ],
-            "title": "SigninMethod"
         }
     }
 }

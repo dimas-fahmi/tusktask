@@ -15,7 +15,7 @@ const ConnectedAccountsSetting = ({
   const [isPending, setIsPending] = useState(false);
 
   return (
-    <Setting title={!hideTitle ? t("common.social_account.plural") : undefined}>
+    <Setting title={!hideTitle ? t("common.social_accounts") : undefined}>
       {SOCIAL_PROVIDER_ENTRIES.map(([key, item]) => (
         <SocialAccount
           key={key}

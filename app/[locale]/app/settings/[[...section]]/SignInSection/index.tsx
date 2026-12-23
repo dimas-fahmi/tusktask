@@ -9,7 +9,7 @@ const SignInSection = ({ id }: { id: string }) => {
   const t = useTranslations();
 
   return (
-    <Dropdown_A id={id} title={t("common.signin_method.plural")}>
+    <Dropdown_A id={id} title={t("common.signin_methods")}>
       <div className="p-2 space-y-4">
         <ConnectedAccountsSetting hideTitle />
         <PasskeySettings />
