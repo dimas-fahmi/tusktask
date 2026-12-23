@@ -204,5 +204,7 @@
 
   "my_authenticator": "My authenticator",
 
-  "i_saved_the_code": "I saved the code"
+  "i_saved_the_code": "I saved the code",
+
+  "verify": "Verify"
 }
