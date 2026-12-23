@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cache, Suspense } from "react";
 import { getEnv } from "@/src/app/env";
-import { isErrorObjectWithMessage } from "@/src/app/error";
+import { isErrorWithMsg } from "@/src/app/error";
 import route from "@/src/app/route";
 import { SEARCH_PARAMS } from "@/src/app/searchParams";
 import { etm, protoValidator } from "@/src/i18n/errorTranslation/init";
@@ -31,7 +31,7 @@ const getProjectById = cache(async (id: string) => {
     });
 
   if (error && !data) {
-    const isTranslateable = isErrorObjectWithMessage(error)
+    const isTranslateable = isErrorWithMsg(error)
       ? protoValidator(error.message)
       : false;
 
@@ -39,7 +39,7 @@ const getProjectById = cache(async (id: string) => {
 
     url.searchParams.append(
       SEARCH_PARAMS.toast.err.key,
-      isTranslateable && isErrorObjectWithMessage(error)
+      isTranslateable && isErrorWithMsg(error)
         ? error.message
         : etm.project_not_found.construct(),
     );
