@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/rank.json",
   "newborn": {
     "title": "Bayi",
     "description": "Baru bikin akun doang. Belum ngapa-ngapain tapi merasa udah produktif."

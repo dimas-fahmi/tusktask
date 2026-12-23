@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/error.json",
   "generic": "Terjadi kesalahan",
 
   "string_invalid": "Harap masukkan nilai yang valid",

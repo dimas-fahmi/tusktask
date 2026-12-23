@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/page.json",
   "sign_in": {
     "title": "Selamat bergabung, Kapten!",
     "desc": "Mari kita selesaikan semuanya."

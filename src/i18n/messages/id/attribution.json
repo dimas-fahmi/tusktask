@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/attribution.json",
   "social_media": {
     "title": "Media Sosial",
     "desc": "Anda mengetahui kami melalui platform media sosial seperti Facebook dan Instagram",

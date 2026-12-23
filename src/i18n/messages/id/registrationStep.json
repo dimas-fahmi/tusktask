@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/registrationStep.json",
   "attribution": {
     "title": "Mari Siapkan Profilmu",
     "desc": "Pertama-tama, dari mana kamu tahu tentang kami?"

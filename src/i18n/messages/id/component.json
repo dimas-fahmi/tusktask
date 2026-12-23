@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/component.json",
   "SocialSignInButton": {
     "label": "Lanjutkan dengan {provider}"
   },
