@@ -2,8 +2,8 @@
 
 import { IconLoader } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { authClient } from "@/src/auth/client";
 import { SOCIAL_PROVIDERS, type SocialProviderName } from "@/src/auth/social";
+import { useAuth } from "@/src/hooks/useAuth";
 import { Button, type ButtonProps } from "../../shadcn/components/ui/button";
 import { cn } from "../../shadcn/lib/utils";
 
@@ -23,6 +23,7 @@ const SocialSignInButton = ({
 }: SocialSignInButtonProps) => {
   const t = useTranslations();
   const data = SOCIAL_PROVIDERS[provider];
+  const { socialSignin } = useAuth();
 
   return (
     <Button
@@ -37,14 +38,13 @@ const SocialSignInButton = ({
 
         setPending?.(provider);
 
-        authClient.signIn.social({
-          provider,
-          fetchOptions: {
+        socialSignin(provider, {
+          callbackUrl: "/app/?just_signin=true",
+          requestCallbacks: {
             onError: () => {
               setPending?.(null);
             },
           },
-          callbackURL: "/app/?just_signin=true",
         });
       }}
     >
