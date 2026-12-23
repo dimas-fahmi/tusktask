@@ -28,30 +28,8 @@
     "desc": "Tidak bisa memutuskan akun tersebut. Itu adalah metode masuk kamu satu-satunya."
   },
 
-  "setup_passkey_for_totp": {
-    "title": "Passkey Dibutuhkan",
-    "desc": "Kamu harus menyiapkan passkey terlebih dahulu"
-  },
-
-  "backup_code_alert": {
-    "title": "Kode Cadangan",
-    "desc": "Ini adalah kode cadangan Anda; simpanlah dengan aman. Jika Anda kehilangan akses ke alat autentikasi Anda, ini adalah satu-satunya cara untuk memulihkan akun Anda."
-  },
-
-  "passkey_verification_required": {
-    "title": "Verifikasi Gagal",
-    "desc": "Tidak dapat melanjutkan, silahkan gunakan passkey yang benar"
-  },
-
-  "totp_verification_failed": {
-    "title": "Verifikasi Gagal",
-    "desc": "Gagal untuk memverifikasi kode TOTP kamu"
-  },
-
-  "totp_verification_success": {
-    "title": "Verifikasi Berhasil",
-    "desc": "Kode 6-digit TOTP kamu berhasil diverifikasi"
-  },
-
-  "invalid_totp_code": "Kode 6-digit yang kamu masukan salah"
+  "no_archived_task_message": {
+    "title": "No Tasks Archived",
+    "desc": "Well done, no tasks are archived."
+  }
 }
