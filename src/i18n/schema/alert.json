@@ -32,6 +32,9 @@
                 },
                 "cant_unlink_last_account": {
                     "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "no_archived_task_message": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
                 }
             },
             "required": [
@@ -41,6 +44,7 @@
                 "finish_registration_first",
                 "item_deleted",
                 "new_account_notice",
+                "no_archived_task_message",
                 "project_deletion_confirmation",
                 "tos_pp_consent_notice",
                 "type_x_to_confirm"

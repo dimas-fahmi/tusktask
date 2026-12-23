@@ -26,5 +26,10 @@
   "cant_unlink_last_account": {
     "title": "Can't Unlink Your Last Account",
     "desc": "If we unlink that, you won't be able to login later."
+  },
+
+  "no_archived_task_message": {
+    "title": "No Tasks Archived",
+    "desc": "Well done, no tasks are archived."
   }
 }

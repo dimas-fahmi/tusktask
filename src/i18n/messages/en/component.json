@@ -23,20 +23,5 @@
     "default_label": "Select Date & Time",
     "placeholder": "Tomorrow or in 2 days at 4pm",
     "describer": "Describe when or select your date manually"
-  },
-
-  "UpdateTaskDialog": {
-    "title": "Edit Task",
-    "desc": "Edit task information"
-  },
-
-  "TOTPDialog": {
-    "title": "TOTP",
-    "description": "Manage your Time-Based One-Time password"
-  },
-
-  "verifyTOTP": {
-    "title": "Verify TOTP",
-    "description": "Input the 6-digit code from your authenticator app"
   }
 }

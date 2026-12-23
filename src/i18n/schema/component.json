@@ -23,15 +23,6 @@
                 },
                 "NLDatePicker": {
                     "$ref": "#/definitions/NLDatePicker"
-                },
-                "UpdateTaskDialog": {
-                    "$ref": "#/definitions/Dialog"
-                },
-                "TOTPDialog": {
-                    "$ref": "#/definitions/TotpDialog"
-                },
-                "verifyTOTP": {
-                    "$ref": "#/definitions/TotpDialog"
                 }
             },
             "required": [
@@ -40,10 +31,7 @@
                 "NewTaskDialog",
                 "QuickSettingsDialog",
                 "RankDialog",
-                "SocialSignInButton",
-                "TOTPDialog",
-                "UpdateTaskDialog",
-                "verifyTOTP"
+                "SocialSignInButton"
             ],
             "title": "Component"
         },
@@ -97,23 +85,6 @@
                 "label"
             ],
             "title": "SocialSignInButton"
-        },
-        "TotpDialog": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "title": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "description",
-                "title"
-            ],
-            "title": "TotpDialog"
         }
     }
 }

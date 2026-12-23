@@ -135,11 +135,6 @@
 
   "no_desc": "No description",
 
-  "no_archived_task_message": {
-    "title": "No Tasks Archived",
-    "desc": "Well done, no tasks are archived."
-  },
-
   "task_name": "Task Name",
 
   "delete_my_avatar": "Delete My Avatar",

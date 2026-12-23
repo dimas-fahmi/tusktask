@@ -303,9 +303,6 @@
                 "no_desc": {
                     "type": "string"
                 },
-                "no_archived_task_message": {
-                    "$ref": "#/definitions/NoArchivedTaskMessage"
-                },
                 "task_name": {
                     "type": "string"
                 },
@@ -389,7 +386,6 @@
                 "new_project",
                 "new_task",
                 "next_week",
-                "no_archived_task_message",
                 "no_category",
                 "no_desc",
                 "no_projects_yet",
@@ -450,23 +446,6 @@
                 "without_category"
             ],
             "title": "Common"
-        },
-        "NoArchivedTaskMessage": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "title": {
-                    "type": "string"
-                },
-                "desc": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "desc",
-                "title"
-            ],
-            "title": "NoArchivedTaskMessage"
         }
     }
 }

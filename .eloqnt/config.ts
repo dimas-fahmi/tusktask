@@ -16,6 +16,12 @@ export default defineConfig({
           "orphan-message": "off",
         },
       },
+      {
+        keys: "error.*",
+        rules: {
+          "orphan-message": "off",
+        },
+      },
     ],
   },
 });

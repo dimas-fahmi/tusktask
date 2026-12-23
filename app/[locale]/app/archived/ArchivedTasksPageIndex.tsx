@@ -37,11 +37,9 @@ const ArchivedTasksPageIndex = () => {
               <IconRenderer iconName={"archive"} />
             </EmptyMedia>
 
-            <EmptyTitle>
-              {t("common.no_archived_task_message.title")}
-            </EmptyTitle>
+            <EmptyTitle>{t("alert.no_archived_task_message.title")}</EmptyTitle>
             <EmptyDescription>
-              {t("common.no_archived_task_message.desc")}
+              {t("alert.no_archived_task_message.desc")}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
