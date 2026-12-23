@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/error.json",
   "generic": "Something went wrong",
 
   "string_invalid": "Please enter a valid value",

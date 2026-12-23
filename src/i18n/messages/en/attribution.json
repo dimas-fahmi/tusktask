@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/attribution.json",
   "social_media": {
     "title": "Social Media",
     "desc": "You discovered us through social media platforms like Facebook and Instagram",

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/common.json",
   "close": "Close",
   "back": "Back",
   "continue": "Continue",

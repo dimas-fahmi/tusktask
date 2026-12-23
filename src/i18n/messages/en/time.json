@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/time.json",
   "months": {
     "january": "January",
     "february": "February",

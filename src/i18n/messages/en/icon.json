@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/icon.json",
   "apple": "Apple",
   "discord": "Discord",
   "facebook": "Facebook",

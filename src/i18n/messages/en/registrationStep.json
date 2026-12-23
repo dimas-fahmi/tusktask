@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/registrationStep.json",
   "attribution": {
     "title": "Let's Setup Your Profile",
     "desc": "First, how did you hear about us?"

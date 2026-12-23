@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/rank.json",
   "newborn": {
     "title": "Newborn",
     "description": "You created an account. That's it. That's your accomplishment for today."
