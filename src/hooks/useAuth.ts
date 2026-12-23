@@ -20,7 +20,10 @@ export type SignInConfigs = {
   requestCallbacks?: RequestCallbacks;
 };
 
-export type SignOutConfigs = Omit<SignInConfigs, "errorCallbackUrl"> & {
+export type SignOutConfigs = Omit<
+  SignInConfigs,
+  "errorCallbackUrl" | "callbackUrl"
+> & {
   redirectNow?: string;
 };
 
@@ -61,7 +64,6 @@ export const useAuth = () => {
   const signOut = useCallback(
     async (configs?: SignOutConfigs) => {
       const response = await authClient.signOut({
-        callbackURL: configs?.callbackUrl,
         fetchOptions: {
           ...(configs?.requestCallbacks ?? {}),
         },
