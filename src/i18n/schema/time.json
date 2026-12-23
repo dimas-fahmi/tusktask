@@ -1,0 +1,121 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Time",
+    "definitions": {
+        "Time": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "months": {
+                    "$ref": "#/definitions/Months"
+                },
+                "days": {
+                    "$ref": "#/definitions/Days"
+                }
+            },
+            "required": [
+                "$schema",
+                "days",
+                "months"
+            ],
+            "title": "Time"
+        },
+        "Days": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "monday": {
+                    "type": "string"
+                },
+                "tuesday": {
+                    "type": "string"
+                },
+                "wednesday": {
+                    "type": "string"
+                },
+                "thursday": {
+                    "type": "string"
+                },
+                "friday": {
+                    "type": "string"
+                },
+                "saturday": {
+                    "type": "string"
+                },
+                "sunday": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "friday",
+                "monday",
+                "saturday",
+                "sunday",
+                "thursday",
+                "tuesday",
+                "wednesday"
+            ],
+            "title": "Days"
+        },
+        "Months": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "january": {
+                    "type": "string"
+                },
+                "february": {
+                    "type": "string"
+                },
+                "march": {
+                    "type": "string"
+                },
+                "april": {
+                    "type": "string"
+                },
+                "may": {
+                    "type": "string"
+                },
+                "june": {
+                    "type": "string"
+                },
+                "july": {
+                    "type": "string"
+                },
+                "august": {
+                    "type": "string"
+                },
+                "september": {
+                    "type": "string"
+                },
+                "october": {
+                    "type": "string"
+                },
+                "november": {
+                    "type": "string"
+                },
+                "december": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "april",
+                "august",
+                "december",
+                "february",
+                "january",
+                "july",
+                "june",
+                "march",
+                "may",
+                "november",
+                "october",
+                "september"
+            ],
+            "title": "Months"
+        }
+    }
+}

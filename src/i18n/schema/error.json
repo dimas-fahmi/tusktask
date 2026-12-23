@@ -1,0 +1,171 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Error",
+    "definitions": {
+        "Error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "generic": {
+                    "type": "string"
+                },
+                "string_invalid": {
+                    "type": "string"
+                },
+                "string_min": {
+                    "type": "string"
+                },
+                "string_max": {
+                    "type": "string"
+                },
+                "object_invalid": {
+                    "type": "string"
+                },
+                "file_too_large": {
+                    "type": "string"
+                },
+                "file_format_unsupported": {
+                    "type": "string"
+                },
+                "session_undefined": {
+                    "type": "string"
+                },
+                "session_invalid": {
+                    "type": "string"
+                },
+                "unknown_error": {
+                    "type": "string"
+                },
+                "invalid_attribution_channel": {
+                    "type": "string"
+                },
+                "username_min_rule": {
+                    "type": "string"
+                },
+                "username_max_rule": {
+                    "type": "string"
+                },
+                "username_start_rule": {
+                    "type": "string"
+                },
+                "username_char_rule": {
+                    "type": "string"
+                },
+                "username_end_rule": {
+                    "type": "string"
+                },
+                "username_spec_char_rule": {
+                    "type": "string"
+                },
+                "invalid_parameter": {
+                    "type": "string"
+                },
+                "missing_parameter": {
+                    "type": "string"
+                },
+                "file_unable_to_read": {
+                    "type": "string"
+                },
+                "file_unable_to_process": {
+                    "type": "string"
+                },
+                "no_canvas_context": {
+                    "type": "string"
+                },
+                "not_found": {
+                    "type": "string"
+                },
+                "unauthorized": {
+                    "type": "string"
+                },
+                "invalid_date": {
+                    "type": "string"
+                },
+                "start_time_before_now": {
+                    "type": "string"
+                },
+                "reminder_time_before_now": {
+                    "type": "string"
+                },
+                "deadline_time_before_now": {
+                    "type": "string"
+                },
+                "reminder_before_start_deadline": {
+                    "type": "string"
+                },
+                "start_before_deadline": {
+                    "type": "string"
+                },
+                "project_not_found": {
+                    "type": "string"
+                },
+                "number_invalid": {
+                    "type": "string"
+                },
+                "number_min": {
+                    "type": "string"
+                },
+                "number_max": {
+                    "type": "string"
+                },
+                "number_min_max": {
+                    "type": "string"
+                },
+                "resource_not_found": {
+                    "type": "string"
+                },
+                "passkey_invalid": {
+                    "type": "string"
+                },
+                "bad_request": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "$schema",
+                "bad_request",
+                "deadline_time_before_now",
+                "file_format_unsupported",
+                "file_too_large",
+                "file_unable_to_process",
+                "file_unable_to_read",
+                "generic",
+                "invalid_attribution_channel",
+                "invalid_date",
+                "invalid_parameter",
+                "missing_parameter",
+                "no_canvas_context",
+                "not_found",
+                "number_invalid",
+                "number_max",
+                "number_min",
+                "number_min_max",
+                "object_invalid",
+                "passkey_invalid",
+                "project_not_found",
+                "reminder_before_start_deadline",
+                "reminder_time_before_now",
+                "resource_not_found",
+                "session_invalid",
+                "session_undefined",
+                "start_before_deadline",
+                "start_time_before_now",
+                "string_invalid",
+                "string_max",
+                "string_min",
+                "unauthorized",
+                "unknown_error",
+                "username_char_rule",
+                "username_end_rule",
+                "username_max_rule",
+                "username_min_rule",
+                "username_spec_char_rule",
+                "username_start_rule"
+            ],
+            "title": "Error"
+        }
+    }
+}

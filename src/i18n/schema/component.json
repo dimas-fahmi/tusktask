@@ -1,0 +1,119 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Component",
+    "definitions": {
+        "Component": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "SocialSignInButton": {
+                    "$ref": "#/definitions/SocialSignInButton"
+                },
+                "QuickSettingsDialog": {
+                    "$ref": "#/definitions/Dialog"
+                },
+                "RankDialog": {
+                    "$ref": "#/definitions/Dialog"
+                },
+                "NewTaskDialog": {
+                    "$ref": "#/definitions/Dialog"
+                },
+                "NLDatePicker": {
+                    "$ref": "#/definitions/NLDatePicker"
+                },
+                "UpdateTaskDialog": {
+                    "$ref": "#/definitions/Dialog"
+                },
+                "TOTPDialog": {
+                    "$ref": "#/definitions/TotpDialog"
+                },
+                "verifyTOTP": {
+                    "$ref": "#/definitions/TotpDialog"
+                }
+            },
+            "required": [
+                "$schema",
+                "NLDatePicker",
+                "NewTaskDialog",
+                "QuickSettingsDialog",
+                "RankDialog",
+                "SocialSignInButton",
+                "TOTPDialog",
+                "UpdateTaskDialog",
+                "verifyTOTP"
+            ],
+            "title": "Component"
+        },
+        "NLDatePicker": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "default_label": {
+                    "type": "string"
+                },
+                "placeholder": {
+                    "type": "string"
+                },
+                "describer": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "default_label",
+                "describer",
+                "placeholder"
+            ],
+            "title": "NLDatePicker"
+        },
+        "Dialog": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "desc",
+                "title"
+            ],
+            "title": "Dialog"
+        },
+        "SocialSignInButton": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "label": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "label"
+            ],
+            "title": "SocialSignInButton"
+        },
+        "TotpDialog": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "description",
+                "title"
+            ],
+            "title": "TotpDialog"
+        }
+    }
+}

@@ -1,0 +1,92 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Alert",
+    "definitions": {
+        "Alert": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "tos_pp_consent_notice": {
+                    "type": "string"
+                },
+                "new_account_notice": {
+                    "type": "string"
+                },
+                "finish_registration_first": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "project_deletion_confirmation": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "type_x_to_confirm": {
+                    "type": "string"
+                },
+                "item_deleted": {
+                    "type": "string"
+                },
+                "avatar_deletion_confirmation": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "cant_unlink_last_account": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "setup_passkey_for_totp": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "backup_code_alert": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "passkey_verification_required": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "totp_verification_failed": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "totp_verification_success": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "invalid_totp_code": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "$schema",
+                "avatar_deletion_confirmation",
+                "backup_code_alert",
+                "cant_unlink_last_account",
+                "finish_registration_first",
+                "invalid_totp_code",
+                "item_deleted",
+                "new_account_notice",
+                "passkey_verification_required",
+                "project_deletion_confirmation",
+                "setup_passkey_for_totp",
+                "tos_pp_consent_notice",
+                "totp_verification_failed",
+                "totp_verification_success",
+                "type_x_to_confirm"
+            ],
+            "title": "Alert"
+        },
+        "AvatarDeletionConfirmation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "desc",
+                "title"
+            ],
+            "title": "AvatarDeletionConfirmation"
+        }
+    }
+}
