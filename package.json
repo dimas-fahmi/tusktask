@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "bun --bun next dev",
-    "nb": "bun biome check --write && bun i18n:check && bun next build --webpack",
+    "nb": "bun i18n:check && bun biome check --write && bun next build --webpack",
     "start": "bun --bun next start",
     "i18n:check": "bun scripts/check-i18n",
     "i18n:lint": "bun eloqnt lin",
