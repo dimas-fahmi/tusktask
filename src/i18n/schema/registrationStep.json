@@ -1,57 +1,60 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "$ref": "#/definitions/RegistrationStep",
-  "definitions": {
-    "RegistrationStep": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "$schema": {
-          "type": "string"
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/RegistrationStep",
+    "definitions": {
+        "RegistrationStep": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "attribution": {
+                    "$ref": "#/definitions/Attribution"
+                },
+                "name": {
+                    "$ref": "#/definitions/Attribution"
+                },
+                "project": {
+                    "$ref": "#/definitions/Attribution"
+                },
+                "username": {
+                    "$ref": "#/definitions/Attribution"
+                },
+                "avatar": {
+                    "$ref": "#/definitions/Attribution"
+                },
+                "confirmation": {
+                    "$ref": "#/definitions/Attribution"
+                }
+            },
+            "required": [
+                "$schema",
+                "attribution",
+                "avatar",
+                "confirmation",
+                "name",
+                "project",
+                "username"
+            ],
+            "title": "RegistrationStep"
         },
-        "attribution": {
-          "$ref": "#/definitions/Attribution"
-        },
-        "name": {
-          "$ref": "#/definitions/Attribution"
-        },
-        "project": {
-          "$ref": "#/definitions/Attribution"
-        },
-        "username": {
-          "$ref": "#/definitions/Attribution"
-        },
-        "avatar": {
-          "$ref": "#/definitions/Attribution"
-        },
-        "confirmation": {
-          "$ref": "#/definitions/Attribution"
+        "Attribution": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "desc",
+                "title"
+            ],
+            "title": "Attribution"
         }
-      },
-      "required": [
-        "$schema",
-        "attribution",
-        "avatar",
-        "confirmation",
-        "name",
-        "project",
-        "username"
-      ],
-      "title": "RegistrationStep"
-    },
-    "Attribution": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "desc": {
-          "type": "string"
-        }
-      },
-      "required": ["desc", "title"],
-      "title": "Attribution"
     }
-  }
 }

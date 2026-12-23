@@ -1,101 +1,104 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "$ref": "#/definitions/Rank",
-  "definitions": {
-    "Rank": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "$schema": {
-          "type": "string"
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Rank",
+    "definitions": {
+        "Rank": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "newborn": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "barely_functional": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "task_rookie": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "procrastination_survivor": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "productivity_amateur": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "deadline_runner": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "task_grinder": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "productivity_addict": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "calendar_warrior": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "deadline_destroyer": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "corporate_machine": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "human_todo_list": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "productivity_overlord": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "task_deity": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "productivity_final_boss": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "the_system_fears_you": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                },
+                "why_are_you_still_here": {
+                    "$ref": "#/definitions/BarelyFunctional"
+                }
+            },
+            "required": [
+                "$schema",
+                "barely_functional",
+                "calendar_warrior",
+                "corporate_machine",
+                "deadline_destroyer",
+                "deadline_runner",
+                "human_todo_list",
+                "newborn",
+                "procrastination_survivor",
+                "productivity_addict",
+                "productivity_amateur",
+                "productivity_final_boss",
+                "productivity_overlord",
+                "task_deity",
+                "task_grinder",
+                "task_rookie",
+                "the_system_fears_you",
+                "why_are_you_still_here"
+            ],
+            "title": "Rank"
         },
-        "newborn": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "barely_functional": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "task_rookie": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "procrastination_survivor": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "productivity_amateur": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "deadline_runner": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "task_grinder": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "productivity_addict": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "calendar_warrior": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "deadline_destroyer": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "corporate_machine": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "human_todo_list": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "productivity_overlord": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "task_deity": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "productivity_final_boss": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "the_system_fears_you": {
-          "$ref": "#/definitions/BarelyFunctional"
-        },
-        "why_are_you_still_here": {
-          "$ref": "#/definitions/BarelyFunctional"
+        "BarelyFunctional": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "description",
+                "title"
+            ],
+            "title": "BarelyFunctional"
         }
-      },
-      "required": [
-        "$schema",
-        "barely_functional",
-        "calendar_warrior",
-        "corporate_machine",
-        "deadline_destroyer",
-        "deadline_runner",
-        "human_todo_list",
-        "newborn",
-        "procrastination_survivor",
-        "productivity_addict",
-        "productivity_amateur",
-        "productivity_final_boss",
-        "productivity_overlord",
-        "task_deity",
-        "task_grinder",
-        "task_rookie",
-        "the_system_fears_you",
-        "why_are_you_still_here"
-      ],
-      "title": "Rank"
-    },
-    "BarelyFunctional": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        }
-      },
-      "required": ["description", "title"],
-      "title": "BarelyFunctional"
     }
-  }
 }

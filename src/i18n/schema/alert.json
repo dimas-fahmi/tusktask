@@ -1,69 +1,72 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "$ref": "#/definitions/Alert",
-  "definitions": {
-    "Alert": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "$schema": {
-          "type": "string"
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Alert",
+    "definitions": {
+        "Alert": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "tos_pp_consent_notice": {
+                    "type": "string"
+                },
+                "new_account_notice": {
+                    "type": "string"
+                },
+                "finish_registration_first": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "project_deletion_confirmation": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "type_x_to_confirm": {
+                    "type": "string"
+                },
+                "item_deleted": {
+                    "type": "string"
+                },
+                "avatar_deletion_confirmation": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "cant_unlink_last_account": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                },
+                "no_archived_task_message": {
+                    "$ref": "#/definitions/AvatarDeletionConfirmation"
+                }
+            },
+            "required": [
+                "$schema",
+                "avatar_deletion_confirmation",
+                "cant_unlink_last_account",
+                "finish_registration_first",
+                "item_deleted",
+                "new_account_notice",
+                "no_archived_task_message",
+                "project_deletion_confirmation",
+                "tos_pp_consent_notice",
+                "type_x_to_confirm"
+            ],
+            "title": "Alert"
         },
-        "tos_pp_consent_notice": {
-          "type": "string"
-        },
-        "new_account_notice": {
-          "type": "string"
-        },
-        "finish_registration_first": {
-          "$ref": "#/definitions/AvatarDeletionConfirmation"
-        },
-        "project_deletion_confirmation": {
-          "$ref": "#/definitions/AvatarDeletionConfirmation"
-        },
-        "type_x_to_confirm": {
-          "type": "string"
-        },
-        "item_deleted": {
-          "type": "string"
-        },
-        "avatar_deletion_confirmation": {
-          "$ref": "#/definitions/AvatarDeletionConfirmation"
-        },
-        "cant_unlink_last_account": {
-          "$ref": "#/definitions/AvatarDeletionConfirmation"
-        },
-        "no_archived_task_message": {
-          "$ref": "#/definitions/AvatarDeletionConfirmation"
+        "AvatarDeletionConfirmation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "desc",
+                "title"
+            ],
+            "title": "AvatarDeletionConfirmation"
         }
-      },
-      "required": [
-        "$schema",
-        "avatar_deletion_confirmation",
-        "cant_unlink_last_account",
-        "finish_registration_first",
-        "item_deleted",
-        "new_account_notice",
-        "no_archived_task_message",
-        "project_deletion_confirmation",
-        "tos_pp_consent_notice",
-        "type_x_to_confirm"
-      ],
-      "title": "Alert"
-    },
-    "AvatarDeletionConfirmation": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "desc": {
-          "type": "string"
-        }
-      },
-      "required": ["desc", "title"],
-      "title": "AvatarDeletionConfirmation"
     }
-  }
 }

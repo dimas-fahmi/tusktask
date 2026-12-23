@@ -1,64 +1,69 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "$ref": "#/definitions/Page",
-  "definitions": {
-    "Page": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "$schema": {
-          "type": "string"
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Page",
+    "definitions": {
+        "Page": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "$schema": {
+                    "type": "string"
+                },
+                "sign_in": {
+                    "$ref": "#/definitions/ArchivePage"
+                },
+                "registration": {
+                    "$ref": "#/definitions/Registration"
+                },
+                "no_projects": {
+                    "$ref": "#/definitions/ArchivePage"
+                },
+                "archive_page": {
+                    "$ref": "#/definitions/ArchivePage"
+                },
+                "settings_page": {
+                    "$ref": "#/definitions/ArchivePage"
+                }
+            },
+            "required": [
+                "$schema",
+                "archive_page",
+                "no_projects",
+                "registration",
+                "settings_page",
+                "sign_in"
+            ],
+            "title": "Page"
         },
-        "sign_in": {
-          "$ref": "#/definitions/ArchivePage"
+        "ArchivePage": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "desc",
+                "title"
+            ],
+            "title": "ArchivePage"
         },
-        "registration": {
-          "$ref": "#/definitions/Registration"
-        },
-        "no_projects": {
-          "$ref": "#/definitions/ArchivePage"
-        },
-        "archive_page": {
-          "$ref": "#/definitions/ArchivePage"
-        },
-        "settings_page": {
-          "$ref": "#/definitions/ArchivePage"
+        "Registration": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title"
+            ],
+            "title": "Registration"
         }
-      },
-      "required": [
-        "$schema",
-        "archive_page",
-        "no_projects",
-        "registration",
-        "settings_page",
-        "sign_in"
-      ],
-      "title": "Page"
-    },
-    "ArchivePage": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "desc": {
-          "type": "string"
-        }
-      },
-      "required": ["desc", "title"],
-      "title": "ArchivePage"
-    },
-    "Registration": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string"
-        }
-      },
-      "required": ["title"],
-      "title": "Registration"
     }
-  }
 }
