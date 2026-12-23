@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useShallow } from "zustand/react/shallow";
 import route from "@/src/app/route";
-import { authClient } from "@/src/auth/client";
+import { useAuth } from "@/src/hooks/useAuth";
 import { useNewProject } from "@/src/hooks/useNewProject";
 import DialogAnimation from "@/src/ui/components/ui/DialogAnimation";
 import { Button } from "@/src/ui/shadcn/components/ui/button";
@@ -36,6 +36,8 @@ const NoProjectPageIndex = () => {
 
   const router = useRouter();
 
+  const { signOut } = useAuth();
+
   return (
     <AnimatePresence>
       <Empty key={"no=project-empty-box"}>
@@ -62,13 +64,7 @@ const NoProjectPageIndex = () => {
           <Button
             variant={"destructive"}
             onClick={() => {
-              authClient.signOut({
-                fetchOptions: {
-                  onSuccess: () => {
-                    router.push(route.signin());
-                  },
-                },
-              });
+              signOut();
             }}
           >
             {t("common.sign_out")}

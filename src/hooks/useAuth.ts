@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { authClient } from "../auth/client";
 import type { SocialProviderName } from "../auth/social";
@@ -17,6 +18,8 @@ export type SignInConfigs = {
   errorCallbackUrl?: string;
   requestCallbacks?: RequestCallbacks;
 };
+
+export type SignOutConfigs = Omit<SignInConfigs, "errorCallbackUrl">;
 
 export const useAuth = () => {
   const { queryKey: myDataQK } = useMyData();
@@ -50,9 +53,28 @@ export const useAuth = () => {
     [myDataQK, qc.invalidateQueries],
   );
 
+  const signOut = useCallback(
+    async (configs?: SignOutConfigs) => {
+      const response = await authClient.signOut({
+        callbackURL: configs?.callbackUrl,
+        fetchOptions: {
+          ...(configs?.requestCallbacks ?? {}),
+        },
+      });
+
+      if (!response?.error) {
+        qc.invalidateQueries({
+          queryKey: myDataQK,
+        });
+      }
+
+      return response;
+    },
+    [qc.invalidateQueries, myDataQK],
+  );
+
   return {
     socialSignin,
-    myDataQK,
-    qc,
+    signOut,
   };
 };
